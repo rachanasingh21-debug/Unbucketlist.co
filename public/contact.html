@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Unbucketlist</title>
+<meta name="description" content="Talk to Unbucketlist on WhatsApp, phone or email. Business details and grievance officer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="legal.css?v=37">
+</head>
+<body>
+<!-- Every detail on this page comes from business.js. The message form stores nothing: it opens WhatsApp or the visitor's email app with the message written. -->
+<main class="legal-page">
+  <header class="legal-top"><a class="logo" href="/">unbucket<span>list</span></a><a class="back" href="/">← Back to the map</a></header>
+  <h1>Talk to us</h1>
+  <p class="lead">A real person answers, not a bot. Ask about a place, a date, who else is going, or anything in the booking terms.</p>
+
+  <h2><small>01</small>Reach us</h2>
+  <div class="cards">
+    <a id="cWa" data-biz="whatsapp" data-biz-href="wa" data-biz-keep><b class="k">WhatsApp</b><h3>Message us</h3><p data-biz="whatsapp" data-tbc="number to come"></p></a>
+    <a data-biz="phone" data-biz-href="tel" data-biz-keep><b class="k">Call</b><h3>Speak to us</h3><p data-biz="phone" data-tbc="number to come"></p></a>
+    <a data-biz="email" data-biz-href="mail" data-biz-keep><b class="k">Email</b><h3>Write to us</h3><p data-biz="email" data-tbc="address to come"></p></a>
+    <div><b class="k">Hours</b><h3>When we answer</h3><p data-biz="hours" data-tbc="hours to come"></p></div>
+  </div>
+
+  <h2><small>02</small>Send a message</h2>
+  <form class="msg" id="msg" novalidate>
+    <div class="row2">
+      <label>Your name<input id="mName" autocomplete="name" required></label>
+      <label>A place you have in mind<select id="mPlace">
+        <option value="">Not sure yet</option>
+        <option>Ladakh</option><option>Rajasthan</option><option>Kyoto</option><option>Bali</option><option>Maldives</option><option>Lofoten</option><option>Iceland</option>
+        <option>Santorini</option><option>Morocco</option><option>Serengeti</option><option>New Zealand</option><option>Patagonia</option><option>Peru</option>
+      </select></label>
+    </div>
+    <label>Your message<textarea id="mText" required placeholder="When would you like to go, and who's coming?"></textarea></label>
+    <div class="cta"><button class="btn main" id="mWa" type="button">Send on WhatsApp</button><button class="btn" id="mMail" type="button">Send by email</button></div>
+    <p class="hint" id="mHint" role="status">Opens WhatsApp or your email app with your message written; nothing is stored on this site.</p>
+  </form>
+
+  <h2><small>03</small>Business details</h2>
+  <dl class="facts">
+    <dt>Brand</dt><dd data-biz="brand"></dd>
+    <dt>Legal name</dt><dd data-biz="legalName"></dd>
+    <dt>Type of business</dt><dd data-biz="entity"></dd>
+    <dt>CIN / LLPIN</dt><dd data-biz="cin"></dd>
+    <dt>GSTIN</dt><dd data-biz="gstin"></dd>
+    <dt>Registered address</dt><dd data-biz="address"></dd>
+  </dl>
+
+  <h2 id="grievance"><small>04</small>Grievance officer</h2>
+  <p>For complaints about a booking, a trip or your personal data. We acknowledge within <b>48 hours</b> and resolve within <b>one month</b>.</p>
+  <dl class="facts">
+    <dt>Name</dt><dd data-biz="grievance.name"></dd>
+    <dt>Email</dt><dd><a data-biz="grievance.email" data-biz-href="mail"></a></dd>
+    <dt>Phone</dt><dd><a data-biz="grievance.phone" data-biz-href="tel"></a></dd>
+  </dl>
+
+  <h2><small>05</small>Before you write</h2>
+  <div class="cards">
+    <a href="/terms#booking"><b class="k">Paying</b><h3>Deposit and balance</h3><p>What you pay to book, and when the rest is due.</p></a>
+    <a href="/terms#cancellation"><b class="k">Changing plans</b><h3>Cancellation and refunds</h3><p>Charges by days to go, and refunds in 7 working days.</p></a>
+    <a href="/delivery"><b class="k">After booking</b><h3>How your trip is delivered</h3><p>What reaches you, and when.</p></a>
+    <a href="/privacy"><b class="k">Your data</b><h3>Privacy</h3><p>What we keep, why, and for how long.</p></a>
+  </div>
+
+  <footer class="legal-foot"><a href="/">Unbucketlist</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Booking terms</a><a href="/delivery">Trip delivery</a><a href="/privacy">Privacy</a></footer>
+</main>
+<script src="business.js?v=37"></script>
+<script src="biz.js?v=37"></script>
+<script>
+(function () {
+  var B = window.BIZ, $ = function (id) { return document.getElementById(id); };
+  var wa = B.wa(), mail = B.email || '';
+  var place = new URLSearchParams(location.search).get('place');
+  if (place) [].forEach.call($('mPlace').options, function (o) { if (o.value.toLowerCase() === place.toLowerCase()) o.selected = true; });
+  if (!wa) $('mWa').disabled = true;
+  if (!mail) $('mMail').disabled = true;
+  if (!wa && !mail) $('mHint').textContent = 'This opens once our WhatsApp number and email are added. Until then, nothing can be sent from here.';
+  var compose = function () {
+    var n = $('mName').value.trim(), t = $('mText').value.trim(), p = $('mPlace').value;
+    if (!n || !t) { $('mHint').textContent = 'Add your name and a message first.'; (n ? $('mText') : $('mName')).focus(); return null; }
+    return { subject: 'Unbucketlist' + (p ? ' · ' + p : '') + ' · ' + n, body: 'Hi Unbucketlist, I am ' + n + '.' + (p ? ' I have ' + p + ' in mind.' : '') + '\n\n' + t };
+  };
+  $('mWa').addEventListener('click', function () { var m = compose(); if (m) window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(m.body), '_blank', 'noopener'); });
+  $('mMail').addEventListener('click', function () { var m = compose(); if (m) location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body); });
+})();
+</script>
+</body>
+</html>

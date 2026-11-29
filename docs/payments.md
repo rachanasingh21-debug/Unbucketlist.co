@@ -32,11 +32,12 @@ If the money went through but our check failed: the reference is shown and the P
 - [ ] **Razorpay account + KYC**: business PAN, bank account, GSTIN if registered, business proof.
 - [ ] **Pages Razorpay checks on the website** (and customers expect): Contact us (legal name, address, phone, email),
       Terms & conditions, Privacy policy, Cancellation & refund policy, and a delivery/service policy (how and when the trip is delivered).
-      Send the business details and the cancellation rules and these pages can be added in the site's style.
+      All five pages exist (/contact, /terms, /terms#cancellation, /privacy, /delivery); they fill in from `public/business.js`.
 - [ ] **Real prices and itineraries**: the trips, prices and day plans on the site are sample content. Confirm each one before charging.
 - [ ] **Confirm the policy numbers** now on the site (from the 31 Oct policy doc): ₹10,000/person deposit domestic, 25% (min ₹25,000/person)
       international, balance 30 / 60 / 90 (Schengen) days out, 2% TCS on international. Set `gstPct` once the CA confirms the rate.
-- [ ] **Business details** for /terms and /privacy: legal name, address, GSTIN, grievance officer, support email and phone.
+- [ ] **Business details**: fill `public/business.js` (legal name, address, GSTIN, grievance officer, support email and phone, hours).
+      Contact, About, Terms, Privacy and Trip delivery all read it; Razorpay's reviewer checks these pages.
 - [ ] **Balance payments**: for now, send the balance as a Razorpay Payment Link from the dashboard (the booking shows what is due).
 
 ## Switching it on (technical, about 30 minutes)

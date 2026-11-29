@@ -95,6 +95,12 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
   48 h cooling-off, swap, date change, if we cancel, slab table) sits under the form in 05; full pages `public/terms.html` and `public/privacy.html`
   (linked from the footer and the form). Business details (legal name, address, GSTIN, grievance officer, contacts) are still to come.
   The numbers in terms.html mirror pay-config.js: change both together.
+- About / Contact / Trip delivery pages (`public/about.html`, `contact.html`, `delivery.html`, styled by `legal.css`, linked from the home footer and every
+  policy page footer). ALL business details (legal name, entity, CIN, GSTIN, address, email, phone/WhatsApp, hours, grievance officer, founders) live in
+  ONE file, `public/business.js`; `public/biz.js` fills `data-biz="key"` elements on every page and shows a dashed "to come" tag while a value is ''.
+  About copy is a DRAFT from the client's GTM doc (positioning for 28–45 professionals, the Unbucketlist Promise, founder-hosted): the client must confirm
+  the promise points. Never publish founders' names/photos until the client sends them. The contact form stores nothing: it opens WhatsApp (wa.me)
+  or email with the message written, and stays disabled until a number/email is in business.js.
 - Payments (Razorpay) are built but OFF (`PAY.on:false` in `public/pay-config.js`); while off the booking form is a preview that sends/stores nothing.
   `pay-config.js` holds the switch AND the money rules from the policy doc (domestic vs international + Schengen, deposit ₹10k/person or 25% min ₹25k/person, balance 30/60/90 days out, 2% TCS on international, GST when set, cancellation slabs; `PAY.quote(place, price, pax, start, today)`) and is read by both the site and the
   server, so never put prices or sums anywhere else. `public/pay.js` = Razorpay Checkout; server = `functions/` (Cloud Functions 2nd gen,

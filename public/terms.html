@@ -7,8 +7,8 @@
 <meta name="description" content="How booking, payment, cancellation and refunds work on Unbucketlist trips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=36">
-<link rel="stylesheet" href="legal.css?v=36">
+<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="legal.css?v=37">
 </head>
 <body>
 <!-- DRAFT from the booking policy doc (31 Oct 2026). The numbers here mirror public/pay-config.js: change both together. -->
@@ -98,9 +98,19 @@
 
   <h2 id="contact"><small>9</small>Complaints and contact</h2>
   <p>Our grievance officer acknowledges complaints within 48 hours and resolves them within one month.</p>
-  <p class="note">Our legal name, address, GSTIN, grievance officer and support contacts will be listed here before bookings open.</p>
+  <dl class="facts">
+    <dt>Legal name</dt><dd data-biz="legalName"></dd>
+    <dt>Registered address</dt><dd data-biz="address"></dd>
+    <dt>GSTIN</dt><dd data-biz="gstin"></dd>
+    <dt>Grievance officer</dt><dd data-biz="grievance.name"></dd>
+    <dt>Email</dt><dd><a data-biz="grievance.email" data-biz-href="mail"></a></dd>
+    <dt>Phone</dt><dd><a data-biz="grievance.phone" data-biz-href="tel"></a></dd>
+  </dl>
+  <p>All the ways to reach us are on the <a href="/contact">Contact</a> page.</p>
 
-  <footer class="legal-foot"><a href="/">Unbucketlist</a><a href="/terms">Booking terms</a><a href="/privacy">Privacy</a></footer>
+  <footer class="legal-foot"><a href="/">Unbucketlist</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Booking terms</a><a href="/delivery">Trip delivery</a><a href="/privacy">Privacy</a></footer>
 </main>
+<script src="business.js?v=37"></script>
+<script src="biz.js?v=37"></script>
 </body>
 </html>

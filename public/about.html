@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Unbucketlist</title>
+<meta name="description" content="Small, hosted bucket-list trips for working professionals: the big places, without planning them or partying through them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="legal.css?v=37">
+</head>
+<body>
+<!-- DRAFT from the client's "Competitive Landscape, Gaps & GTM" doc (positioning, the Unbucketlist Promise, founder-hosted).
+     The promise points must be confirmed by the client (and checked against supplier contracts) before bookings open.
+     Names and photos of the founders come from business.js, only once each person has agreed. -->
+<main class="legal-page">
+  <header class="legal-top"><a class="logo" href="/">unbucket<span>list</span></a><a class="back" href="/contact">Talk to us</a></header>
+
+  <figure class="legal-hero"><img src="media/ladakh-1.jpg" alt="Pangong Tso, Ladakh: a blue lake under bare mountains"><h1>Big trips. Small groups.<br>Someone who answers for every day.</h1></figure>
+  <p class="credit">Pangong Tso, Ladakh · photo <a href="https://commons.wikimedia.org/wiki/File:Pangong_Tso_2.jpg" rel="noopener">KennyOMG</a>, CC BY-SA 4.0</p>
+
+  <p class="lead">Unbucketlist runs small, hosted group trips to the places on your bucket list: the northern lights, Ladakh's high passes, a ryokan night in Kyoto.
+     For people who want to tick off the big trips without planning every detail, and without partying through them.</p>
+
+  <h2><small>01</small>Who we travel with</h2>
+  <p>Mostly working professionals in their late twenties to mid-forties, coming solo or with a friend. People with two weeks of leave, a long list,
+     and no wish to spend evenings comparing hotels. India's group trips are either built for college gangs or for coach tours; we sit in between.</p>
+
+  <h2><small>02</small>What a place gives you</h2>
+  <p>Every trip is planned around four things, and every trip page shows all four, day by day.</p>
+  <div class="cards">
+    <div><b class="k">Go</b><h3>The route</h3><p>Stops in a sensible order, with time to stay, not just pass through.</p></div>
+    <div><b class="k">Taste</b><h3>The food</h3><p>The dishes a place is known for, and where to eat them.</p></div>
+    <div><b class="k">Explore</b><h3>The wild things</h3><p>Real wildlife spots and landscapes, with the story behind each.</p></div>
+    <div><b class="k">Take away</b><h3>What you bring home</h3><p>Keepsakes worth carrying, and the feeling you came for.</p></div>
+  </div>
+
+  <h2><small>03</small>The Unbucketlist promise</h2>
+  <p>Group trips get good reviews for people and bad ones for operations. So we put the operations in writing.</p>
+  <ol class="promise">
+    <li><b>Small groups.</b> At most 12 to 14 travellers, so the trip still feels like yours.</li>
+    <li><b>Your itinerary is locked 30 days before boarding.</b> No drifting plans; if weather forces a change on the road, the trip leader re-routes and tells you why.</li>
+    <li><b>Named standards.</b> Every trip page says exactly what is included and not included, before you pay.</li>
+    <li><b>Refunds on a clock.</b> Cash refunds within 7 working days of approval, written into our <a href="/terms#cancellation">booking terms</a>.</li>
+    <li><b>Women-safe by default.</b> Rooming and transport arranged with women travelling solo in mind.</li>
+    <li><b>Hosted by the founders in our first year</b>, and a call from us after every trip to hear how it went.</li>
+  </ol>
+
+  <h2><small>04</small>The people behind it</h2>
+  <div class="people" id="people"></div>
+
+  <h2><small>05</small>Where we go</h2>
+  <p>Thirteen places to start with, in India and around the world.</p>
+  <nav class="places" aria-label="Destinations">
+    <a href="/#ladakh">Ladakh <span>India</span></a><a href="/#rajasthan">Rajasthan <span>India</span></a><a href="/#kyoto">Kyoto <span>Japan</span></a>
+    <a href="/#bali">Bali <span>Indonesia</span></a><a href="/#maldives">Maldives</a><a href="/#lofoten">Lofoten <span>Norway</span></a>
+    <a href="/#iceland">Iceland</a><a href="/#santorini">Santorini <span>Greece</span></a><a href="/#morocco">Morocco</a>
+    <a href="/#serengeti">Serengeti <span>Tanzania</span></a><a href="/#newzealand">New Zealand</a><a href="/#patagonia">Patagonia <span>Chile</span></a><a href="/#peru">Peru</a>
+  </nav>
+
+  <div class="cta"><a class="btn main" href="/">Find your place</a><a class="btn" href="/contact">Talk to us</a></div>
+
+  <p class="note" data-biz-missing hidden>Our legal name, registered address, GSTIN and contacts are on the <a href="/contact">Contact</a> page once they are added.</p>
+
+  <footer class="legal-foot"><a href="/">Unbucketlist</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Booking terms</a><a href="/delivery">Trip delivery</a><a href="/privacy">Privacy</a></footer>
+</main>
+<script src="business.js?v=37"></script>
+<script src="biz.js?v=37"></script>
+<script>
+(function () {
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var list = (window.BIZ.founders || []).map(function (p) {
+    var ph = p.photo ? '<div class="ph" style="background-image:url(\'' + esc(p.photo) + '\')" role="img" aria-label="' + esc(p.name) + '"></div>' : '<div class="ph" aria-hidden="true">✦</div>';
+    return '<div class="person">' + ph + '<div><h3>' + (p.name ? esc(p.name) : '<span class="tbc">name to come</span>') + '</h3><small>' + esc(p.role || '') + '</small>' +
+      (p.line ? '<p>' + esc(p.line) + '</p>' : '<p><span class="tbc">a line about them to come</span></p>') + '</div></div>';
+  });
+  document.getElementById('people').innerHTML = list.join('');
+})();
+</script>
+</body>
+</html>
