@@ -1,0 +1,24 @@
+/* Policy pages (terms, privacy): plain reading pages in the site's colours. Tokens come from styles.css. */
+.legal-page{max-width:760px;margin:0 auto;padding:28px 20px 80px;color:var(--text2);line-height:1.6;font-size:.98rem}
+.legal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 28px}
+.legal-top .logo{font-family:var(--serif);font-size:1.35rem;color:var(--ink)}
+.legal-top .logo span{color:var(--accent)}
+.legal-top a.back{font-size:.85rem;color:var(--accent);border:1px solid var(--line2);border-radius:99px;padding:8px 14px}
+.legal-page h1{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,6vw,3rem);line-height:1.05;color:var(--ink);margin:0 0 10px}
+.legal-page .status{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.legal-page .lead{color:var(--ink);font-size:1.05rem;margin:14px 0 6px}
+.legal-page nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
+.legal-page nav.toc a{font-size:.78rem;padding:6px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line2);color:var(--ink)}
+.legal-page h2{font-family:var(--serif);font-weight:400;font-size:1.45rem;color:var(--ink);margin:40px 0 10px;scroll-margin-top:20px}
+.legal-page h2 small{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--label);font-weight:700;margin-bottom:4px}
+.legal-page h3{font-size:1rem;color:var(--ink);margin:20px 0 6px;font-weight:600}
+.legal-page p{margin:0 0 10px}.legal-page b{color:var(--ink);font-weight:600}
+.legal-page ul,.legal-page ol{padding-left:20px;margin:0 0 12px;display:grid;gap:6px}
+.legal-page a{color:var(--accent)}
+.legal-page .tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.legal-page table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:480px}
+.legal-page th,.legal-page td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.legal-page thead th{border-top:0;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--label);font-weight:700}
+.legal-page tbody th{color:var(--ink);font-weight:500}
+.legal-page .note{background:var(--card);border-left:3px solid var(--accent);border-radius:4px 12px 12px 4px;padding:12px 14px;margin:14px 0;font-size:.9rem}
+.legal-foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}

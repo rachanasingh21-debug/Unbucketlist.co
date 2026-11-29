@@ -89,8 +89,14 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
   way / when / travellers / total. Status says REQUESTED (preview) or DEPOSIT PAID / PAID (payment verified by the server), never CONFIRMED. Our own colours, not the amber-on-black original.
 - Booking form dates: the visitor picks a Boarding date (earliest two weeks out, default the 1st of the place's best month);
   the Unbucketing date (trip end) is worked out from the chosen way's days (boarding + days - 1) and shown read-only.
+- Trip inclusions and booking terms (DRAFT from the client's docs "Unbucketlist – Booking, Cancellation, EMI & Privacy Policy" (31 Oct 2026)
+  and the competitor scan; the client will edit them once the payment gateway is in): `public/inclusions.js` (COMMON per domestic/international +
+  each trip's own included / not included / good to know) shows under 02 Ways & prices; a "Booking & cancellation" summary (deposit, balance,
+  48 h cooling-off, swap, date change, if we cancel, slab table) sits under the form in 05; full pages `public/terms.html` and `public/privacy.html`
+  (linked from the footer and the form). Business details (legal name, address, GSTIN, grievance officer, contacts) are still to come.
+  The numbers in terms.html mirror pay-config.js: change both together.
 - Payments (Razorpay) are built but OFF (`PAY.on:false` in `public/pay-config.js`); while off the booking form is a preview that sends/stores nothing.
-  `pay-config.js` holds the switch AND the pricing rules (`PAY.quote`: trip, GST, deposit now / rest later) and is read by both the site and the
+  `pay-config.js` holds the switch AND the money rules from the policy doc (domestic vs international + Schengen, deposit ₹10k/person or 25% min ₹25k/person, balance 30/60/90 days out, 2% TCS on international, GST when set, cancellation slabs; `PAY.quote(place, price, pax, start, today)`) and is read by both the site and the
   server, so never put prices or sums anywhere else. `public/pay.js` = Razorpay Checkout; server = `functions/` (Cloud Functions 2nd gen,
   asia-south1: createOrder, verifyPayment, razorpayWebhook; bookings in Firestore `bookings`; secrets RAZORPAY_KEY_ID / _KEY_SECRET /
   _WEBHOOK_SECRET; `npm test` in functions/). The server re-prices every booking from offers.js; never trust amounts from the browser.

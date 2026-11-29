@@ -19,7 +19,9 @@ If the money went through but our check failed: the reference is shown and the P
 
 | Piece | File |
 |---|---|
-| Switch + pricing rules (deposit %, GST %, balance due days) | `public/pay-config.js` (read by the site **and** the server) |
+| Switch + money rules from the policy doc (deposit by trip type, balance days, TCS, GST, cancellation slabs) | `public/pay-config.js` (read by the site **and** the server) |
+| What each trip includes / doesn't | `public/inclusions.js` |
+| Booking terms and privacy pages | `public/terms.html`, `public/privacy.html` (numbers mirror pay-config.js) |
 | Checkout on the site | `public/pay.js`, booking form in `public/app.js` |
 | Server (Cloud Functions, Mumbai `asia-south1`) | `functions/index.js`, rules in `functions/core.js` |
 | Checks (prices, refusals, signatures) | `cd functions && npm test` |
@@ -32,8 +34,9 @@ If the money went through but our check failed: the reference is shown and the P
       Terms & conditions, Privacy policy, Cancellation & refund policy, and a delivery/service policy (how and when the trip is delivered).
       Send the business details and the cancellation rules and these pages can be added in the site's style.
 - [ ] **Real prices and itineraries**: the trips, prices and day plans on the site are sample content. Confirm each one before charging.
-- [ ] **Decide**: deposit or full payment, deposit %, GST rate on packages, TCS on overseas packages, and when the balance is due.
-      Check GST and TCS with your CA, then set them in `pay-config.js`.
+- [ ] **Confirm the policy numbers** now on the site (from the 31 Oct policy doc): ₹10,000/person deposit domestic, 25% (min ₹25,000/person)
+      international, balance 30 / 60 / 90 (Schengen) days out, 2% TCS on international. Set `gstPct` once the CA confirms the rate.
+- [ ] **Business details** for /terms and /privacy: legal name, address, GSTIN, grievance officer, support email and phone.
 - [ ] **Balance payments**: for now, send the balance as a Razorpay Payment Link from the dashboard (the booking shows what is due).
 
 ## Switching it on (technical, about 30 minutes)

@@ -245,7 +245,40 @@ const drawer=$('#drawer'),sheet=$('#sheet');
 let pushed=false;
 // payments: pay-config.js holds the switch and the pricing rules (the server uses the same file); pay.js talks to Razorpay
 const PAYC=()=>window.PAY||{},payOn=()=>!!(window.Pay&&Pay.ready());
-const quoteOf=(price,pax)=>PAYC().quote?PAYC().quote(price,pax):{trip:price*pax,gst:0,total:price*pax,now:price*pax,later:0};
+const quoteOf=(place,price,pax,start)=>PAYC().quote?PAYC().quote(place,price,pax,start,isoDay(new Date())):{trip:price*pax,gst:0,tcs:0,total:price*pax,now:price*pax,later:0};
+// the booking's money, line by line: trip, GST, TCS, total, then what confirms the seat and what is due later
+function sumRows(q,pax,P){
+  const row=(a,b,c='')=>`<div${c?` class="${c}"`:''}><dt>${a}</dt><dd>${b}</dd></div>`;
+  return (q.gst||q.tcs?row(`Trip, ${pax} traveller${pax>1?'s':''}`,money(q.trip)):'')
+    +(q.gst?row(`GST ${P.gstPct}%`,money(q.gst)):'')
+    +(q.tcs?row(`TCS ${P.tcsPct}% <small>· claim it back in your tax return</small>`,money(q.tcs)):'')
+    +row(q.gst||q.tcs?'Total':'Estimated total',`<b id="bkTotal">${money(q.total)}</b>`,'sum')
+    +(q.later?row(`${payOn()?'Pay now':'To confirm your seat'} · deposit${q.tcs?' + TCS':''}`,`<b>${money(q.now)}</b>`,'now')+row(`Balance, due by ${longDay(parseDay(q.dueBy))}`,money(q.later))
+      :row(`${payOn()?'Pay now':'To confirm your seat'} · in full <small>(boarding is within ${q.balanceDays||30} days)</small>`,`<b>${money(q.now)}</b>`,'now'));
+}
+// what a trip includes (inclusions.js) and the short version of the booking terms (numbers from pay-config.js)
+function incBlock(t){
+  const I=window.INCLUSIONS;if(!I||!PAYC().kindOf)return '';
+  const kind=PAYC().kindOf(t.id),C=I.COMMON[kind],X=I[t.id]||{},li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  const know=[...(C.know||[]),...(X.know||[])];
+  return `<div class="incs"><div class="inc yes"><h5>Included</h5><ul>${li([...(X.inc||[]),...C.inc])}</ul></div>
+    <div class="inc no"><h5>Not included</h5><ul>${li([...(X.exc||[]),...C.exc])}</ul>${know.length?`<h5>Good to know</h5><ul class="know">${li(know)}</ul>`:''}</div></div>`;
+}
+function termsMini(t){
+  const P=PAYC();if(!P.kindOf)return '';
+  const kind=P.kindOf(t.id),dom=kind==='domestic',d=P.deposit[kind],sch=P.schengen.indexOf(t.id)>=0,bal=sch?P.balanceDays.schengen:P.balanceDays[kind];
+  const dep=d.perPerson?`${money(d.perPerson)} per person`:`${d.pct}% of the trip price (at least ${money(d.minPerPerson)} per person)${P.tcsPct?`, plus ${P.tcsPct}% TCS`:''}`;
+  return `<details class="terms-mini"><summary><b>Booking &amp; cancellation</b><span>Deposit ${d.perPerson?money(d.perPerson)+' per person':d.pct+'%'} · balance ${bal} days before · refunds in ${P.refundWorkingDays} working days</span></summary>
+   <ul>
+    <li><b>Deposit to confirm a seat:</b> ${dep}. The balance is due ${bal} days before boarding${sch?' (Schengen visa window)':''}; inside that, you pay in full.</li>
+    <li><b>Changed your mind?</b> Within ${P.coolingOffHours} hours of booking (with 30+ days to go), a full refund less payment fees${dom?'':' and any visa fee already paid'}.</li>
+    <li><b>Swap to a friend</b> for free, named at least ${P.swapByDays[kind]} days out. <b>One free date change</b> within ${P.creditNoteMonths} months if you ask ${P.dateChangeDays[kind]}+ days out.</li>
+    <li><b>If we cancel</b> (too few travellers, or reasons on our side): 100% back in ${P.refundWorkingDays} working days, or ${P.weCancelCreditPct}% as a credit note.</li>
+   </ul>
+   <table class="slabs"><caption>If you cancel (share of the trip price)</caption><tbody>${P.cancellation[kind].map(r=>`<tr><th>${esc(r[1])}</th><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+   <p class="fine">Visa fees, booked flights, permits, insurance and payment fees are recovered at actual. Refunds go to the original payment mode within ${P.refundWorkingDays} working days. <a href="/terms" target="_blank" rel="noopener">Full booking terms</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
+  </details>`;
+}
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON3=MONTH_FULL.map(m=>m.slice(0,3));
 const isoDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parseDay=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
@@ -293,10 +326,10 @@ function renderDest(t){
    <nav class="d-nav" aria-label="On this page">${NAV.map(([id,l],i)=>`<a href="#${id}" data-jump="${id}"><b>${String(i+1).padStart(2,'0')}</b>${l}</a>`).join('')}</nav>
    <section class="d-sec d-go" id="d-go">${head('01','Go',`The journey · ${t.days} days`,stopsLine)}
     <div class="go-grid">${route?routeCard(t,route):''}<ol class="tl">${days}</ol></div></section>
-   <section class="d-sec" id="d-ways">${head('02','Ways & prices',`How to unbucket ${esc(t.name)}`,'Every way includes stays, transfers, a local guide and the experiences listed. Prices are per person.')}
+   <section class="d-sec" id="d-ways">${head('02','Ways & prices',`How to unbucket ${esc(t.name)}`,'Every way includes stays, transfers, a trip leader and the experiences listed. Prices are per person.')}
     <div class="offer-list">${offers.map((o,i)=>`<article class="offer"><div class="offer-ph">${scape({...t,image:t.photos[i%Math.max(1,t.photos.length)]||'',video:''})}</div>
       <div class="offer-body"><h4>${esc(o.name)}</h4><p>${esc(o.blurb)}</p><p class="offer-meta"><span>${o.days} days</span><b>${money(o.price)}<small> / person</small></b></p></div>
-      <button class="btn" type="button" data-pick="${i}">Choose</button></article>`).join('')}</div></section>
+      <button class="btn" type="button" data-pick="${i}">Choose</button></article>`).join('')}</div>${incBlock(t)}</section>
    ${groups?`<section class="d-sec" id="d-more">${head('03','Taste · Explore · Take away','What else this place gives you','')}<div class="tgs">${groups}</div></section>`:''}
    <section class="d-sec d-story" id="d-story">${head('04','The story',`${esc(t.tag)}`,'')}<div class="tale in-drawer">${storyBanner(t)}</div></section>
    <section class="d-sec" id="d-book">${head('05','Unbucket it','Tell us when, and we’ll plan the rest','')}
@@ -312,8 +345,8 @@ function renderDest(t){
      <p class="err" id="bkErr" role="alert" hidden></p>
      <button class="btn" type="submit" id="bkGo">Unbucket this for me</button>
      <button class="btn ghost2" type="button" data-save="${t.id}">${bucketLabel(t.id)}</button>
-     <p class="fine">${payOn()?`Secure payment by Razorpay: UPI, cards, netbanking and wallets. ${PAYC().charge==='full'?'':`The rest is due ${PAYC().balanceDueDays||30} days before you board.`}`:'Preview: requests are not collected yet, so nothing is sent.'}</p>
-    </form></section>
+     <p class="fine">${payOn()?'Secure payment by Razorpay: UPI, cards, netbanking and wallets.':'Preview: requests are not collected yet, so nothing is sent.'} By booking you agree to the <a href="/terms" target="_blank" rel="noopener">booking terms</a>.</p>
+    </form>${termsMini(t)}</section>
    <nav class="d-next"><button type="button" data-close>← Back to the map</button><button type="button" data-goto="${next.id}">Next: ${next.name} →</button></nav>
    <div class="d-bar"><div><b>${money(t.price)}</b><small> / person</small><span>Best in ${MONTH_FULL[t.m]} · ${t.days} days</span></div><button class="btn" type="button" data-go-book>Unbucket this</button></div>`;
   sheet.scrollTop=0;
@@ -328,10 +361,8 @@ function renderDest(t){
   const f=$('#bookForm',sheet),cur=()=>offers[+$('#bkOffer',f).value];
   const endOf=()=>{const a=parseDay($('#bkStart',f).value);return a?addDays(a,cur().days-1):null};
   const upd=()=>{$('#bkPrice',f).innerHTML=`${money(cur().price)} <span>/ person</span>`;
-    const pax=+$('#bkPax',f).value,q=quoteOf(cur().price,pax),P=PAYC();   // the same sums the server charges (pay-config.js)
-    $('#bkSum',f).innerHTML=(q.gst?`<div><dt>Trip, ${pax} traveller${pax>1?'s':''}</dt><dd>${money(q.trip)}</dd></div><div><dt>GST ${P.gstPct}%</dt><dd>${money(q.gst)}</dd></div>`:'')
-      +`<div class="sum"><dt>${payOn()||q.gst?'Total':'Estimated total'}</dt><dd><b id="bkTotal">${money(q.total)}</b></dd></div>`
-      +(payOn()&&q.later?`<div class="now"><dt>Pay now · ${P.depositPct}% deposit</dt><dd><b>${money(q.now)}</b></dd></div><div><dt>Rest, ${P.balanceDueDays||30} days before you board</dt><dd>${money(q.later)}</dd></div>`:'');
+    const pax=+$('#bkPax',f).value,P=PAYC(),q=quoteOf(t.id,cur().price,pax,$('#bkStart',f).value);   // the same sums the server charges (pay-config.js)
+    $('#bkSum',f).innerHTML=sumRows(q,pax,P);
     if(payOn()&&!f.dataset.busy)$('#bkGo',f).textContent=`Pay ${money(q.now)} and unbucket it`;
     const e=endOf();$('#bkEnd',f).textContent=e?longDay(e):'Pick a boarding date';$('#bkLen',f).textContent=`${cur().days} days, ${cur().days-1} nights`};
   upd();
@@ -343,7 +374,7 @@ function renderDest(t){
     if(!name||!/^\S+@\S+\.\S+$/.test(email)){err.hidden=false;err.textContent=!name?'Add your name so we know who is travelling.':'Add an email address we can reply to, like you@example.com.';return}
     const start=parseDay($('#bkStart',f).value),pax=+$('#bkPax',f).value,of=cur(),oi=+$('#bkOffer',f).value;
     if(!start||isoDay(start)<$('#bkStart',f).min){err.hidden=false;err.textContent='Pick a boarding date at least two weeks from today.';return}
-    const end=addDays(start,of.days-1),q=quoteOf(of.price,pax);
+    const end=addDays(start,of.days-1),q=quoteOf(t.id,of.price,pax,isoDay(start));
     // with payments on: Razorpay takes the deposit (or full amount) first; the board only shows once the server has verified it
     let paid=null;
     if(payOn()){const go=$('#bkGo',f),label=go.textContent;f.dataset.busy=1;go.disabled=true;go.textContent='Opening secure payment…';err.hidden=true;
@@ -364,7 +395,7 @@ function renderDest(t){
      <p class="bd-hi">${paid?'Unbucketed':'Almost unbucketed'}, ${esc(name.split(' ')[0])}.</p>
      <dl class="bd-info"><div><dt>Boarding</dt><dd>${longDay(start)}</dd></div><div><dt>Unbucketing</dt><dd>${longDay(end)}</dd></div>
       <div><dt>Way</dt><dd>${esc(of.name)} · ${of.days} days</dd></div><div><dt>Travellers</dt><dd>${pax}</dd></div>
-      ${paid?`<div><dt>Paid</dt><dd>${money(pq.now)}</dd></div>${pq.later?`<div><dt>Due ${PAYC().balanceDueDays||30} days before boarding</dt><dd>${money(pq.later)}</dd></div>`:''}<div class="wide"><dt>Payment reference</dt><dd>${esc(paid.paymentId||'')}</dd></div>`
+      ${paid?`<div><dt>Paid</dt><dd>${money(pq.now)}</dd></div>${pq.later?`<div><dt>Balance, due by ${pq.dueBy?longDay(parseDay(pq.dueBy)):'before boarding'}</dt><dd>${money(pq.later)}</dd></div>`:''}<div class="wide"><dt>Payment reference</dt><dd>${esc(paid.paymentId||'')}</dd></div>`
         :`<div><dt>${q.gst?'Total':'Estimated total'}</dt><dd>${money(q.total)}</dd></div>`}</dl>
      <p class="fine">${paid?`Keep the payment reference for your records. We’ll write to ${esc(email)} to plan the details.`:'This is a preview, so your request was not sent anywhere yet. Booking will open here soon.'}</p>`;
     flapBoard($('.board',f),names,[flapDay(start),flapDay(end)],status);

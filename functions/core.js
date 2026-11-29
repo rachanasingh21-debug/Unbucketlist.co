@@ -40,11 +40,11 @@ function validate(body, { OFFERS, PAY }, today = new Date()) {
   if (!name) throw bad('Add your name so we know who is travelling.');
   if (!/^\S+@\S+\.\S+$/.test(email)) throw bad('Add an email address we can reply to.');
   const of = list[offer];
-  const quote = { ...PAY.quote(of.price, pax) };   // a plain object of this realm (Firestore refuses objects made inside the vm)
+  const quote = { ...PAY.quote(place, of.price, pax, m[0], new Date(today0).toISOString().slice(0, 10)) };   // a plain object of this realm (Firestore refuses objects made inside the vm)
   if (!(quote.now > 0)) throw bad('This trip has no price yet.');
   const end = new Date(start + (of.days - 1) * DAY).toISOString().slice(0, 10);
   return { place, offer, offerName: of.name, days: of.days, pricePerPerson: of.price, pax, start: m[0], end, name, email, quote,
-    charge: PAY.charge, depositPct: PAY.depositPct, gstPct: PAY.gstPct || 0 };
+    kind: quote.kind, gstPct: PAY.gstPct || 0, tcsPct: quote.tcs ? PAY.tcsPct : 0 };
 }
 
 const safeEqual = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
