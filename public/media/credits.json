@@ -390,6 +390,22 @@
    "license": "CC BY-SA 4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Gurez_Valley_04.jpg",
    "caption": "Gurez valley"
+  },
+  {
+   "file": "gurez-2.jpg",
+   "title": "File:Summer Trails.jpg",
+   "author": "Sarmad8bit",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Summer_Trails.jpg",
+   "caption": "Gurez"
+  },
+  {
+   "file": "gurez-3.jpg",
+   "title": "File:Empty shikara on Dal Lake, Srinagar, India 2013-08-23 (flickr 9967093983).jpg",
+   "author": "Fulvio Spada from Torino, Italy",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Empty_shikara_on_Dal_Lake,_Srinagar,_India_2013-08-23_(flickr_9967093983).jpg",
+   "caption": "A houseboat in Srinagar"
   }
  ],
  "spiti": [
@@ -530,6 +546,14 @@
    "license": "CC BY-SA 4.0",
    "source": "https://commons.wikimedia.org/wiki/File:The_Ruins_of_St._Paul%27s_in_Macau.jpg",
    "caption": "St Paul's, Macau"
+  },
+  {
+   "file": "hongkong-3.jpg",
+   "title": "File:International Commerce Centre on Victoria Harbour.jpg",
+   "author": "Wilfredor",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:International_Commerce_Centre_on_Victoria_Harbour.jpg",
+   "caption": "Victoria Harbour"
   }
  ],
  "nagaland": [
@@ -672,6 +696,118 @@
    "license": "CC BY 2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Issyk-Kul,_Kyrgyzstan_(44573339822).jpg",
    "caption": "Skazka canyon"
+  },
+  {
+   "file": "kyrgyzstan-2.jpg",
+   "title": "File:Jeti-Ögüz Rocks - Issyk-Kul Region, Jeti-Oguz District.jpg",
+   "author": "Jiří Komárek",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeti-%C3%96g%C3%BCz_Rocks_-_Issyk-Kul_Region,_Jeti-Oguz_District.jpg",
+   "caption": "Jeti-Oguz"
+  }
+ ],
+ "odisha": [
+  {
+   "file": "odisha-1.jpg",
+   "title": "File:Wheel engraved in the 13th century built Konark Sun Temple in Orissa, India.jpg",
+   "author": "Joydeep",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa,_India.jpg",
+   "caption": "Konark Sun Temple"
+  },
+  {
+   "file": "odisha-2.jpg",
+   "title": "File:Odissi dancer at Khajuraho Dance Festival 2026 002.jpg",
+   "author": "Suyash Dwivedi",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Odissi_dancer_at_Khajuraho_Dance_Festival_2026_002.jpg",
+   "caption": "Odissi dance"
+  },
+  {
+   "file": "odisha-3.jpg",
+   "title": "File:Chilika Lake (36867).jpg",
+   "author": "Hellohappy",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chilika_Lake_(36867).jpg",
+   "caption": "Chilika lagoon"
+  }
+ ],
+ "kutch": [
+  {
+   "file": "kutch-1.jpg",
+   "title": "File:Rann of Kutch - White Desert 2.jpg",
+   "author": "Superfast1111",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rann_of_Kutch_-_White_Desert_2.jpg",
+   "caption": "The White Rann"
+  },
+  {
+   "file": "kutch-2.jpg",
+   "title": "File:'WHITE DESERT' at Dhordo in Great Rann of Kutch.JPG",
+   "author": "Rudolph.A.furtado",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:%27WHITE_DESERT%27_at_Dhordo_in_Great_Rann_of_Kutch.JPG",
+   "caption": "Rann Utsav"
+  },
+  {
+   "file": "kutch-3.jpg",
+   "title": "File:Sun Temple, Modhera - Sabha Mandap 01.jpg",
+   "author": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sun_Temple,_Modhera_-_Sabha_Mandap_01.jpg",
+   "caption": "Modhera Sun Temple"
+  }
+ ],
+ "meghalaya": [
+  {
+   "file": "meghalaya-1.jpg",
+   "title": "File:Living root bridge, Maghalaya, India1.jpg",
+   "author": "Joydeep Chakraborty",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Living_root_bridge,_Maghalaya,_India1.jpg",
+   "caption": "Living root bridge"
+  },
+  {
+   "file": "meghalaya-2.jpg",
+   "title": "File:Laitlum Canyon, Meghalaya.jpg",
+   "author": "Medhi jyoti",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Laitlum_Canyon,_Meghalaya.jpg",
+   "caption": "Laitlum canyon"
+  },
+  {
+   "file": "meghalaya-3.jpg",
+   "title": "File:Dawki Bridge and Umngot River.jpg",
+   "author": "ANKAN",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dawki_Bridge_and_Umngot_River.jpg",
+   "caption": "Umngot river"
+  }
+ ],
+ "zanskar": [
+  {
+   "file": "zanskar-1.jpg",
+   "title": "File:SE Facade Phuktal Zanskar Ladakh Jun24 A7CR 00617.jpg",
+   "author": "Timothy A. Gonsalves",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:SE_Facade_Phuktal_Zanskar_Ladakh_Jun24_A7CR_00617.jpg",
+   "caption": "Phugtal monastery"
+  },
+  {
+   "file": "zanskar-2.jpg",
+   "title": "File:Road Padum Zanskar Range Jun24 A7CR 00818.jpg",
+   "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Road_Padum_Zanskar_Range_Jun24_A7CR_00818.jpg",
+   "caption": "Padum"
+  },
+  {
+   "file": "zanskar-3.jpg",
+   "title": "File:Karsha Gompa Full View Zanskar Ladakh Oct22 A7C 04024.jpg",
+   "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karsha_Gompa_Full_View_Zanskar_Ladakh_Oct22_A7C_04024.jpg",
+   "caption": "Karsha, Zanskar"
   }
  ]
 }
