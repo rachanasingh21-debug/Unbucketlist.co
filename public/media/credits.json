@@ -381,5 +381,85 @@
    "source": "https://commons.wikimedia.org/wiki/File:Machapuchare_ABC.jpg",
    "caption": "Machapuchare"
   }
+ ],
+ "gurez": [
+  {
+   "file": "gurez-1.jpg",
+   "title": "File:Gurez Valley 04.jpg",
+   "author": "Journo Mohsin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gurez_Valley_04.jpg",
+   "caption": "Gurez valley"
+  }
+ ],
+ "spiti": [
+  {
+   "file": "spiti-1.jpg",
+   "title": "File:Kee monastery Spiti Valley (edited).jpg",
+   "author": "Original: Kulbhushan Singh Suryawanshi (website) Derivative work: Aristeas",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kee_monastery_Spiti_Valley_(edited).jpg",
+   "caption": "Key monastery"
+  },
+  {
+   "file": "spiti-2.jpg",
+   "title": "File:Chandra Taal (Lake) Campsite, HP, India,D35 7502 nx01 01.jpg",
+   "author": "Adarsh Patel",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chandra_Taal_(Lake)_Campsite,_HP,_India,D35_7502_nx01_01.jpg",
+   "caption": "Chandratal"
+  },
+  {
+   "file": "spiti-3.jpg",
+   "title": "File:Chitkul the last village of India.jpg",
+   "author": "Smathur910",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chitkul_the_last_village_of_India.jpg",
+   "caption": "Chitkul"
+  }
+ ],
+ "ziro": [
+  {
+   "file": "ziro-1.jpg",
+   "title": "File:An Apatani Old lady in Ziro valley of Arunachal Pradesh.jpg",
+   "author": "Arunachal2007",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:An_Apatani_Old_lady_in_Ziro_valley_of_Arunachal_Pradesh.jpg",
+   "caption": "Ziro valley"
+  },
+  {
+   "file": "ziro-2.jpg",
+   "title": "File:Paddy fields at Ziro, Arunachal Pradesh, India (edit).jpg",
+   "author": "Ashwani Kumar Derivative work: UnpetitproleX",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Paddy_fields_at_Ziro,_Arunachal_Pradesh,_India_(edit).jpg",
+   "caption": "Ziro rice fields"
+  }
+ ],
+ "mongolia": [
+  {
+   "file": "mongolia-1.jpg",
+   "title": "File:PrezHorseHustai.jpg",
+   "author": "Kelsey rideout at English Wikipedia",
+   "license": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:PrezHorseHustai.jpg",
+   "caption": "Przewalski's horses, Hustai"
+  },
+  {
+   "file": "mongolia-2.jpg",
+   "title": "File:Złota Stupa w klasztorze Erdene Dzuu 01.jpg",
+   "author": "Marcin Konsek",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Z%C5%82ota_Stupa_w_klasztorze_Erdene_Dzuu_01.jpg",
+   "caption": "Erdene Zuu"
+  },
+  {
+   "file": "mongolia-3.jpg",
+   "title": "File:Käfer an Ger, Steppe Eco Camp Mongolei.jpg",
+   "author": "GerritR",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:K%C3%A4fer_an_Ger,_Steppe_Eco_Camp_Mongolei.jpg",
+   "caption": "A ger on the steppe"
+  }
  ]
 }
