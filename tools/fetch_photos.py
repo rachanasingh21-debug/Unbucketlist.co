@@ -59,25 +59,32 @@ def build_js():
 
 
 def main(place, queries):
+    """Replaces the place's photos (ADD=1 keeps the ones it has and adds to them). Saves after every photo, skips a query that keeps failing."""
     path = os.path.join(MEDIA, 'credits.json'); credits = json.load(open(path))
-    out, used = [], set()
-    for n, q in enumerate(queries, 1):
+    rep = int(os.environ.get('REPLACE') or 0)   # REPLACE=2: swap only <place>-2.jpg for the first query's photo
+    out = list(credits.get(place, [])) if os.environ.get('ADD') or rep else []
+    used = {x['title'] for x in out}
+    for q in queries:
         caption = q.split('|')[1] if '|' in q else None; q = q.split('|')[0]
-        hit = find(q, used)
-        if not hit: print(f'  {place}-{n}: nothing free and landscape for "{q}"'); continue
-        used.add(hit['title']); f = f'{place}-{len(out) + 1}.jpg'
-        for i in range(6):
-            try: data = urllib.request.urlopen(urllib.request.Request(hit['thumb'], headers=UA), timeout=60).read(); break
-            except Exception as e:
-                if i == 5: raise
-                time.sleep(15 * (i + 1))
+        try:
+            hit = find(q, used)
+            if not hit: print(f'  {place}: nothing free and landscape for "{q}"', flush=True); continue
+            used.add(hit['title']); f = f'{place}-{rep or len(out) + 1}.jpg'
+            for i in range(6):
+                try: data = urllib.request.urlopen(urllib.request.Request(hit['thumb'], headers=UA), timeout=60).read(); break
+                except Exception:
+                    if i == 5: raise
+                    time.sleep(20 * (i + 1))
+        except Exception as e:
+            print(f'  {place}: gave up on "{q}" ({e})', flush=True); continue
         open(os.path.join(MEDIA, f), 'wb').write(data)
-        out.append({'file': f, 'title': hit['title'], 'author': hit['author'], 'license': hit['license'], 'source': hit['source'],
-                    'caption': caption or q})
-        print(f'  {f}: {hit["title"]} · {hit["license"]} · {len(data) // 1024} KB')
-    credits[place] = out
-    json.dump(credits, open(path, 'w'), ensure_ascii=False, indent=1)
-    build_js()
+        item = {'file': f, 'title': hit['title'], 'author': hit['author'], 'license': hit['license'], 'source': hit['source'], 'caption': caption or q}
+        if rep: out[rep - 1] = item
+        else: out.append(item)
+        credits = json.load(open(path)); credits[place] = out
+        json.dump(credits, open(path, 'w'), ensure_ascii=False, indent=1); build_js()
+        print(f'  {f}: {hit["title"]} · {hit["license"]} · {len(data) // 1024} KB', flush=True)
+        if rep: break   # one swap: the later queries are only fallbacks
 
 
 if __name__ == '__main__':

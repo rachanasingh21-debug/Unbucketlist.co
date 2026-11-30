@@ -462,5 +462,171 @@ window.CREDITS = {
    "source": "https://commons.wikimedia.org/wiki/File:K%C3%A4fer_an_Ger,_Steppe_Eco_Camp_Mongolei.jpg",
    "caption": "A ger on the steppe"
   }
+ ],
+ "kazakhstan": [
+  {
+   "file": "kazakhstan-1.jpg",
+   "title": "File:Charyn Canyon, Kazakhstan 03.jpg",
+   "author": "Bgag",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Charyn_Canyon,_Kazakhstan_03.jpg",
+   "caption": "Charyn canyon"
+  },
+  {
+   "file": "kazakhstan-2.jpg",
+   "title": "File:Kaindy lake after rain.jpg",
+   "author": "Katariyakartikey",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kaindy_lake_after_rain.jpg",
+   "caption": "Kaindy lake"
+  },
+  {
+   "file": "kazakhstan-3.jpg",
+   "title": "File:Big Almaty Lake from pass.jpg",
+   "author": "BitLord~ruwiki",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Big_Almaty_Lake_from_pass.jpg",
+   "caption": "Big Almaty Lake"
+  }
+ ],
+ "taiwan": [
+  {
+   "file": "taiwan-1.jpg",
+   "title": "File:Taroko-Gorge Hualien Taiwan Pudu-Bridge-at-Taroko-National-Park-01.jpg",
+   "author": "CEphoto, Uwe Aranas",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Taroko-Gorge_Hualien_Taiwan_Pudu-Bridge-at-Taroko-National-Park-01.jpg",
+   "caption": "Taroko Gorge"
+  },
+  {
+   "file": "taiwan-2.jpg",
+   "title": "File:A-Zhu Peanut Ice Cream Roll, Jiufen Old Street, 2024.jpg",
+   "author": "Another Believer",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:A-Zhu_Peanut_Ice_Cream_Roll,_Jiufen_Old_Street,_2024.jpg",
+   "caption": "Jiufen"
+  },
+  {
+   "file": "taiwan-3.jpg",
+   "title": "File:Nantou-County Taiwan Sun-Moon-Lake-Ropeway-02.jpg",
+   "author": "CEphoto, Uwe Aranas",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nantou-County_Taiwan_Sun-Moon-Lake-Ropeway-02.jpg",
+   "caption": "Sun Moon Lake"
+  }
+ ],
+ "hongkong": [
+  {
+   "file": "hongkong-1.jpg",
+   "title": "File:USS Essex visit to Hong Kong 150610-N-FV739-266.jpg",
+   "author": "Seaman Christopher Veloicaza",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:USS_Essex_visit_to_Hong_Kong_150610-N-FV739-266.jpg",
+   "caption": "Dragon's Back"
+  },
+  {
+   "file": "hongkong-2.jpg",
+   "title": "File:The Ruins of St. Paul's in Macau.jpg",
+   "author": "BenjPhoto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Ruins_of_St._Paul%27s_in_Macau.jpg",
+   "caption": "St Paul's, Macau"
+  }
+ ],
+ "nagaland": [
+  {
+   "file": "nagaland-1.jpg",
+   "title": "File:Hornbill Festival Nagaland 01.jpg",
+   "author": "Kaushik Mishra",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hornbill_Festival_Nagaland_01.jpg",
+   "caption": "Hornbill Festival"
+  },
+  {
+   "file": "nagaland-2.jpg",
+   "title": "File:Khonoma village, Nagaland, India.jpg",
+   "author": "Joli Rumi",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Khonoma_village,_Nagaland,_India.jpg",
+   "caption": "Khonoma"
+  },
+  {
+   "file": "nagaland-3.jpg",
+   "title": "File:Breathtaking beauty of Dzukou Valley in Manipur-Nagaland border (edit).jpg",
+   "author": "Original: Samudra Bikash Hazarika Derivative work: UnpetitproleX",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_(edit).jpg",
+   "caption": "Kohima"
+  }
+ ],
+ "mizoram": [
+  {
+   "file": "mizoram-1.jpg",
+   "title": "File:Aizawl City in 2023.jpg",
+   "author": "Robjersey",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aizawl_City_in_2023.jpg",
+   "caption": "Aizawl"
+  },
+  {
+   "file": "mizoram-2.jpg",
+   "title": "File:Vantawng falls base Pond Mizoram India.jpg",
+   "author": "Photos Worldwide",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vantawng_falls_base_Pond_Mizoram_India.jpg",
+   "caption": "Vantawng falls"
+  },
+  {
+   "file": "mizoram-3.jpg",
+   "title": "File:Reiek.JPG",
+   "author": "Coolcolney",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Reiek.JPG",
+   "caption": "Reiek"
+  }
+ ],
+ "andaman": [
+  {
+   "file": "andaman-1.jpg",
+   "title": "File:Radhanagar Beach in the Andaman Islands.jpg",
+   "author": "La Vacanza Travel Private Limited",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Radhanagar_Beach_in_the_Andaman_Islands.jpg",
+   "caption": "Radhanagar beach"
+  },
+  {
+   "file": "andaman-2.jpg",
+   "title": "File:Havelock Island, Mangrove tree on the beach, Andaman Islands.jpg",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Havelock_Island,_Mangrove_tree_on_the_beach,_Andaman_Islands.jpg",
+   "caption": "Havelock"
+  },
+  {
+   "file": "andaman-3.jpg",
+   "title": "File:Shaheed Island, Andaman Islands, Tropical beach.jpg",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Shaheed_Island,_Andaman_Islands,_Tropical_beach.jpg",
+   "caption": "Neil island"
+  }
+ ],
+ "srilanka": [
+  {
+   "file": "srilanka-1.jpg",
+   "title": "File:Sigiriya.jpg",
+   "author": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+   "caption": "Sigiriya"
+  },
+  {
+   "file": "srilanka-2.jpg",
+   "title": "File:Nine arch bridge, Ella, Sri lanka.jpg",
+   "author": "Ishan shanuka",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nine_arch_bridge,_Ella,_Sri_lanka.jpg",
+   "caption": "Nine Arch bridge"
+  }
  ]
 };
