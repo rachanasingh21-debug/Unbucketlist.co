@@ -330,5 +330,57 @@ window.CREDITS = {
    "source": "https://commons.wikimedia.org/wiki/File:Leh_Palace_-_Leh_-_Ladakh_-_View_from_Shanti_Stupa.jpg",
    "caption": "Leh Palace from Shanti Stupa"
   }
+ ],
+ "apricot": [
+  {
+   "file": "apricot-1.jpg",
+   "title": "File:Dah Nala is a beautiful rivulet in Ladakh in the Aryan Valley..jpg",
+   "author": "Lt.harsh3",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dah_Nala_is_a_beautiful_rivulet_in_Ladakh_in_the_Aryan_Valley..jpg",
+   "caption": "Apricot blossom"
+  },
+  {
+   "file": "apricot-2.jpg",
+   "title": "File:Balti Women Buckwheat Turtuk Mar19 DSC01118.jpg",
+   "author": "KartikiGonsalves",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Balti_Women_Buckwheat_Turtuk_Mar19_DSC01118.jpg",
+   "caption": "Turtuk"
+  },
+  {
+   "file": "apricot-3.jpg",
+   "title": "File:Alchi Monastery 01.jpg",
+   "author": "Bernard Gagnon",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Alchi_Monastery_01.jpg",
+   "caption": "Alchi"
+  }
+ ],
+ "nepal": [
+  {
+   "file": "nepal-1.jpg",
+   "title": "File:Annapurna Massif-IMG 5221-Pano.jpg",
+   "author": "Bijay Chaurasia",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Annapurna_Massif-IMG_5221-Pano.jpg",
+   "caption": "Annapurna Base Camp"
+  },
+  {
+   "file": "nepal-2.jpg",
+   "title": "File:Mount Dhaulagiri From Poon Hill.jpg",
+   "author": "Sajjan811",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mount_Dhaulagiri_From_Poon_Hill.jpg",
+   "caption": "Poon Hill sunrise"
+  },
+  {
+   "file": "nepal-3.jpg",
+   "title": "File:Machapuchare ABC.jpg",
+   "author": "Ben Tubby",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Machapuchare_ABC.jpg",
+   "caption": "Machapuchare"
+  }
  ]
 };

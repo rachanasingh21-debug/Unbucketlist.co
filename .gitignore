@@ -4,3 +4,6 @@ node_modules/
 # copied from public/ at deploy time (see firebase.json predeploy)
 functions/offers.js
 functions/pay-config.js
+# map build caches (elevation and Blue Marble tiles, rebuilt on demand by tools/build_relief.py)
+tools/bm/
+tools/terrain/
