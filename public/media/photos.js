@@ -472,11 +472,11 @@ window.CREDITS = {
   },
   {
    "file": "mongolia-3.jpg",
-   "title": "File:Käfer an Ger, Steppe Eco Camp Mongolei.jpg",
-   "author": "GerritR",
+   "title": "File:Krajobraz w Parku Narodowym Gorchi-Tereldż 63.JPG",
+   "author": "Marcin Konsek",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:K%C3%A4fer_an_Ger,_Steppe_Eco_Camp_Mongolei.jpg",
-   "caption": "A ger on the steppe"
+   "source": "https://commons.wikimedia.org/wiki/File:Krajobraz_w_Parku_Narodowym_Gorchi-Tereld%C5%BC_63.JPG",
+   "caption": "Terelj"
   }
  ],
  "kazakhstan": [
@@ -516,10 +516,10 @@ window.CREDITS = {
   },
   {
    "file": "taiwan-2.jpg",
-   "title": "File:A-Zhu Peanut Ice Cream Roll, Jiufen Old Street, 2024.jpg",
+   "title": "File:Jiufen, November 27, 2024 - 181.jpg",
    "author": "Another Believer",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:A-Zhu_Peanut_Ice_Cream_Roll,_Jiufen_Old_Street,_2024.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Jiufen,_November_27,_2024_-_181.jpg",
    "caption": "Jiufen"
   },
   {
@@ -669,6 +669,14 @@ window.CREDITS = {
    "license": "CC BY 2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Phobjika_Valley_view,_Bhutan.jpg",
    "caption": "Phobjikha valley"
+  },
+  {
+   "file": "bhutan-2.jpg",
+   "title": "File:Punakha Dzong 2019-08-25 a.jpg",
+   "author": "Christopher J. Fynn",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong_2019-08-25_a.jpg",
+   "caption": "Punakha Dzong"
   }
  ],
  "russia": [
@@ -705,6 +713,14 @@ window.CREDITS = {
    "license": "CC BY-SA 4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jeti-%C3%96g%C3%BCz_Rocks_-_Issyk-Kul_Region,_Jeti-Oguz_District.jpg",
    "caption": "Jeti-Oguz"
+  },
+  {
+   "file": "kyrgyzstan-3.jpg",
+   "title": "File:Arashan River in Altyn Arashan, Kyrgyzstan.jpg",
+   "author": "Adam Harangozó",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Arashan_River_in_Altyn_Arashan,_Kyrgyzstan.jpg",
+   "caption": "Altyn-Arashan"
   }
  ],
  "odisha": [
@@ -744,11 +760,11 @@ window.CREDITS = {
   },
   {
    "file": "kutch-2.jpg",
-   "title": "File:'WHITE DESERT' at Dhordo in Great Rann of Kutch.JPG",
-   "author": "Rudolph.A.furtado",
-   "license": "CC0",
-   "source": "https://commons.wikimedia.org/wiki/File:%27WHITE_DESERT%27_at_Dhordo_in_Great_Rann_of_Kutch.JPG",
-   "caption": "Rann Utsav"
+   "title": "File:Rann of Kutch from Kala Dungar.jpg",
+   "author": "Sudha Kulkarni",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rann_of_Kutch_from_Kala_Dungar.jpg",
+   "caption": "Kala Dungar"
   },
   {
    "file": "kutch-3.jpg",
@@ -770,11 +786,11 @@ window.CREDITS = {
   },
   {
    "file": "meghalaya-2.jpg",
-   "title": "File:Laitlum Canyon, Meghalaya.jpg",
-   "author": "Medhi jyoti",
-   "license": "CC BY 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Laitlum_Canyon,_Meghalaya.jpg",
-   "caption": "Laitlum canyon"
+   "title": "File:Living root bridge of Mawllinnong, East Khasi Hills.jpg",
+   "author": "Sanjibroy56",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Living_root_bridge_of_Mawllinnong,_East_Khasi_Hills.jpg",
+   "caption": "Sohra"
   },
   {
    "file": "meghalaya-3.jpg",
