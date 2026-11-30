@@ -1,307 +1,80 @@
 {
- "lofoten": [
+ "apricot": [
   {
-   "file": "lofoten-1.jpg",
-   "title": "File:Reine_i_Lofoten_LC0148.jpg",
-   "author": "Jörg Hempel",
-   "license": "CC BY-SA 2.0 de",
-   "source": "https://commons.wikimedia.org/wiki/File:Reine_i_Lofoten_LC0148.jpg",
-   "caption": "Reine"
-  },
-  {
-   "file": "lofoten-2.jpg",
-   "title": "File:At_Eliassen_Rorbuer_fishermen_cabin_area_in_Hamnøya,_Moskenes,_Lofoten,_Norway,_2015_April_-_2.jpg",
-   "author": "Ximonic (Simo Räsänen)",
+   "file": "apricot-2.jpg",
+   "title": "File:Balti Women Buckwheat Turtuk Mar19 DSC01118.jpg",
+   "author": "KartikiGonsalves",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:At_Eliassen_Rorbuer_fishermen_cabin_area_in_Hamn%C3%B8ya%2C_Moskenes%2C_Lofoten%2C_Norway%2C_2015_April_-_2.jpg",
-   "caption": "Rorbu cabins, Hamnøy"
+   "source": "https://commons.wikimedia.org/wiki/File:Balti_Women_Buckwheat_Turtuk_Mar19_DSC01118.jpg",
+   "caption": "Turtuk"
   },
   {
-   "file": "lofoten-3.jpg",
-   "title": "File:Aurora_Borealis_(Northern_Light)_over_Reine,_Lofoten,_Norway.jpg",
-   "author": "Christoph Strässler",
-   "license": "CC BY-SA 2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Aurora_Borealis_%28Northern_Light%29_over_Reine%2C_Lofoten%2C_Norway.jpg",
-   "caption": "Northern lights over Reine"
+   "file": "apricot-3.jpg",
+   "title": "File:A Lady in White Dress, Hunder Sand Dunes, Nubra Valley, Ladakh.jpg",
+   "author": "RPSkokie",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Lady_in_White_Dress,_Hunder_Sand_Dunes,_Nubra_Valley,_Ladakh.jpg",
+   "caption": "Hunder dunes"
+  },
+  {
+   "file": "apricot-1.jpg",
+   "title": "File:Dah Nala is a beautiful rivulet in Ladakh in the Aryan Valley..jpg",
+   "author": "Lt.harsh3",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dah_Nala_is_a_beautiful_rivulet_in_Ladakh_in_the_Aryan_Valley..jpg",
+   "caption": "Dah, in the Aryan valley"
   }
  ],
- "patagonia": [
+ "nepal": [
   {
-   "file": "patagonia-1.jpg",
-   "title": "File:Towers_of_Paine_-_Torres_del_Paine_National_Park_13.jpg",
-   "author": "Thomas Fuhrmann",
+   "file": "nepal-1.jpg",
+   "title": "File:Annapurna Massif-IMG 5221-Pano.jpg",
+   "author": "Bijay Chaurasia",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Towers_of_Paine_-_Torres_del_Paine_National_Park_13.jpg",
-   "caption": "The towers of Paine"
+   "source": "https://commons.wikimedia.org/wiki/File:Annapurna_Massif-IMG_5221-Pano.jpg",
+   "caption": "Annapurna Base Camp"
   },
   {
-   "file": "patagonia-2.jpg",
-   "title": "File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg",
-   "author": "Pedro Szekely from Los Angeles, USA",
-   "license": "CC BY-SA 2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg",
-   "caption": "Cuernos del Paine"
-  },
-  {
-   "file": "patagonia-3.jpg",
-   "title": "File:Glaciar_Grey,_Parque_Nacional_Torres_del_Paine,_Chile4.jpg",
-   "author": "Diego Delso",
-   "license": "CC BY-SA 3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Glaciar_Grey%2C_Parque_Nacional_Torres_del_Paine%2C_Chile4.jpg",
-   "caption": "Grey Glacier"
-  }
- ],
- "kyoto": [
-  {
-   "file": "kyoto-1.jpg",
-   "title": "File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
-   "author": "Basile Morin",
+   "file": "nepal-2.jpg",
+   "title": "File:Mount Dhaulagiri From Poon Hill.jpg",
+   "author": "Sajjan811",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg",
-   "caption": "Fushimi Inari Taisha"
+   "source": "https://commons.wikimedia.org/wiki/File:Mount_Dhaulagiri_From_Poon_Hill.jpg",
+   "caption": "Poon Hill sunrise"
   },
   {
-   "file": "kyoto-2.jpg",
-   "title": "File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg",
-   "author": "Basile Morin",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day%2C_Kyoto%2C_Japan.jpg",
-   "caption": "Kinkaku-ji, the Golden Pavilion"
-  },
-  {
-   "file": "kyoto-3.jpg",
-   "title": "File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg",
-   "author": "Basile Morin",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Bamboo_Forest%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg",
-   "caption": "Arashiyama bamboo grove"
-  }
- ],
- "rajasthan": [
-  {
-   "file": "rajasthan-1.jpg",
-   "title": "File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
-   "author": "Chainwit.",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
-   "caption": "Hawa Mahal, Jaipur"
-  },
-  {
-   "file": "rajasthan-3.jpg",
-   "title": "File:Jaisalmer_Fort,_India.jpg",
-   "author": "Clément Bardot",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort%2C_India.jpg",
-   "caption": "Jaisalmer Fort"
-  }
- ],
- "santorini": [
-  {
-   "file": "santorini-1.jpg",
-   "title": "File:Oia_-_Santorini_2019.jpg",
-   "author": "User:Anna.Tsolidou",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Oia_-_Santorini_2019.jpg",
-   "caption": "Oia"
-  },
-  {
-   "file": "santorini-2.jpg",
-   "title": "File:Santorin_(GR),_Fira,_Caldera_--_2017_--_2615.jpg",
-   "author": "Dietmar Rabich",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Santorin_%28GR%29%2C_Fira%2C_Caldera_--_2017_--_2615.jpg",
-   "caption": "The caldera from Fira"
-  },
-  {
-   "file": "santorini-3.jpg",
-   "title": "File:Ship_procession_fresco,_part_1,_Akrotiri,_Greece.jpg",
-   "author": "Unknown (public domain)",
-   "license": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Ship_procession_fresco%2C_part_1%2C_Akrotiri%2C_Greece.jpg",
-   "caption": "Ship fresco from Akrotiri"
-  }
- ],
- "maldives": [
-  {
-   "file": "maldives-1.jpg",
-   "title": "File:Maldives_-_aerial_view4.jpg",
-   "author": "Hotel Kaesong",
-   "license": "CC BY-SA 2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Maldives_-_aerial_view4.jpg",
-   "caption": "Atolls from the air"
-  },
-  {
-   "file": "maldives-2.jpg",
-   "title": "File:Diamonds_Thudufushi_Beach_and_Water_Villas,_May_2017_-03.jpg",
-   "author": "Martin Falbisoner (1978–)",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Diamonds_Thudufushi_Beach_and_Water_Villas%2C_May_2017_-03.jpg",
-   "caption": "Overwater villas"
-  },
-  {
-   "file": "maldives-3.jpg",
-   "title": "File:Beach_under_palm_trees._Eriyadu,_Maldives.jpg",
-   "author": "Ввласенко",
-   "license": "CC BY-SA 3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Beach_under_palm_trees._Eriyadu%2C_Maldives.jpg",
-   "caption": "Eriyadu beach"
-  }
- ],
- "iceland": [
-  {
-   "file": "iceland-1.jpg",
-   "title": "File:Skógafoss_July_2014.JPG",
-   "author": "Martin Falbisoner (1978–)",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_July_2014.JPG",
-   "caption": "Skógafoss",
-   "pos": "78% 50%"
-  },
-  {
-   "file": "iceland-2.jpg",
-   "title": "File:021_Wild_smiling_harbor_seal_at_Jökulsárlón_(Iceland)_Photo_by_Giles_Laurent.jpg",
-   "author": "© Giles Laurent , gileslaurent.com , License CC BY-SA",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:021_Wild_smiling_harbor_seal_at_J%C3%B6kuls%C3%A1rl%C3%B3n_%28Iceland%29_Photo_by_Giles_Laurent.jpg",
-   "caption": "Harbour seal, Jökulsárlón"
-  },
-  {
-   "file": "iceland-3.jpg",
-   "title": "File:Island_Vatnajökull_02.JPG",
-   "author": "Zairon",
-   "license": "CC BY-SA 3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Island_Vatnaj%C3%B6kull_02.JPG",
-   "caption": "Vatnajökull"
-  }
- ],
- "serengeti": [
-  {
-   "file": "serengeti-1.jpg",
-   "title": "File:Serengeti_wildebeest_migration_JF.jpg",
-   "author": "Wolves201",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Serengeti_wildebeest_migration_JF.jpg",
-   "caption": "The wildebeest migration"
-  },
-  {
-   "file": "serengeti-2.jpg",
-   "title": "File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
-   "author": "© Giles Laurent , gileslaurent.com , License CC BY-SA",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
-   "caption": "Lion on the kopjes"
-  },
-  {
-   "file": "serengeti-3.jpg",
-   "title": "File:Acacia_tree_on_a_sunrise_safari_at_the_Serengeti_National_Park,_Tanzania.jpg",
-   "author": "Daniel Zaas",
-   "license": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Acacia_tree_on_a_sunrise_safari_at_the_Serengeti_National_Park%2C_Tanzania.jpg",
-   "caption": "Acacia at sunrise"
-  }
- ],
- "bali": [
-  {
-   "file": "bali-1.jpg",
-   "title": "File:Rice_terraces,_Bali.jpg",
-   "author": "© Vyacheslav Argenberg / https://www.vascoplanet.com/",
-   "license": "CC BY 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Rice_terraces%2C_Bali.jpg",
-   "caption": "Rice terraces"
-  },
-  {
-   "file": "bali-2.jpg",
-   "title": "File:Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg",
-   "author": "Photo by CEphoto, Uwe Aranas or alternatively © CEphoto, Uwe Aranas",
-   "license": "CC BY-SA 3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg",
-   "caption": "Pura Ulun Danu Bratan"
-  },
-  {
-   "file": "bali-3.jpg",
-   "title": "File:Jatiluwih_rice_terraces_SF0002.jpg",
-   "author": "Stefan Fussan",
-   "license": "CC BY-SA 3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Jatiluwih_rice_terraces_SF0002.jpg",
-   "caption": "Jatiluwih terraces"
-  }
- ],
- "peru": [
-  {
-   "file": "peru-1.jpg",
-   "title": "File:Machu_Picchu,_Perú,_2015-07-30,_DD_47.JPG",
-   "author": "Diego Delso",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG",
-   "caption": "Machu Picchu"
-  },
-  {
-   "file": "peru-2.jpg",
-   "title": "File:Machu_Picchu,_Perú,_2015-07-30,_DD_60.JPG",
-   "author": "Diego Delso",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_60.JPG",
-   "caption": "The citadel and Huayna Picchu"
-  },
-  {
-   "file": "peru-3.jpg",
-   "title": "File:Vinicunca,_Rainbow_Mountain.jpg",
-   "author": "Yifan Wang",
+   "file": "nepal-3.jpg",
+   "title": "File:Machapuchare ABC.jpg",
+   "author": "Ben Tubby",
    "license": "CC BY 2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Vinicunca%2C_Rainbow_Mountain.jpg",
-   "caption": "Vinicunca, Rainbow Mountain"
+   "source": "https://commons.wikimedia.org/wiki/File:Machapuchare_ABC.jpg",
+   "caption": "Machapuchare"
   }
  ],
- "morocco": [
+ "kyrgyzstan": [
   {
-   "file": "morocco-1.jpg",
-   "title": "File:2018_01_(Blue)_-_Chaouen.jpg",
-   "author": "Fbrandao.1963",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:2018_01_%28Blue%29_-_Chaouen.jpg",
-   "caption": "Chefchaouen"
+   "file": "kyrgyzstan-1.jpg",
+   "title": "File:Issyk-Kul, Kyrgyzstan (44573339822).jpg",
+   "author": "Ninara from Helsinki, Finland",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Issyk-Kul,_Kyrgyzstan_(44573339822).jpg",
+   "caption": "Skazka canyon"
   },
   {
-   "file": "morocco-2.jpg",
-   "title": "File:Erg_Chebbi_sunset.jpg",
-   "author": "Thomas Fuhrmann",
+   "file": "kyrgyzstan-2.jpg",
+   "title": "File:Jeti-Ögüz Rocks - Issyk-Kul Region, Jeti-Oguz District.jpg",
+   "author": "Jiří Komárek",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Erg_Chebbi_sunset.jpg",
-   "caption": "Erg Chebbi at sunset"
+   "source": "https://commons.wikimedia.org/wiki/File:Jeti-%C3%96g%C3%BCz_Rocks_-_Issyk-Kul_Region,_Jeti-Oguz_District.jpg",
+   "caption": "Jeti-Oguz"
   },
   {
-   "file": "morocco-3.jpg",
-   "title": "File:Jamaa_El_Fna,_Marrakesh,_Morocco,_20250124_1804_7017.jpg",
-   "author": "Jakub Hałun",
-   "license": "CC BY 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Jamaa_El_Fna%2C_Marrakesh%2C_Morocco%2C_20250124_1804_7017.jpg",
-   "caption": "Jemaa el-Fnaa, Marrakesh"
-  }
- ],
- "newzealand": [
-  {
-   "file": "newzealand-1.jpg",
-   "title": "File:Milford_Sound_in_Fiordland_National_Park_01.jpg",
-   "author": "Krzysztof Golik (1987–)",
+   "file": "kyrgyzstan-3.jpg",
+   "title": "File:Arashan River in Altyn Arashan, Kyrgyzstan.jpg",
+   "author": "Adam Harangozó",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_01.jpg",
-   "caption": "Milford Sound"
-  },
-  {
-   "file": "newzealand-2.jpg",
-   "title": "File:Valley_of_Hooker_River_02.jpg",
-   "author": "Krzysztof Golik",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Valley_of_Hooker_River_02.jpg",
-   "caption": "Hooker Valley"
-  },
-  {
-   "file": "newzealand-3.jpg",
-   "title": "File:Church_of_the_Good_Shepherd,_Lake_Tekapo,_New_Zealand_03.jpg",
-   "author": "Michal Klajban",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd%2C_Lake_Tekapo%2C_New_Zealand_03.jpg",
-   "caption": "Church of the Good Shepherd, Tekapo"
+   "source": "https://commons.wikimedia.org/wiki/File:Arashan_River_in_Altyn_Arashan,_Kyrgyzstan.jpg",
+   "caption": "Altyn-Arashan"
   }
  ],
  "ladakh": [
@@ -330,56 +103,56 @@
    "caption": "Leh Palace from Shanti Stupa"
   }
  ],
- "apricot": [
+ "bali": [
   {
-   "file": "apricot-1.jpg",
-   "title": "File:Dah Nala is a beautiful rivulet in Ladakh in the Aryan Valley..jpg",
-   "author": "Lt.harsh3",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Dah_Nala_is_a_beautiful_rivulet_in_Ladakh_in_the_Aryan_Valley..jpg",
-   "caption": "Apricot blossom"
+   "file": "bali-1.jpg",
+   "title": "File:Rice_terraces,_Bali.jpg",
+   "author": "© Vyacheslav Argenberg / https://www.vascoplanet.com/",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rice_terraces%2C_Bali.jpg",
+   "caption": "Rice terraces"
   },
   {
-   "file": "apricot-2.jpg",
-   "title": "File:Balti Women Buckwheat Turtuk Mar19 DSC01118.jpg",
-   "author": "KartikiGonsalves",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Balti_Women_Buckwheat_Turtuk_Mar19_DSC01118.jpg",
-   "caption": "Turtuk"
+   "file": "bali-2.jpg",
+   "title": "File:Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg",
+   "author": "Photo by CEphoto, Uwe Aranas or alternatively © CEphoto, Uwe Aranas",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg",
+   "caption": "Pura Ulun Danu Bratan"
   },
   {
-   "file": "apricot-3.jpg",
-   "title": "File:Alchi Monastery 01.jpg",
-   "author": "Bernard Gagnon",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Alchi_Monastery_01.jpg",
-   "caption": "Alchi"
+   "file": "bali-3.jpg",
+   "title": "File:Jatiluwih_rice_terraces_SF0002.jpg",
+   "author": "Stefan Fussan",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jatiluwih_rice_terraces_SF0002.jpg",
+   "caption": "Jatiluwih terraces"
   }
  ],
- "nepal": [
+ "zanskar": [
   {
-   "file": "nepal-1.jpg",
-   "title": "File:Annapurna Massif-IMG 5221-Pano.jpg",
-   "author": "Bijay Chaurasia",
+   "file": "zanskar-1.jpg",
+   "title": "File:SE Facade Phuktal Zanskar Ladakh Jun24 A7CR 00617.jpg",
+   "author": "Timothy A. Gonsalves",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Annapurna_Massif-IMG_5221-Pano.jpg",
-   "caption": "Annapurna Base Camp"
+   "source": "https://commons.wikimedia.org/wiki/File:SE_Facade_Phuktal_Zanskar_Ladakh_Jun24_A7CR_00617.jpg",
+   "caption": "Phugtal monastery"
   },
   {
-   "file": "nepal-2.jpg",
-   "title": "File:Mount Dhaulagiri From Poon Hill.jpg",
-   "author": "Sajjan811",
+   "file": "zanskar-2.jpg",
+   "title": "File:Road Padum Zanskar Range Jun24 A7CR 00818.jpg",
+   "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Mount_Dhaulagiri_From_Poon_Hill.jpg",
-   "caption": "Poon Hill sunrise"
+   "source": "https://commons.wikimedia.org/wiki/File:Road_Padum_Zanskar_Range_Jun24_A7CR_00818.jpg",
+   "caption": "Padum"
   },
   {
-   "file": "nepal-3.jpg",
-   "title": "File:Machapuchare ABC.jpg",
-   "author": "Ben Tubby",
-   "license": "CC BY 2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Machapuchare_ABC.jpg",
-   "caption": "Machapuchare"
+   "file": "zanskar-3.jpg",
+   "title": "File:Karsha Gompa Full View Zanskar Ladakh Oct22 A7C 04024.jpg",
+   "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karsha_Gompa_Full_View_Zanskar_Ladakh_Oct22_A7C_04024.jpg",
+   "caption": "Karsha, Zanskar"
   }
  ],
  "gurez": [
@@ -523,11 +296,11 @@
   },
   {
    "file": "taiwan-3.jpg",
-   "title": "File:Nantou-County Taiwan Sun-Moon-Lake-Ropeway-02.jpg",
-   "author": "CEphoto, Uwe Aranas",
-   "license": "CC BY-SA 3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Nantou-County_Taiwan_Sun-Moon-Lake-Ropeway-02.jpg",
-   "caption": "Sun Moon Lake"
+   "title": "File:Alishan National Forest Recreation Area Sea of Clouds (Huaiwun).jpg",
+   "author": "Huaiwun",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Alishan_National_Forest_Recreation_Area_Sea_of_Clouds_(Huaiwun).jpg",
+   "caption": "Alishan"
   }
  ],
  "hongkong": [
@@ -541,11 +314,11 @@
   },
   {
    "file": "hongkong-2.jpg",
-   "title": "File:The Ruins of St. Paul's in Macau.jpg",
-   "author": "BenjPhoto",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:The_Ruins_of_St._Paul%27s_in_Macau.jpg",
-   "caption": "St Paul's, Macau"
+   "title": "File:Macau - Senado Square.jpg",
+   "author": "kewl",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Macau_-_Senado_Square.jpg",
+   "caption": "Senado Square, Macau"
   },
   {
    "file": "hongkong-3.jpg",
@@ -554,6 +327,32 @@
    "license": "CC0",
    "source": "https://commons.wikimedia.org/wiki/File:International_Commerce_Centre_on_Victoria_Harbour.jpg",
    "caption": "Victoria Harbour"
+  }
+ ],
+ "odisha": [
+  {
+   "file": "odisha-1.jpg",
+   "title": "File:Wheel engraved in the 13th century built Konark Sun Temple in Orissa, India.jpg",
+   "author": "Joydeep",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa,_India.jpg",
+   "caption": "Konark Sun Temple"
+  },
+  {
+   "file": "odisha-2.jpg",
+   "title": "File:Odissi dancer at Khajuraho Dance Festival 2026 002.jpg",
+   "author": "Suyash Dwivedi",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Odissi_dancer_at_Khajuraho_Dance_Festival_2026_002.jpg",
+   "caption": "Odissi dance"
+  },
+  {
+   "file": "odisha-3.jpg",
+   "title": "File:Chilika Lake (36867).jpg",
+   "author": "Hellohappy",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chilika_Lake_(36867).jpg",
+   "caption": "Chilika lagoon"
   }
  ],
  "nagaland": [
@@ -585,10 +384,10 @@
  "mizoram": [
   {
    "file": "mizoram-1.jpg",
-   "title": "File:Aizawl City in 2023.jpg",
-   "author": "Robjersey",
-   "license": "CC0",
-   "source": "https://commons.wikimedia.org/wiki/File:Aizawl_City_in_2023.jpg",
+   "title": "File:Aizawl View Point, Mizoram.jpg",
+   "author": "BhuyanBhaskar",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aizawl_View_Point,_Mizoram.jpg",
    "caption": "Aizawl"
   },
   {
@@ -634,120 +433,6 @@
    "caption": "Neil island"
   }
  ],
- "srilanka": [
-  {
-   "file": "srilanka-1.jpg",
-   "title": "File:Sigiriya.jpg",
-   "author": "Bernard Gagnon",
-   "license": "CC BY-SA 3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
-   "caption": "Sigiriya"
-  },
-  {
-   "file": "srilanka-2.jpg",
-   "title": "File:Nine arch bridge, Ella, Sri lanka.jpg",
-   "author": "Ishan shanuka",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Nine_arch_bridge,_Ella,_Sri_lanka.jpg",
-   "caption": "Nine Arch bridge"
-  },
-  {
-   "file": "srilanka-3.jpg",
-   "title": "File:Galle Fort lighthouse Leuchtturm (35113214702).jpg",
-   "author": "FLASHPACKER TRAVELGUIDE",
-   "license": "CC BY-SA 2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Galle_Fort_lighthouse_Leuchtturm_(35113214702).jpg",
-   "caption": "Galle Fort"
-  }
- ],
- "bhutan": [
-  {
-   "file": "bhutan-1.jpg",
-   "title": "File:Phobjika Valley view, Bhutan.jpg",
-   "author": "stull17",
-   "license": "CC BY 2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Phobjika_Valley_view,_Bhutan.jpg",
-   "caption": "Phobjikha valley"
-  },
-  {
-   "file": "bhutan-2.jpg",
-   "title": "File:Punakha Dzong 2019-08-25 a.jpg",
-   "author": "Christopher J. Fynn",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong_2019-08-25_a.jpg",
-   "caption": "Punakha Dzong"
-  }
- ],
- "russia": [
-  {
-   "file": "russia-1.jpg",
-   "title": "File:Saint Basil's Cathedral in winter, Moscow, Russia.jpg",
-   "author": "Vyacheslav Argenberg",
-   "license": "CC BY 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_winter,_Moscow,_Russia.jpg",
-   "caption": "St Basil's in winter"
-  },
-  {
-   "file": "russia-2.jpg",
-   "title": "File:00 2038 Winter Palace - Hermitage Museum (St. Petersburg).jpg",
-   "author": "W. Bulach",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:00_2038_Winter_Palace_-_Hermitage_Museum_(St._Petersburg).jpg",
-   "caption": "The Winter Palace"
-  }
- ],
- "kyrgyzstan": [
-  {
-   "file": "kyrgyzstan-1.jpg",
-   "title": "File:Issyk-Kul, Kyrgyzstan (44573339822).jpg",
-   "author": "Ninara from Helsinki, Finland",
-   "license": "CC BY 2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Issyk-Kul,_Kyrgyzstan_(44573339822).jpg",
-   "caption": "Skazka canyon"
-  },
-  {
-   "file": "kyrgyzstan-2.jpg",
-   "title": "File:Jeti-Ögüz Rocks - Issyk-Kul Region, Jeti-Oguz District.jpg",
-   "author": "Jiří Komárek",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Jeti-%C3%96g%C3%BCz_Rocks_-_Issyk-Kul_Region,_Jeti-Oguz_District.jpg",
-   "caption": "Jeti-Oguz"
-  },
-  {
-   "file": "kyrgyzstan-3.jpg",
-   "title": "File:Arashan River in Altyn Arashan, Kyrgyzstan.jpg",
-   "author": "Adam Harangozó",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Arashan_River_in_Altyn_Arashan,_Kyrgyzstan.jpg",
-   "caption": "Altyn-Arashan"
-  }
- ],
- "odisha": [
-  {
-   "file": "odisha-1.jpg",
-   "title": "File:Wheel engraved in the 13th century built Konark Sun Temple in Orissa, India.jpg",
-   "author": "Joydeep",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa,_India.jpg",
-   "caption": "Konark Sun Temple"
-  },
-  {
-   "file": "odisha-2.jpg",
-   "title": "File:Odissi dancer at Khajuraho Dance Festival 2026 002.jpg",
-   "author": "Suyash Dwivedi",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Odissi_dancer_at_Khajuraho_Dance_Festival_2026_002.jpg",
-   "caption": "Odissi dance"
-  },
-  {
-   "file": "odisha-3.jpg",
-   "title": "File:Chilika Lake (36867).jpg",
-   "author": "Hellohappy",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Chilika_Lake_(36867).jpg",
-   "caption": "Chilika lagoon"
-  }
- ],
  "kutch": [
   {
    "file": "kutch-1.jpg",
@@ -772,6 +457,50 @@
    "license": "CC BY-SA 3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Sun_Temple,_Modhera_-_Sabha_Mandap_01.jpg",
    "caption": "Modhera Sun Temple"
+  }
+ ],
+ "russia": [
+  {
+   "file": "russia-1.jpg",
+   "title": "File:Saint Basil's Cathedral in winter, Moscow, Russia.jpg",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_winter,_Moscow,_Russia.jpg",
+   "caption": "St Basil's in winter"
+  },
+  {
+   "file": "russia-2.jpg",
+   "title": "File:00 2038 Winter Palace - Hermitage Museum (St. Petersburg).jpg",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:00_2038_Winter_Palace_-_Hermitage_Museum_(St._Petersburg).jpg",
+   "caption": "The Winter Palace"
+  }
+ ],
+ "srilanka": [
+  {
+   "file": "srilanka-1.jpg",
+   "title": "File:Sigiriya.jpg",
+   "author": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sigiriya.jpg",
+   "caption": "Sigiriya"
+  },
+  {
+   "file": "srilanka-2.jpg",
+   "title": "File:Nine arch bridge, Ella, Sri lanka.jpg",
+   "author": "Ishan shanuka",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nine_arch_bridge,_Ella,_Sri_lanka.jpg",
+   "caption": "Nine Arch bridge"
+  },
+  {
+   "file": "srilanka-3.jpg",
+   "title": "File:Galle Fort lighthouse Leuchtturm (35113214702).jpg",
+   "author": "FLASHPACKER TRAVELGUIDE",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Galle_Fort_lighthouse_Leuchtturm_(35113214702).jpg",
+   "caption": "Galle Fort"
   }
  ],
  "meghalaya": [
@@ -800,30 +529,22 @@
    "caption": "Umngot river"
   }
  ],
- "zanskar": [
+ "bhutan": [
   {
-   "file": "zanskar-1.jpg",
-   "title": "File:SE Facade Phuktal Zanskar Ladakh Jun24 A7CR 00617.jpg",
-   "author": "Timothy A. Gonsalves",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:SE_Facade_Phuktal_Zanskar_Ladakh_Jun24_A7CR_00617.jpg",
-   "caption": "Phugtal monastery"
+   "file": "bhutan-1.jpg",
+   "title": "File:Phobjika Valley view, Bhutan.jpg",
+   "author": "stull17",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Phobjika_Valley_view,_Bhutan.jpg",
+   "caption": "Phobjikha valley"
   },
   {
-   "file": "zanskar-2.jpg",
-   "title": "File:Road Padum Zanskar Range Jun24 A7CR 00818.jpg",
-   "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
+   "file": "bhutan-2.jpg",
+   "title": "File:Punakha Dzong 2019-08-25 a.jpg",
+   "author": "Christopher J. Fynn",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Road_Padum_Zanskar_Range_Jun24_A7CR_00818.jpg",
-   "caption": "Padum"
-  },
-  {
-   "file": "zanskar-3.jpg",
-   "title": "File:Karsha Gompa Full View Zanskar Ladakh Oct22 A7C 04024.jpg",
-   "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
-   "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Karsha_Gompa_Full_View_Zanskar_Ladakh_Oct22_A7C_04024.jpg",
-   "caption": "Karsha, Zanskar"
+   "source": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong_2019-08-25_a.jpg",
+   "caption": "Punakha Dzong"
   }
  ]
 }
