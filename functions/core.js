@@ -19,7 +19,8 @@ class BadRequest extends Error {}
 const bad = m => new BadRequest(m);
 const DAY = 864e5;
 
-// Checks a booking sent by the website and works out the price on the server.
+// Checks a booking sent by the website and works out the price on the server. Trips are fixed departures (offers.js, from the client's sheet):
+// the boarding date must be the departure's own start date.
 function validate(body, { OFFERS, PAY }, today = new Date()) {
   const b = body || {};
   const place = String(b.place || '');
@@ -32,6 +33,8 @@ function validate(body, { OFFERS, PAY }, today = new Date()) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(b.start || ''));
   if (!m) throw bad('Pick a boarding date.');
   const start = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  if (list[offer].start && m[0] !== list[offer].start) throw bad('That date is not one of this trip’s departures.');   // fixed departures from the sheet
+  if (list[offer].price == null) throw bad('This trip has no price yet.');
   const today0 = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
   if (start < today0 + 13 * DAY) throw bad('Pick a boarding date at least two weeks from today.');   // 13: a day of slack for time zones
   if (start > today0 + 550 * DAY) throw bad('Pick a boarding date within the next 18 months.');

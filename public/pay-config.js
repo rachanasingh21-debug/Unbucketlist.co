@@ -10,8 +10,8 @@ window.PAY = {
   api: '',                   // where the server functions answer, e.g. 'https://asia-south1-unbucketlist-co.cloudfunctions.net'
   business: 'Unbucketlist',  // the name shown in the Razorpay payment window
 
-  domestic: ['ladakh', 'rajasthan'],            // every other trip is international
-  schengen: ['santorini', 'lofoten', 'iceland'], // international trips whose balance is due earlier (visa window)
+  domestic: ['apricot', 'ladakh', 'zanskar', 'gurez', 'spiti', 'ziro', 'odisha', 'nagaland', 'mizoram', 'andaman', 'kutch', 'meghalaya'],   // trips in India; every other place is international (Nepal and Bhutan too, for TCS)
+  schengen: [],                                  // international trips needing a Schengen visa: balance due earlier (none in FY28)
 
   gstPct: 0,                 // GST on the package: set once the CA confirms the rate (0 hides the line)
   tcsPct: 2,                 // TCS on overseas packages (flat 2% from 1 Apr 2026), collected in full at booking against the traveller's PAN

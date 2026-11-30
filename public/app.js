@@ -4,69 +4,31 @@ const CATS = [
   {id:'all',icon:'✦',name:'All'},{id:'beach',icon:'🏝',name:'Beaches'},{id:'mountain',icon:'🏔',name:'Mountains'},
   {id:'culture',icon:'⛩',name:'Culture'},{id:'wild',icon:'🦁',name:'Wild things'},{id:'food',icon:'🍜',name:'Tastes'},{id:'adventure',icon:'🪂',name:'Adventure'}];
 
-const TRIPS = [
- {id:'bali',cat:['beach','culture'],name:'Bali',place:'Indonesia',tag:'Slow & sacred',days:7,price:123000,sky:['#ffb36b','#ff6f61','#5b2a6e'],land:['#2c5d4a','#1d3f33','#0f2a22'],image:'',video:'',
-  hook:'Rice terraces at sunrise, temples at dusk, and a surf break in between.',
-  story:'Wake in Ubud to roosters and mist. By noon you are paddling out at Canggu. By dusk, a Kecak fire dance.',
-  plan:[['Arrive Ubud','Villa check-in, rice-terrace walk, warung dinner.'],['Sacred morning','Tirta Empul water temple, then a cooking class.'],['Waterfalls','Tegenungan & Tibumana with a local guide.'],['Coast','Transfer to Uluwatu, cliffside sunset temple.'],['Surf day','Lesson at Padang Padang, beach club evening.'],['Nusa Penida','Day trip to Kelingking Beach by boat.'],['Slow goodbye','Spa morning, market shopping, departure.']]},
- {id:'lofoten',cat:['mountain','adventure'],name:'Lofoten',place:'Norway',tag:'Northern lights',days:6,price:202500,sky:['#0b1d3a','#26527a','#8fd0e0'],land:['#1b2b3a','#101c28','#070e16'],image:'',video:'',
-  hook:'Jagged peaks rising straight out of a silver sea, under a green sky.',
-  story:'Rorbu cabins, cod-drying racks, and a midnight sky that moves. Chase the aurora, then sleep until it rains.',
-  plan:[['Fly to Leknes','Pick up car, check into a fisherman’s rorbu.'],['Reine & Hamnøy','Photo stops and a kayak at golden hour.'],['Ryten hike','Hike to Kvalvika viewpoint.'],['Sea eagle safari','RIB boat through the Trollfjord.'],['Aurora night','Guided northern-lights chase.'],['Depart','Fish soup, one more fjord, flight home.']]},
- {id:'kyoto',cat:['culture','food'],name:'Kyoto',place:'Japan',tag:'Quiet temples',days:8,price:246500,sky:['#fbd3e9','#f48fb1','#6a4c93'],land:['#5b3a29','#3a2418','#22140d'],image:'',video:'',
-  hook:'Torii gates, tea ceremonies and the best breakfast of your life.',
-  story:'Start before the crowds at Fushimi Inari. End in a Gion alley where the lanterns are already lit.',
-  plan:[['Land in Osaka','Train to Kyoto, ryokan check-in.'],['Fushimi Inari','Dawn hike through 10,000 gates.'],['Arashiyama','Bamboo grove, monkey park, river lunch.'],['Tea & zen','Private tea ceremony & Ryoan-ji.'],['Nara day','Deer park and Todai-ji.'],['Nishiki Market','Food walk with a local chef.'],['Philosopher’s Path','Slow walk, Ginkaku-ji.'],['Depart','Matcha for the road.']]},
- {id:'patagonia',cat:['mountain','adventure','wild'],name:'Patagonia',place:'Chile',tag:'Edge of the world',days:9,price:285000,sky:['#f9d29d','#d98e73','#3d3b6b'],land:['#4a4a52','#2d2d35','#18181e'],image:'',video:'',
-  hook:'Granite towers, turquoise lakes and wind that rearranges your thoughts.',
-  story:'Torres del Paine at first light turns the peaks the colour of embers. You will not want to blink.',
-  plan:[['Punta Arenas','Arrive, gear check.'],['Puerto Natales','Transfer, welcome asado.'],['Base Torres','Full-day hike to the towers.'],['Grey Glacier','Boat to the glacier face.'],['Guanaco trail','Wildlife drive, condors overhead.'],['Lago Pehoé','Lake kayak & hot tub.'],['Milodon cave','Easy morning, free afternoon.'],['Fjord day','Cruise the Last Hope Sound.'],['Depart','Fly home.']]},
- {id:'santorini',cat:['beach','food'],name:'Santorini',place:'Greece',tag:'Golden hour',days:5,price:168500,sky:['#ffe29f','#ffa99f','#5aa9e6'],land:['#f4f1ea','#d8d2c4','#a8a08c'],image:'',video:'',
-  hook:'White domes, blue water, and sunsets that earn their applause.',
-  story:'Cave hotels, volcanic wine, and a catamaran at golden hour. Oia is a given; the quiet side is the secret.',
-  plan:[['Arrive Fira','Cliffside walk and dinner.'],['Oia','Sunrise photos, sunset dinner.'],['Wine trail','Three volcanic vineyards.'],['Catamaran','Caldera sail, hot springs swim.'],['Depart','Slow breakfast, ferry or flight.']]},
- {id:'serengeti',cat:['wild','adventure'],name:'Serengeti',place:'Tanzania',tag:'The great migration',days:7,price:357000,sky:['#ffcf70','#f2884b','#7a2e1d'],land:['#6b4a1f','#3f2b12','#241806'],image:'',video:'',
-  hook:'Two million wildebeest. One golden horizon. Zero screens.',
-  story:'Dawn game drives, a balloon over the plains, and a sundowner while lions stretch in the long grass.',
-  plan:[['Arusha','Briefing and bush-plane transfer.'],['Central Serengeti','First game drive, camp dinner.'],['Migration route','Full day following the herds.'],['Balloon sunrise','Champagne breakfast on the plains.'],['Ngorongoro','Crater floor safari.'],['Maasai village','Cultural visit.'],['Depart','Fly home.']]}
-];
-
-
-TRIPS.push(
- {id:'rajasthan',cat:['culture','food'],name:'Rajasthan',place:'India',tag:'Palaces & spice',days:7,price:140000,sky:['#ffd6a5','#ff9a76','#7b2d5e'],land:['#8a4b2a','#5a2f1a','#33190d'],image:'',video:'',
-  hook:'Hill forts, havelis and a thali you will talk about for years.',story:'Sleep in a palace in Udaipur, haggle in Jaipur, and watch the Thar desert turn to rose at dusk.',
-  plan:[['Jaipur','Amber Fort and old-city bazaars.'],['Cooking class','Learn the thali from a local family.'],['Jodhpur','The blue city and Mehrangarh at sunset.'],['Desert camp','Camel ride and a night under stars.'],['Udaipur','Lake palace boat ride.'],['Free day','Markets, tailors, chai.'],['Depart','Fly home from Udaipur.']]},
- {id:'maldives',cat:['beach'],name:'Maldives',place:'Indian Ocean',tag:'Overwater calm',days:5,price:234000,sky:['#c9f2ff','#6ed0e8','#0e5f8a'],land:['#f4e7c5','#c9b98a','#8f8260'],image:'',video:'',
-  hook:'Water in colours you did not know water could be.',story:'Seaplane in, phone off. Snorkel with turtles before breakfast and watch the lagoon glow at night.',
-  plan:[['Seaplane','Arrive at your atoll villa.'],['House reef','Guided snorkel with turtles and rays.'],['Sandbank picnic','Private sandbank lunch.'],['Dolphin cruise','Sunset boat and bioluminescence.'],['Depart','Slow morning, seaplane out.']]},
- {id:'iceland',cat:['adventure','mountain'],name:'Iceland',place:'Iceland',tag:'Fire & ice',days:6,price:221000,sky:['#cfe8ff','#8fb8e8','#2a3f6b'],land:['#2f3b3a','#1c2625','#0e1514'],image:'',video:'',
-  hook:'Midnight sun, black beaches and waterfalls on every corner.',story:'Drive the Ring Road with the sun that never quite sets. Soak in a geothermal lagoon when your legs give up.',
-  plan:[['Reykjavik','Golden Circle: Gullfoss and Geysir.'],['South coast','Skógafoss and Reynisfjara black sand.'],['Glacier day','Hike on Sólheimajökull.'],['Jökulsárlón','Ice lagoon and diamond beach.'],['Blue Lagoon','Soak before your flight.'],['Depart','Fly home.']]},
- {id:'peru',cat:['culture','adventure','mountain'],name:'Peru',place:'Peru',tag:'Machu Picchu & beyond',days:8,price:208000,sky:['#ffe8c2','#9fd3b4','#2f6b5a'],land:['#2d5a3d','#1d3d29','#0e2418'],image:'',video:'',
-  hook:'Lost cities in the clouds, and the best ceviche on Earth.',story:'Walk in at sunrise when the mist lifts off the stones. Then eat your way back to Cusco.',
-  plan:[['Cusco','Acclimatise and wander San Blas.'],['Sacred Valley','Pisac market and Ollantaytambo.'],['Train to Aguas Calientes','Evening in the cloud forest.'],['Machu Picchu','Sunrise entry with a guide.'],['Rainbow Mountain','Optional high-altitude hike.'],['Lima','Ceviche masterclass.'],['Depart','Fly home.'],['Spare day','Slack for weather.']]},
- {id:'morocco',cat:['culture','food'],name:'Morocco',place:'Morocco',tag:'Souks & Sahara',days:7,price:149000,sky:['#ffcf9e','#e8825a','#5e2b3a'],land:['#b5703a','#7d4a22','#4a2a12'],image:'',video:'',
-  hook:'Blue alleys, spice-piled souks and a night in the dunes.',story:'Get lost in the Marrakech medina on purpose, then cross the Atlas to a camp in the Sahara.',
-  plan:[['Marrakech','Medina and Jemaa el-Fnaa at dusk.'],['Atlas Mountains','Berber village lunch.'],['Aït Benhaddou','Kasbah and film-set walk.'],['Merzouga','Camel trek to desert camp.'],['Fes','Tanneries and the old medina.'],['Chefchaouen','The blue city.'],['Depart','Fly home from Tangier.']]},
- {id:'newzealand',cat:['adventure','mountain'],name:'New Zealand',place:'New Zealand',tag:'Middle-earth, for real',days:9,price:306000,sky:['#bfe3f5','#7fb7d9','#2c5d8a'],land:['#3d6b4a','#27472f','#142a1a'],image:'',video:'',
-  hook:'Fjords, glaciers and long summer evenings.',story:'Summer down south: kayak Milford Sound, jump off something in Queenstown, sleep under the Milky Way.',
-  plan:[['Queenstown','Lake walk and fergburger.'],['Milford Sound','Cruise the fjord.'],['Glenorchy','Scenic drive and hike.'],['Wanaka','Roy’s Peak sunrise.'],['Mt Cook','Hooker Valley walk.'],['Tekapo','Stargazing reserve.'],['Christchurch','Gardens and markets.'],['Free day','Your pick.'],['Depart','Fly home.']]},
- {id:'ladakh',cat:['mountain','adventure','culture'],name:'Ladakh',place:'India',tag:'The land of high passes',days:9,price:123000,sky:['#cfe4f7','#8fb6dc','#3b4f7a'],land:['#9b8164','#6f5a45','#3e3127'],image:'',video:'',
-  hook:'Moonscape valleys, turquoise lakes at 4,000 m and skies full of stars.',story:'Start slow in Leh, cross Khardung La into the dunes of Nubra, follow the Shyok to Pangong Tso, then sleep under the clearest skies in India at Hanle.',
-  plan:[['Leh','Arrive and acclimatise. Shanti Stupa at sunset.'],['Leh','Monasteries of Thiksey and Hemis.'],['Khardung La to Nubra','Over the pass to Diskit and the Hunder dunes.'],['Nubra Valley','Camel trails, Diskit monastery.'],['Turtuk','Apricot orchards in the last village before the border.'],['Shyok to Pangong','Along the river to the lake.'],['Pangong Tso','Sunrise on the water that changes colour.'],['Hanle','Stargazing near the observatory.'],['Tso Moriri','The quiet lake, then back to Leh.']]}
-);
+/* THE PLACES: places.js (what the place is) + offers.js (its fixed departures, generated from the client's Itinerary Builder sheet).
+   A place shows its next departure first; the list and the map follow the departure calendar. */
+const OFFERS0=window.OFFERS||{};
+const TRIPS=(window.PLACES||[]).filter(p=>(OFFERS0[p.id]||[]).length).map(p=>{const deps=OFFERS0[p.id],d=deps[0],prices=deps.map(x=>x.price).filter(x=>x>0);
+  return {image:'',video:'',...p,deps,start:d.start,days:d.days,price:prices.length?Math.min(...prices):null,plan:d.plan}});
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTH_FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
-/* YOUR FIRST 12 MONTHS: one trip per month. m = month index (0=Jan). Edit freely; lat/lng put the dot on the map. */
-const CAL={ladakh:[5,34.164,77.585],patagonia:[0,-51.0,-73.1],lofoten:[1,68.2,13.6],kyoto:[2,35.01,135.77],rajasthan:[3,26.9,75.8],santorini:[4,36.4,25.4],maldives:[5,3.2,73.2],
- iceland:[6,64.9,-19.0],serengeti:[7,-2.33,34.8],bali:[8,-8.4,115.2],peru:[9,-13.16,-72.55],morocco:[10,31.6,-8.0],newzealand:[11,-44.7,169.1]};
-TRIPS.forEach(t=>{[t.m,t.lat,t.lng]=CAL[t.id]});
-TRIPS.sort((a,b)=>a.m-b.m);
+const money=n=>'₹'+n.toLocaleString('en-IN');   // prices are in Indian rupees, with Indian digit grouping (₹1,23,500)
+// dates: m = month of the next departure (0=Jan); the list runs in departure order
+TRIPS.forEach(t=>{t.m=+t.start.slice(5,7)-1});
+TRIPS.sort((a,b)=>a.start<b.start?-1:1);
+const dOf=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+// "10–18 Apr 2027", "28 May – 6 Jun 2027", "24 Dec 2027 – 2 Jan 2028"
+function dateRange(a,b){const x=dOf(a),y=dOf(b),M=i=>MON[i];
+  if(x.getFullYear()!==y.getFullYear())return `${x.getDate()} ${M(x.getMonth())} ${x.getFullYear()} – ${y.getDate()} ${M(y.getMonth())} ${y.getFullYear()}`;
+  if(x.getMonth()!==y.getMonth())return `${x.getDate()} ${M(x.getMonth())} – ${y.getDate()} ${M(y.getMonth())} ${y.getFullYear()}`;
+  return `${x.getDate()}–${y.getDate()} ${M(x.getMonth())} ${y.getFullYear()}`}
+const shortDay=s=>{const x=dOf(s);return `${x.getDate()} ${MON[x.getMonth()]} ${x.getFullYear()}`};
+TRIPS.forEach(t=>{t.when=t.deps.length>1?t.deps.map(d=>shortDay(d.start).replace(/ \d{4}$/,'')).join(' & ')+' '+t.start.slice(0,4):dateRange(t.deps[0].start,t.deps[0].end);
+  t.next=`Departs ${shortDay(t.start)}`;t.fromText=t.price?`from ${money(t.price)}`:'Price coming soon'});
+
 const CREDITS=window.CREDITS||{};
 TRIPS.forEach(t=>{t.credits=CREDITS[t.id]||[];t.photos=t.credits.map(c=>'media/'+c.file);if(!t.image&&t.photos.length){t.image=t.photos[0];t.pos=t.credits[0].pos||''}});
 
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
-const money=n=>'₹'+n.toLocaleString('en-IN');   // prices are in Indian rupees, with Indian digit grouping (₹1,23,500)
 const wish=new Set(JSON.parse((()=>{try{return localStorage.getItem('ubl-wish')||'[]'}catch(e){return'[]'}})()));
 const saveWish=()=>{try{localStorage.setItem('ubl-wish',JSON.stringify([...wish]))}catch(e){}$('#wishCount').textContent=wish.size};
 function toggleBucket(id){const t=TRIPS.find(x=>x.id===id),on=!wish.has(id);on?wish.add(id):wish.delete(id);saveWish();document.querySelectorAll('[data-h2]').forEach(b=>b.textContent=bucketLabel(b.dataset.h2));
@@ -107,7 +69,7 @@ function storyTiles(t){
   const F=(window.FACTS||{})[t.id]||{q:t.tag,f:[]};
   const fact=(f,i)=>`<div class="tile fact"><small>${t.name} · fact ${String(i+1).padStart(2,'0')}</small><b>${f.k}</b><p>${f.t}</p></div>`;
   const seq=[photoTile(t,0,'tall'), F.f[0]?fact(F.f[0],0):'', `<div class="tile quote"><span>“</span>${F.q}<small>${t.place}</small></div>`,
-    photoTile(t,1,'wide'), F.f[1]?fact(F.f[1],1):'', `<div class="tile kraft"><small>Month ${t.m+1} of 12</small><b>${MONTH_FULL[t.m]}</b><span>${fmtCoord(t)}</span><i>${t.name}</i></div>`,
+    photoTile(t,1,'wide'), F.f[1]?fact(F.f[1],1):'', `<div class="tile kraft"><small>${t.next}</small><b>${MONTH_FULL[t.m]}</b><span>${fmtCoord(t)}</span><i>${t.name}</i></div>`,
     photoTile(t,2,'tall'), F.f[2]?fact(F.f[2],2):'', photoTile(t,0,'wide'), F.f[3]?fact(F.f[3],3):''];
   const Y=[18,-26,10,-8,30,-20,6,-30,22,-12];
   return seq.filter(Boolean).map((h,i)=>h.replace('class="tile',`style="--y:${Y[i%10]}px" class="tile`)).join('');
@@ -133,11 +95,11 @@ function renderCards(){
    <section class="reel" data-i="${i}" data-id="${t.id}" aria-label="${esc(t.name)}">
     <div class="reel-bg">${scape(t)}</div><div class="reel-shade" aria-hidden="true"></div>
     <div class="reel-copy">
-     <p class="reel-meta"><span class="reel-no">${String(i+1).padStart(2,'0')}<small> / ${String(N).padStart(2,'0')}</small></span><span>${esc(t.place)}</span><span>Best in ${MONTH_FULL[t.m]}</span></p>
+     <p class="reel-meta"><span class="reel-no">${String(i+1).padStart(2,'0')}<small> / ${String(N).padStart(2,'0')}</small></span><span>${esc(t.place)}</span><span>${esc(t.when)}</span></p>
      <h3>${esc(t.name)}</h3>
      <p class="reel-hook">${esc(t.hook)}</p>
      ${F?`<p class="reel-fact"><b>${F.k}</b>${F.t}</p>`:''}
-     <p class="reel-row"><span>${t.days} days</span><span>from <b>${money(t.price)}</b></span></p>
+     <p class="reel-row"><span>${t.days} days</span><span>${t.price?`from <b>${money(t.price)}</b>`:'<b>Price coming soon</b>'}</span></p>
      <div class="reel-btns"><button class="btn" type="button" data-open="${t.id}">Unbucket ${esc(t.name)}</button><button class="btn ghost" type="button" data-h2="${t.id}">${bucketLabel(t.id)}</button></div>
     </div>
     ${n?`<button class="reel-next" type="button" data-d="${i+1}">Next · ${esc(n.name)}<b>↓</b></button>`:''}
@@ -285,8 +247,6 @@ const parseDay=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new 
 const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const longDay=d=>`${DOW[d.getDay()]} ${d.getDate()} ${MON3[d.getMonth()]} ${d.getFullYear()}`;   // Sat 1 Mar 2027
 const flapDay=d=>`${DOW[d.getDay()]} ${String(d.getDate()).padStart(2,'0')} ${MON3[d.getMonth()]}`.toUpperCase();   // SAT 01 MAR
-// earliest boarding two weeks out; suggested: the 1st of the place's best month, at least three weeks away
-function boardingDefaults(t){const now=new Date(),min=addDays(now,14);let d=new Date(now.getFullYear(),t.m,1);if(d<addDays(now,21))d=new Date(now.getFullYear()+1,t.m,1);return {min:isoDay(min),val:isoDay(d)}}
 /* The page reads in five numbered steps, most important first:
    01 Go (the journey, day by day, with what to taste / spot / take away at each stop)  02 Ways & prices
    03 Taste · Explore · Take away (small chips, tap to read)  04 The story  05 Unbucket it (the request form) */
@@ -304,41 +264,50 @@ function placeThings(t,route){
 }
 const mini=x=>`<button class="mini k-${x.kind}" type="button" data-thing="${x.i}" aria-expanded="false"><i aria-hidden="true">${x.icon}</i>${esc(x.name)}</button>`;
 function renderDest(t){
-  const offers=(window.OFFERS||{})[t.id]||[{name:t.tag,days:t.days,price:t.price,blurb:t.hook}];
+  // a place's fixed departures (offers.js, from the client's sheet); the page follows the chosen one (t.sel), the next one by default
+  const offers=t.deps,soon=isoDay(addDays(new Date(),14));
+  const si=Math.min(t.sel||0,offers.length-1),dep=offers[si];t.plan=dep.plan;
   const route=(window.ROUTES||{})[t.id];
-  const things=placeThings(t,route);sheet._things=things;
+  let things=placeThings(t,route);sheet._things=things;
   const idx=TRIPS.indexOf(t),next=TRIPS[(idx+1)%TRIPS.length];
   const head=(n,key,title,sub)=>`<header class="d-head"><span class="d-num" aria-hidden="true">${n}</span><div><p class="eyebrow">${key}</p><h3>${title}</h3>${sub?`<p class="d-sub">${sub}</p>`:''}</div></header>`;
   const stopsLine=route?route.stops.map(s=>esc(s[0])).join(' → ')+(route.loop?' → '+esc(route.stops[0][0]):''):esc(t.story);
-  const days=t.plan.map((d,i)=>{const here=things.filter(x=>x.day===i);
-    return `<li class="day"><small>Day ${i+1}</small><h4>${esc(d[0])}</h4><p>${esc(d[1])}</p>${here.length?`<div class="minis">${here.map(mini).join('')}</div><div class="mini-more" hidden></div>`:''}</li>`}).join('');
+  const dayDate=(d,i)=>{const x=addDays(dOf(d.start),i);return `${DOW[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}`};
+  const daysHTML=d=>d.plan.map((p,i)=>{const here=things.filter(x=>x.day===i);
+    return `<li class="day in"><small>Day ${i+1} · ${dayDate(d,i)}</small><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p>${here.length?`<div class="minis">${here.map(mini).join('')}</div><div class="mini-more" hidden></div>`:''}</li>`}).join('');
+  const depLine=d=>`${dateRange(d.start,d.end)} · ${d.days} days`;
+  const closed=d=>d.start<soon,priced=d=>d.price>0;
+  const switcher=offers.length>1?`<div class="dep-switch" role="group" aria-label="Departures">${offers.map((d,i)=>`<button type="button" data-dep="${i}" aria-pressed="${i===si}">${esc(shortDay(d.start))}</button>`).join('')}</div>`:'';
   const tcard=x=>`<article class="tcard k-${x.kind}">${x.kind==='explore'?`<i aria-hidden="true">${x.icon}</i>`:''}<h4>${esc(x.name)}</h4><p class="w">${esc(x.where)}</p><p>${esc(x.line)}</p></article>`;
   const groups=[['taste','Taste','What to eat'],['explore','Explore','Wild things to spot'],['take','Take away','What you bring home']].map(([k,key,title])=>{
     const xs=things.filter(x=>x.kind===k);return xs.length?`<div class="tg k-${k}"><p class="tg-h"><b>${key}</b> ${title}<span>${xs.length}</span></p><div class="tcards">${xs.map(tcard).join('')}</div></div>`:''}).join('');
-  const NAV=[['d-go','Go'],['d-ways','Ways & prices'],['d-more','Taste · Explore · Take away'],['d-story','Story'],['d-book','Unbucket it']];
+  const NAV=[['d-go','Go'],['d-ways','Dates & prices'],['d-more','Taste · Explore · Take away'],['d-story','Story'],['d-book','Unbucket it']];
+  const offerCard=(o,i)=>`<article class="offer${o.provisional?' prov':''}"><div class="offer-ph">${scape({...t,image:t.photos[i%Math.max(1,t.photos.length)]||'',video:''})}</div>
+      <div class="offer-body"><p class="offer-when">${esc(depLine(o))}${o.provisional?' <em>Dates to be confirmed</em>':''}</p><h4>${esc(o.headline||o.name)}</h4>
+       ${o.highlights&&o.highlights.length?`<ul class="offer-hl">${o.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:`<p>${esc(o.blurb||'')}</p>`}
+       <p class="offer-meta"><span>${o.batch?`Up to ${o.batch} travellers`:'Small group'}${o.difficulty?` · ${esc(o.difficulty)}`:''}</span><b>${priced(o)?`${money(o.price)}<small> / person</small>`:'<small>Price coming soon</small>'}</b></p></div>
+      ${closed(o)?'<span class="offer-closed">Booking closed</span>':`<button class="btn" type="button" data-pick="${i}"${priced(o)?'':' disabled'}>${priced(o)?'Choose':'Soon'}</button>`}</article>`;
   sheet.dataset.id=t.id;
   sheet.innerHTML=`<button class="close" data-close aria-label="Back to the map">← Map</button>
    <header class="d-hero">${scape(t)}
-    <div class="d-hero-copy"><p class="eyebrow">Best in ${MONTH_FULL[t.m]} · ${t.place} · ${fmtCoord(t)}</p><h2>${t.name}</h2><p class="d-hook">${t.hook}</p>
-     <div class="d-chips"><span>${t.days} days</span><span>from ${money(t.price)} / person</span><span>${offers.length} way${offers.length>1?'s':''} to unbucket it</span></div>
+    <div class="d-hero-copy"><p class="eyebrow">${t.next} · ${esc(t.place)}</p><h2>${t.name}</h2><p class="d-hook">${t.hook}</p>
+     <div class="d-chips"><span>${esc(t.when)}</span><span>${dep.days} days</span><span>${t.fromText}${t.price?' / person':''}</span>${dep.batch?`<span>Up to ${dep.batch} travellers</span>`:''}</div>
      <button class="btn" type="button" data-go-book>Unbucket this for me</button></div>
     <span class="d-scroll" aria-hidden="true">↓</span></header>
    <nav class="d-nav" aria-label="On this page">${NAV.map(([id,l],i)=>`<a href="#${id}" data-jump="${id}"><b>${String(i+1).padStart(2,'0')}</b>${l}</a>`).join('')}</nav>
-   <section class="d-sec d-go" id="d-go">${head('01','Go',`The journey · ${t.days} days`,stopsLine)}
-    <div class="go-grid">${route?routeCard(t,route):''}<ol class="tl">${days}</ol></div></section>
-   <section class="d-sec" id="d-ways">${head('02','Ways & prices',`How to unbucket ${esc(t.name)}`,'Every way includes stays, transfers, a trip leader and the experiences listed. Prices are per person.')}
-    <div class="offer-list">${offers.map((o,i)=>`<article class="offer"><div class="offer-ph">${scape({...t,image:t.photos[i%Math.max(1,t.photos.length)]||'',video:''})}</div>
-      <div class="offer-body"><h4>${esc(o.name)}</h4><p>${esc(o.blurb)}</p><p class="offer-meta"><span>${o.days} days</span><b>${money(o.price)}<small> / person</small></b></p></div>
-      <button class="btn" type="button" data-pick="${i}">Choose</button></article>`).join('')}</div>${incBlock(t)}</section>
+   <section class="d-sec d-go" id="d-go">${head('01','Go',`The journey · <span id="goLen">${dep.days}</span> days`,stopsLine)}${switcher}
+    <div class="go-grid">${route?routeCard(t,route):''}<ol class="tl">${daysHTML(dep)}</ol></div></section>
+   <section class="d-sec" id="d-ways">${head('02','Dates & prices',`When to unbucket ${esc(t.name)}`,'Fixed departures in small groups. Prices are per person; what’s included is below.')}
+    <div class="offer-list">${offers.map(offerCard).join('')}</div>${incBlock(t)}</section>
    ${groups?`<section class="d-sec" id="d-more">${head('03','Taste · Explore · Take away','What else this place gives you','')}<div class="tgs">${groups}</div></section>`:''}
    <section class="d-sec d-story" id="d-story">${head('04','The story',`${esc(t.tag)}`,'')}<div class="tale in-drawer">${storyBanner(t)}</div></section>
-   <section class="d-sec" id="d-book">${head('05','Unbucket it','Tell us when, and we’ll plan the rest','')}
+   <section class="d-sec" id="d-book">${head('05','Unbucket it','Pick your departure, and we’ll plan the rest','')}
     <form class="book" id="bookForm" novalidate>
-     <div class="p" id="bkPrice">${money(offers[0].price)} <span>/ person</span></div>
-     <div class="f"><label for="bkOffer">How you’ll unbucket it</label><select id="bkOffer">${offers.map((o,i)=>`<option value="${i}">${o.name} · ${o.days} days</option>`).join('')}</select></div>
+     <div class="p" id="bkPrice"></div>
+     <div class="f"><label for="bkOffer">Departure</label><select id="bkOffer">${offers.map((o,i)=>`<option value="${i}"${i===si?' selected':''}${closed(o)?' disabled':''}>${esc(depLine(o))}${o.provisional?' · to be confirmed':''}${closed(o)?' · closed':''}</option>`).join('')}</select></div>
      <div class="f"><label for="bkPax">Travellers</label><select id="bkPax">${[1,2,3,4,5,6,7,8].map(n=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></div>
-     <div class="f"><label for="bkStart">Boarding date</label><input id="bkStart" type="date" min="${boardingDefaults(t).min}" value="${boardingDefaults(t).val}" required><small class="hint">Best in ${MONTH_FULL[t.m]}</small></div>
-     <div class="f"><label for="bkEnd">Unbucketing date</label><output id="bkEnd" for="bkStart bkOffer" class="out"></output><small class="hint" id="bkLen"></small></div>
+     <div class="f"><label for="bkStart">Boarding date</label><output id="bkStart" for="bkOffer" class="out"></output><small class="hint" id="bkWhere"></small></div>
+     <div class="f"><label for="bkEnd">Unbucketing date</label><output id="bkEnd" for="bkOffer" class="out"></output><small class="hint" id="bkLen"></small></div>
      <div class="f"><label for="bkName">Your name</label><input id="bkName" autocomplete="name" required></div>
      <div class="f"><label for="bkEmail">Email</label><input id="bkEmail" type="email" autocomplete="email" required></div>
      <dl class="total" id="bkSum"></dl>
@@ -348,9 +317,8 @@ function renderDest(t){
      <p class="fine">${payOn()?'Secure payment by Razorpay: UPI, cards, netbanking and wallets.':'Preview: requests are not collected yet, so nothing is sent.'} By booking you agree to the <a href="/terms" target="_blank" rel="noopener">booking terms</a>.</p>
     </form>${termsMini(t)}</section>
    <nav class="d-next"><button type="button" data-close>← Back to the map</button><button type="button" data-goto="${next.id}">Next: ${next.name} →</button></nav>
-   <div class="d-bar"><div><b>${money(t.price)}</b><small> / person</small><span>Best in ${MONTH_FULL[t.m]} · ${t.days} days</span></div><button class="btn" type="button" data-go-book>Unbucket this</button></div>`;
+   <div class="d-bar"><div><b id="barPrice"></b><small id="barPer"> / person</small><span id="barWhen"></span></div><button class="btn" type="button" data-go-book>Unbucket this</button></div>`;
   sheet.scrollTop=0;
-  const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{root:sheet,threshold:.2});$$('.day',sheet).forEach(d=>o.observe(d));
   // the numbered nav shows where you are
   const bar=$('.d-bar',sheet),book=$('#d-book',sheet);
   if(bar&&book)new IntersectionObserver(([e])=>bar.classList.toggle('away',e.isIntersecting),{root:sheet,threshold:.08}).observe(book);
@@ -359,26 +327,38 @@ function renderDest(t){
   $$('.d-sec',sheet).forEach(s=>so.observe(s));
   initTale(sheet);
   const f=$('#bookForm',sheet),cur=()=>offers[+$('#bkOffer',f).value];
-  const endOf=()=>{const a=parseDay($('#bkStart',f).value);return a?addDays(a,cur().days-1):null};
-  const upd=()=>{$('#bkPrice',f).innerHTML=`${money(cur().price)} <span>/ person</span>`;
-    const pax=+$('#bkPax',f).value,P=PAYC(),q=quoteOf(t.id,cur().price,pax,$('#bkStart',f).value);   // the same sums the server charges (pay-config.js)
+  // one departure drives the day by day, the form and the price bar
+  const setDep=i=>{t.sel=i;const d=offers[i];t.plan=d.plan;things=placeThings(t,route);sheet._things=things;
+    $('.tl',sheet).innerHTML=daysHTML(d);$('#goLen',sheet).textContent=d.days;
+    $$('[data-dep]',sheet).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.dep===i)));
+    if(+$('#bkOffer',f).value!==i){$('#bkOffer',f).value=i}upd()};
+  sheet._setDep=setDep;
+  const upd=()=>{const o=cur(),pax=+$('#bkPax',f).value,go=$('#bkGo',f);
+    $('#bkPrice',f).innerHTML=o.price?`${money(o.price)} <span>/ person</span>`:'Price coming soon';
+    $('#barPrice',sheet).textContent=o.price?money(o.price):'Price coming soon';$('#barPer',sheet).hidden=!o.price;$('#barWhen',sheet).textContent=`${dateRange(o.start,o.end)} · ${o.days} days`;
+    $('#bkStart',f).textContent=longDay(dOf(o.start));$('#bkEnd',f).textContent=longDay(dOf(o.end));
+    $('#bkWhere',f).textContent=o.provisional?'Dates to be confirmed':`${o.batch?`Up to ${o.batch} travellers`:'Small group'}`;
+    $('#bkLen',f).textContent=`${o.days} days, ${o.days-1} nights`;
+    if(!o.price){$('#bkSum',f).innerHTML='<div class="sum"><dt>Price</dt><dd>Coming soon</dd></div>';go.disabled=true;go.textContent='Price coming soon';return}
+    if(!f.dataset.busy){go.disabled=false;go.textContent=payOn()?'':'Unbucket this for me'}
+    const P=PAYC(),q=quoteOf(t.id,o.price,pax,o.start);   // the same sums the server charges (pay-config.js)
     $('#bkSum',f).innerHTML=sumRows(q,pax,P);
-    if(payOn()&&!f.dataset.busy)$('#bkGo',f).textContent=`Pay ${money(q.now)} and unbucket it`;
-    const e=endOf();$('#bkEnd',f).textContent=e?longDay(e):'Pick a boarding date';$('#bkLen',f).textContent=`${cur().days} days, ${cur().days-1} nights`};
+    if(payOn()&&!f.dataset.busy)go.textContent=`Pay ${money(q.now)} and unbucket it`};
   upd();
-  f.addEventListener('input',upd);f.addEventListener('change',upd);
+  f.addEventListener('change',e=>{if(e.target.id==='bkOffer'){setDep(+e.target.value);return}upd()});
   if(payOn())f.addEventListener('focusin',()=>Pay.preload(),{once:true});   // fetch Razorpay's window while they type
   f.addEventListener('submit',async e=>{
     e.preventDefault();if(f.dataset.busy)return;
     const name=$('#bkName',f).value.trim(),email=$('#bkEmail',f).value.trim(),err=$('#bkErr',f);
     if(!name||!/^\S+@\S+\.\S+$/.test(email)){err.hidden=false;err.textContent=!name?'Add your name so we know who is travelling.':'Add an email address we can reply to, like you@example.com.';return}
-    const start=parseDay($('#bkStart',f).value),pax=+$('#bkPax',f).value,of=cur(),oi=+$('#bkOffer',f).value;
-    if(!start||isoDay(start)<$('#bkStart',f).min){err.hidden=false;err.textContent='Pick a boarding date at least two weeks from today.';return}
-    const end=addDays(start,of.days-1),q=quoteOf(t.id,of.price,pax,isoDay(start));
+    const of=cur(),oi=+$('#bkOffer',f).value,pax=+$('#bkPax',f).value,start=dOf(of.start),end=dOf(of.end);
+    if(!of.price){err.hidden=false;err.textContent='This departure has no price yet.';return}
+    if(of.start<soon){err.hidden=false;err.textContent='Booking for this departure has closed.';return}
+    const q=quoteOf(t.id,of.price,pax,of.start);
     // with payments on: Razorpay takes the deposit (or full amount) first; the board only shows once the server has verified it
     let paid=null;
     if(payOn()){const go=$('#bkGo',f),label=go.textContent;f.dataset.busy=1;go.disabled=true;go.textContent='Opening secure payment…';err.hidden=true;
-      try{paid=await Pay.checkout({place:t.id,offer:oi,pax,start:isoDay(start),name,email,description:`${of.name} · ${pax} traveller${pax>1?'s':''} · boarding ${longDay(start)}`})}
+      try{paid=await Pay.checkout({place:t.id,offer:oi,pax,start:of.start,name,email,description:`${of.name} · ${pax} traveller${pax>1?'s':''} · boarding ${longDay(start)}`})}
       catch(x){err.hidden=false;err.textContent=x.message;
         if(x.code==='verify'){go.textContent='Payment received';return}   // money went through: never offer to pay again
         delete f.dataset.busy;go.disabled=false;go.textContent=label;return}}
@@ -394,9 +374,9 @@ function renderDest(t){
        <div class="bd-status" aria-hidden="true"><span class="bd-lab">Boarding</span><div class="bd-row dt"></div><span class="bd-lab">Unbucketing</span><div class="bd-row dt"></div><span class="bd-lab">Status</span><div class="bd-row st"></div></div></div>
      <p class="bd-hi">${paid?'Unbucketed':'Almost unbucketed'}, ${esc(name.split(' ')[0])}.</p>
      <dl class="bd-info"><div><dt>Boarding</dt><dd>${longDay(start)}</dd></div><div><dt>Unbucketing</dt><dd>${longDay(end)}</dd></div>
-      <div><dt>Way</dt><dd>${esc(of.name)} · ${of.days} days</dd></div><div><dt>Travellers</dt><dd>${pax}</dd></div>
+      <div><dt>Trip</dt><dd>${esc(of.name)} · ${of.days} days</dd></div><div><dt>Travellers</dt><dd>${pax}</dd></div>
       ${paid?`<div><dt>Paid</dt><dd>${money(pq.now)}</dd></div>${pq.later?`<div><dt>Balance, due by ${pq.dueBy?longDay(parseDay(pq.dueBy)):'before boarding'}</dt><dd>${money(pq.later)}</dd></div>`:''}<div class="wide"><dt>Payment reference</dt><dd>${esc(paid.paymentId||'')}</dd></div>`
-        :`<div><dt>${q.gst?'Total':'Estimated total'}</dt><dd>${money(q.total)}</dd></div>`}</dl>
+        :`<div><dt>${q.gst||q.tcs?'Total':'Estimated total'}</dt><dd>${money(q.total)}</dd></div>`}</dl>
      <p class="fine">${paid?`Keep the payment reference for your records. We’ll write to ${esc(email)} to plan the details.`:'This is a preview, so your request was not sent anywhere yet. Booking will open here soon.'}</p>`;
     flapBoard($('.board',f),names,[flapDay(start),flapDay(end)],status);
     const bx=f.getBoundingClientRect(),sx=sheet.getBoundingClientRect();if(bx.top<sx.top+60||bx.top>sx.top+sx.height*.4)sheet.scrollTo({top:sheet.scrollTop+bx.top-sx.top-90,behavior:'smooth'});
@@ -511,7 +491,8 @@ addEventListener('popstate',()=>{pushed=false;routeFromHash()});
 drawer.addEventListener('click',e=>{
   if(e.target.closest('[data-close]'))return closeTrip();
   if(e.target.closest('[data-go-book]'))return goBook();
-  const p=e.target.closest('[data-pick]');if(p){const sel=$('#bkOffer',sheet);if(sel){sel.value=p.dataset.pick;sel.dispatchEvent(new Event('input',{bubbles:true}))}return goBook()}
+  const dp=e.target.closest('[data-dep]');if(dp){sheet._setDep&&sheet._setDep(+dp.dataset.dep);return}
+  const p=e.target.closest('[data-pick]');if(p){if(sheet._setDep)sheet._setDep(+p.dataset.pick);return goBook()}
   const g=e.target.closest('[data-goto]');if(g){renderDest(TRIPS.find(x=>x.id===g.dataset.goto));history.replaceState({dest:g.dataset.goto},'','#'+g.dataset.goto);return}
   const s=e.target.closest('[data-save]');if(s){toggleBucket(s.dataset.save);s.textContent=bucketLabel(s.dataset.save)}
 });
@@ -525,7 +506,7 @@ function renderFinder(){
   let list=TRIPS.filter(t=>!q||[t.name,t.place,t.tag,MONTH_FULL[t.m],...t.cat,...((window.ROUTES||{})[t.id]?.stops||[]).map(s=>s[0])].join(' ').toLowerCase().includes(q));
   if(finderMine&&!q)list=list.filter(t=>wish.has(t.id));
   finderList.innerHTML=list.length?list.map(t=>`<li><button type="button" data-fly="${t.id}">${t.photos[0]?`<img src="${t.photos[0]}" alt="" loading="lazy">`:'<i></i>'}
-    <span><b>${t.name}</b><small>${t.place} · best in ${MONTH_FULL[t.m]} · ${t.days} days</small></span>${wish.has(t.id)?'<em>On your list</em>':''}</button></li>`).join('')
+    <span><b>${t.name}</b><small>${t.place} · ${esc(t.when)} · ${t.days} days</small></span>${wish.has(t.id)?'<em>On your list</em>':''}</button></li>`).join('')
    :`<li class="none">${finderMine&&!q?'Your bucket list is empty. Tap + on any place to drop it in.':'We’re not unbucketing that one yet. Try another place, month or mood.'}</li>`;
 }
 function openFinder(mine){finderMine=mine;finderInput.value='';$('label',finder).textContent=mine?'My bucket list':'Where do you wanna go?';renderFinder();finder.hidden=false;if(!mine)finderInput.focus({preventScroll:true})}

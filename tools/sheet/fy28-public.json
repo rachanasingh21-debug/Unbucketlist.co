@@ -1,0 +1,1314 @@
+{
+ "apricot": [
+  {
+   "id": "T01",
+   "name": "Ladakh in bloom",
+   "headline": "Ladakh in bloom: apricot orchards, Aryan villages and Turtuk",
+   "days": 9,
+   "price": 35000,
+   "start": "2027-04-10",
+   "end": "2027-04-18",
+   "batch": 15,
+   "difficulty": "Moderate (altitude 3,500 m)",
+   "highlights": [
+    "Sham valley in apricot blossom",
+    "Brokpa (Aryan) village homestay in Dha-Hanu",
+    "Turtuk Balti village and Nubra dunes"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Leh",
+     "Fly into Leh; full rest, khata welcome"
+    ],
+    [
+     "Leh",
+     "Acclimatisation · Shanti Stupa, old town walk"
+    ],
+    [
+     "Leh",
+     "Sham valley blossoms · Likir, Alchi, Saspol"
+    ],
+    [
+     "Dha / Garkone",
+     "Drive via Domkhar to Dha-Hanu · Brokpa (Aryan) homestay"
+    ],
+    [
+     "Leh",
+     "Dha orchards morning; back to Leh via Skurbuchan"
+    ],
+    [
+     "Hunder (Nubra)",
+     "Khardung La → Nubra; Hunder dunes"
+    ],
+    [
+     "Turtuk",
+     "Turtuk Balti village and apricot orchards"
+    ],
+    [
+     "Leh",
+     "Nubra → Leh; farewell dinner"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Sham valley in apricot blossom · Brokpa (Aryan) village homestay in Dha-Hanu · Turtuk Balti village and Nubra dunes"
+  }
+ ],
+ "nepal": [
+  {
+   "id": "T02",
+   "name": "Annapurna Base Camp",
+   "headline": "Walk to Annapurna's doorstep: Poon Hill to ABC",
+   "days": 10,
+   "price": 40000,
+   "start": "2027-05-14",
+   "end": "2027-05-23",
+   "batch": 15,
+   "difficulty": "Challenging trek (4,130 m)",
+   "highlights": [
+    "Poon Hill sunrise",
+    "Annapurna Base Camp at 4,130 m",
+    "Jhinu hot springs on the way down"
+   ],
+   "provisional": true,
+   "plan": [
+    [
+     "Pokhara",
+     "Fly direct to Pokhara; Phewa lake"
+    ],
+    [
+     "Tikhedhunga",
+     "Drive Nayapul; trek to Tikhedhunga"
+    ],
+    [
+     "Ghorepani",
+     "→ Ghorepani"
+    ],
+    [
+     "Tadapani",
+     "Poon Hill sunrise → Tadapani"
+    ],
+    [
+     "Chomrong",
+     "→ Chomrong"
+    ],
+    [
+     "Deurali",
+     "→ Deurali"
+    ],
+    [
+     "ABC",
+     "→ MBC → Annapurna Base Camp (4,130 m)"
+    ],
+    [
+     "Bamboo",
+     "ABC sunrise → Bamboo"
+    ],
+    [
+     "Jhinu",
+     "→ Jhinu hot springs"
+    ],
+    [
+     "Fly out",
+     "→ Pokhara; fly out"
+    ]
+   ],
+   "blurb": "Poon Hill sunrise · Annapurna Base Camp at 4,130 m · Jhinu hot springs on the way down"
+  }
+ ],
+ "kyrgyzstan": [
+  {
+   "id": "T03",
+   "name": "Kyrgyzstan in spring",
+   "headline": "Kyrgyzstan: lakes, canyons and nomad craft",
+   "days": 10,
+   "price": 75000,
+   "start": "2027-05-14",
+   "end": "2027-05-23",
+   "batch": 15,
+   "difficulty": "Easy–moderate",
+   "highlights": [
+    "Issyk-Kul and Skazka canyon",
+    "Karakol, Jeti-Oguz and Altyn-Arashan hot springs",
+    "Felt-making in Kochkor; eagle-hunter demo"
+   ],
+   "provisional": true,
+   "plan": [
+    [
+     "Bishkek",
+     "Arrive Bishkek; Osh bazaar evening"
+    ],
+    [
+     "Bishkek",
+     "Ala-Archa gorge hike"
+    ],
+    [
+     "Issyk-Kul south shore",
+     "→ Issyk-Kul; Skazka (fairy-tale) canyon"
+    ],
+    [
+     "Karakol",
+     "→ Karakol · Jeti-Oguz red rocks; Dungan dinner"
+    ],
+    [
+     "Altyn-Arashan",
+     "Hike/ride to Altyn-Arashan hot springs"
+    ],
+    [
+     "Karakol",
+     "Back to Karakol; eagle-hunter demo"
+    ],
+    [
+     "Kochkor",
+     "→ Kochkor felt workshop"
+    ],
+    [
+     "Chon-Kemin",
+     "→ Chon-Kemin valley guesthouse"
+    ],
+    [
+     "Bishkek",
+     "→ Bishkek; farewell"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Issyk-Kul and Skazka canyon · Karakol, Jeti-Oguz and Altyn-Arashan hot springs · Felt-making in Kochkor; eagle-hunter demo"
+  },
+  {
+   "id": "T13",
+   "name": "Kyrgyzstan in autumn",
+   "headline": "Kyrgyzstan in autumn: Issyk-Kul, Karakol and eagle hunters",
+   "days": 9,
+   "price": 68000,
+   "start": "2027-10-14",
+   "end": "2027-10-22",
+   "batch": 9,
+   "difficulty": "Easy–moderate",
+   "highlights": [
+    "Ala-Archa gorge hike",
+    "Karakol and Altyn-Arashan hot springs",
+    "Eagle-hunter demo"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Bishkek",
+     "Arrive Bishkek"
+    ],
+    [
+     "Bishkek",
+     "Ala-Archa gorge hike"
+    ],
+    [
+     "Issyk-Kul south shore",
+     "→ Issyk-Kul; Skazka canyon"
+    ],
+    [
+     "Karakol",
+     "Karakol · Jeti-Oguz; eagle-hunter demo"
+    ],
+    [
+     "Altyn-Arashan",
+     "Altyn-Arashan hot springs"
+    ],
+    [
+     "Kochkor",
+     "→ Kochkor felt workshop"
+    ],
+    [
+     "Chon-Kemin",
+     "→ Chon-Kemin valley"
+    ],
+    [
+     "Bishkek",
+     "→ Bishkek; Osh bazaar"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Ala-Archa gorge hike · Karakol and Altyn-Arashan hot springs · Eagle-hunter demo"
+  }
+ ],
+ "ladakh": [
+  {
+   "id": "T04",
+   "name": "Ladakh, slowly",
+   "headline": "Slow Ladakh: Turtuk, Pangong, Hanle dark skies and Tso Moriri",
+   "days": 10,
+   "price": 62000,
+   "start": "2027-05-28",
+   "end": "2027-06-06",
+   "batch": 9,
+   "difficulty": "Moderate (altitude)",
+   "highlights": [
+    "Hanle dark-sky reserve",
+    "Turtuk Balti village",
+    "Pangong to Tso Moriri"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Leh",
+     "Fly into Leh; full rest"
+    ],
+    [
+     "Leh",
+     "Leh local · Shey, Thiksey, Hemis"
+    ],
+    [
+     "Leh",
+     "Sham Valley · Likir, Alchi, Magnetic Hill"
+    ],
+    [
+     "Hunder (Nubra)",
+     "Khardung La → Nubra (Hunder dunes)"
+    ],
+    [
+     "Turtuk",
+     "Turtuk Balti village"
+    ],
+    [
+     "Pangong Tso",
+     "Nubra → Pangong via Shyok"
+    ],
+    [
+     "Hanle",
+     "Pangong → Hanle (dark-sky reserve)"
+    ],
+    [
+     "Tso Moriri",
+     "Hanle → Tso Moriri"
+    ],
+    [
+     "Leh",
+     "Tso Moriri → Leh"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Hanle dark-sky reserve · Turtuk Balti village · Pangong to Tso Moriri"
+  }
+ ],
+ "bali": [
+  {
+   "id": "T05",
+   "name": "Bali on two wheels",
+   "headline": "Bali off the tourist map, on two wheels",
+   "days": 10,
+   "price": 68000,
+   "start": "2027-06-11",
+   "end": "2027-06-20",
+   "batch": 20,
+   "difficulty": "Moderate (riding)",
+   "highlights": [
+    "Scooter route via Sidemen, Amed and Munduk",
+    "Mt Batur sunrise",
+    "Snorkel the Amed coast"
+   ],
+   "provisional": true,
+   "plan": [
+    [
+     "Canggu",
+     "Arrive; Canggu"
+    ],
+    [
+     "Ubud",
+     "Scooter briefing; ride to Ubud via Tegallalang"
+    ],
+    [
+     "Ubud",
+     "Campuhan ridge walk; Balinese cooking class"
+    ],
+    [
+     "Sidemen",
+     "Mt Batur sunrise → Sidemen"
+    ],
+    [
+     "Amed",
+     "Sidemen rice terraces → Amed"
+    ],
+    [
+     "Amed",
+     "Snorkel/free-dive day (Japanese wreck, Jemeluk)"
+    ],
+    [
+     "Lovina",
+     "Amed → Lovina (north coast)"
+    ],
+    [
+     "Munduk",
+     "Munduk waterfalls, Ulun Danu temple"
+    ],
+    [
+     "Uluwatu",
+     "→ Uluwatu; Kecak at sunset"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Scooter route via Sidemen, Amed and Munduk · Mt Batur sunrise · Snorkel the Amed coast"
+  }
+ ],
+ "zanskar": [
+  {
+   "id": "T06",
+   "name": "Zanskar via Shinku La",
+   "headline": "Zanskar via Shinku La: Phugtal cave monastery and Padum",
+   "days": 8,
+   "price": 40000,
+   "start": "2027-06-12",
+   "end": "2027-06-19",
+   "batch": 15,
+   "difficulty": "Moderate (altitude, long drives)",
+   "highlights": [
+    "Over Shinku La (5,091 m)",
+    "Trek to Phugtal cave monastery",
+    "Karsha and Stongde monasteries"
+   ],
+   "provisional": true,
+   "plan": [
+    [
+     "Jispa",
+     "Manali → Jispa (acclimatise)"
+    ],
+    [
+     "Purne",
+     "Shinku La → Gonbo Rangjon → Purne"
+    ],
+    [
+     "Purne",
+     "Phugtal cave monastery trek"
+    ],
+    [
+     "Padum",
+     "Purne → Padum"
+    ],
+    [
+     "Padum",
+     "Karsha and Stongde monasteries"
+    ],
+    [
+     "Padum",
+     "Sani lake; Zangla day"
+    ],
+    [
+     "Jispa",
+     "Padum → Shinku La → Jispa"
+    ],
+    [
+     "Fly out",
+     "→ Manali; end"
+    ]
+   ],
+   "blurb": "Over Shinku La (5,091 m) · Trek to Phugtal cave monastery · Karsha and Stongde monasteries"
+  }
+ ],
+ "gurez": [
+  {
+   "id": "T07",
+   "name": "Gurez and Keran in summer",
+   "headline": "Gurez and Keran: Kashmir's border valleys",
+   "days": 9,
+   "price": 35000,
+   "start": "2027-06-26",
+   "end": "2027-07-04",
+   "batch": 15,
+   "difficulty": "Easy–moderate",
+   "highlights": [
+    "Razdan Pass into Gurez",
+    "Shina host-family dinner",
+    "Keran on the Kishanganga; Lolab valley"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Srinagar",
+     "Arrive Srinagar; houseboat"
+    ],
+    [
+     "Dawar",
+     "Razdan Pass → Dawar"
+    ],
+    [
+     "Gurez",
+     "Tulail valley · Shina village walk"
+    ],
+    [
+     "Gurez",
+     "Habba Khatoon spring; host-family dinner"
+    ],
+    [
+     "Lolab",
+     "Drive to Lolab valley"
+    ],
+    [
+     "Lolab",
+     "Keran (Kishanganga LoC village) day trip"
+    ],
+    [
+     "Lolab",
+     "Bangus valley meadows day trip"
+    ],
+    [
+     "Srinagar",
+     "→ Srinagar; old city walk"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Razdan Pass into Gurez · Shina host-family dinner · Keran on the Kishanganga; Lolab valley"
+  },
+  {
+   "id": "T08",
+   "name": "Gurez and Keran in autumn",
+   "headline": "Gurez and Keran: Kashmir's border valleys",
+   "days": 8,
+   "price": 35000,
+   "start": "2027-09-04",
+   "end": "2027-09-11",
+   "batch": 15,
+   "difficulty": "Easy–moderate",
+   "highlights": [
+    "Razdan Pass into Gurez",
+    "Shina host-family dinner",
+    "Keran on the Kishanganga; Lolab valley"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Srinagar",
+     "Arrive Srinagar; houseboat"
+    ],
+    [
+     "Dawar (Gurez)",
+     "Razdan Pass → Dawar"
+    ],
+    [
+     "Gurez",
+     "Tulail valley · Shina village walk"
+    ],
+    [
+     "Gurez",
+     "Habba Khatoon spring; host-family dinner"
+    ],
+    [
+     "Lolab",
+     "Drive to Lolab valley"
+    ],
+    [
+     "Lolab",
+     "Keran (Kishanganga LoC village) day trip"
+    ],
+    [
+     "Srinagar",
+     "→ Srinagar old city walk"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Razdan Pass into Gurez · Shina host-family dinner · Keran on the Kishanganga; Lolab valley"
+  }
+ ],
+ "spiti": [
+  {
+   "id": "T09",
+   "name": "Spiti, slowly",
+   "headline": "Spiti, slowly: Kinnaur to Chandratal with homestay nights",
+   "days": 11,
+   "price": 45000,
+   "start": "2027-09-16",
+   "end": "2027-09-26",
+   "batch": 20,
+   "difficulty": "Moderate (altitude)",
+   "highlights": [
+    "Chitkul, Nako and Tabo",
+    "Langza–Hikkim–Komic homestay night",
+    "Chandratal lake"
+   ],
+   "provisional": true,
+   "plan": [
+    [
+     "Overnight bus",
+     "Overnight Delhi → Shimla"
+    ],
+    [
+     "Sangla",
+     "Shimla → Sangla"
+    ],
+    [
+     "Kalpa",
+     "Chitkul (last village) walk → Kalpa"
+    ],
+    [
+     "Nako",
+     "→ Nako lake"
+    ],
+    [
+     "Tabo",
+     "Nako → Tabo monastery"
+    ],
+    [
+     "Pin valley",
+     "→ Dhankar → Pin valley"
+    ],
+    [
+     "Kaza",
+     "Pin → Kaza"
+    ],
+    [
+     "Komic/Langza homestay",
+     "Langza, Hikkim, Komic · homestay night"
+    ],
+    [
+     "Kaza",
+     "Key, Kibber, Chicham bridge"
+    ],
+    [
+     "Chandratal",
+     "Kunzum La → Chandratal camp"
+    ],
+    [
+     "Overnight bus",
+     "→ Manali; overnight to Delhi"
+    ]
+   ],
+   "blurb": "Chitkul, Nako and Tabo · Langza–Hikkim–Komic homestay night · Chandratal lake"
+  }
+ ],
+ "ziro": [
+  {
+   "id": "T10",
+   "name": "Ziro Festival and Apatani homestays",
+   "headline": "Ziro Festival of Music + Apatani homestays",
+   "days": 7,
+   "price": 38000,
+   "start": "2027-09-21",
+   "end": "2027-09-27",
+   "batch": 12,
+   "difficulty": "Easy",
+   "highlights": [
+    "Ziro Festival of Music",
+    "Apatani homestay in Hong/Hari",
+    "Talley valley morning walk"
+   ],
+   "provisional": true,
+   "plan": [
+    [
+     "Naharlagun",
+     "Guwahati → Naharlagun"
+    ],
+    [
+     "Ziro",
+     "→ Ziro; settle in Apatani homestay"
+    ],
+    [
+     "Ziro",
+     "Hong & Hari village walk; festival opens"
+    ],
+    [
+     "Ziro",
+     "Festival day + Talley valley morning"
+    ],
+    [
+     "Ziro",
+     "Festival day"
+    ],
+    [
+     "Ziro",
+     "Final night; morning at Pine Grove"
+    ],
+    [
+     "Fly out",
+     "Ziro → Guwahati / fly out"
+    ]
+   ],
+   "blurb": "Ziro Festival of Music · Apatani homestay in Hong/Hari · Talley valley morning walk"
+  }
+ ],
+ "mongolia": [
+  {
+   "id": "T11",
+   "name": "Mongolia",
+   "headline": "Mongolia: steppe, dunes and nomad gers",
+   "days": 9,
+   "price": 160000,
+   "start": "2027-10-01",
+   "end": "2027-10-09",
+   "batch": 12,
+   "difficulty": "Moderate (remote, cold nights)",
+   "highlights": [
+    "Terelj and Hustai wild horses",
+    "Mini Gobi dunes and camel ride",
+    "Kharkhorin and the Orkhon valley"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Ulaanbaatar",
+     "Arrive Ulaanbaatar · Sükhbaatar Square, Gandan monastery"
+    ],
+    [
+     "Terelj ger camp",
+     "→ Terelj NP · Turtle Rock, Aryabal temple"
+    ],
+    [
+     "Terelj ger camp",
+     "Ride with a herder family; Chinggis Khaan statue complex"
+    ],
+    [
+     "Hustai",
+     "→ Hustai NP · wild Przewalski horses"
+    ],
+    [
+     "Nomad family ger",
+     "→ Elsen Tasarkhai (Mini Gobi) dunes; camel ride"
+    ],
+    [
+     "Kharkhorin",
+     "→ Kharkhorin · Erdene Zuu monastery"
+    ],
+    [
+     "Orkhon valley",
+     "Orkhon valley · waterfall, nomad life"
+    ],
+    [
+     "Ulaanbaatar",
+     "→ Ulaanbaatar; throat-singing show"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Terelj and Hustai wild horses · Mini Gobi dunes and camel ride · Kharkhorin and the Orkhon valley"
+  }
+ ],
+ "kazakhstan": [
+  {
+   "id": "T12",
+   "name": "Kazakhstan",
+   "headline": "Kazakhstan: Charyn canyon and the Kolsai–Kaindy lakes",
+   "days": 6,
+   "price": 68000,
+   "start": "2027-10-09",
+   "end": "2027-10-14",
+   "batch": 9,
+   "difficulty": "Easy–moderate",
+   "highlights": [
+    "Big Almaty Lake",
+    "Charyn canyon",
+    "Kolsai and Kaindy lakes"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Almaty",
+     "Almaty · Panfilov park, Green Bazaar, Kok Tobe"
+    ],
+    [
+     "Almaty",
+     "Big Almaty Lake / Medeu"
+    ],
+    [
+     "Saty village",
+     "Charyn canyon → Saty village guesthouse"
+    ],
+    [
+     "Saty village",
+     "Kolsai & Kaindy lakes"
+    ],
+    [
+     "Almaty",
+     "→ Almaty; Shymbulak cable car"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Big Almaty Lake · Charyn canyon · Kolsai and Kaindy lakes"
+  }
+ ],
+ "taiwan": [
+  {
+   "id": "T14",
+   "name": "Taiwan",
+   "headline": "Taiwan: night markets, Taroko Gorge and Alishan sunrise",
+   "days": 8,
+   "price": 80000,
+   "start": "2027-11-06",
+   "end": "2027-11-13",
+   "batch": 15,
+   "difficulty": "Easy–moderate",
+   "highlights": [
+    "Jiufen and Shifen sky lanterns",
+    "Taroko Gorge",
+    "Sun Moon Lake and Alishan sunrise"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Taipei",
+     "Arrive Taipei · Ximending, Raohe night market"
+    ],
+    [
+     "Taipei",
+     "Jiufen old street + Shifen sky lanterns"
+    ],
+    [
+     "Hualien",
+     "Train → Hualien; Qixingtan beach"
+    ],
+    [
+     "Hualien",
+     "Taroko Gorge · Shakadang trail, Swallow Grotto"
+    ],
+    [
+     "Sun Moon Lake",
+     "→ Sun Moon Lake; cycle the lakeshore"
+    ],
+    [
+     "Alishan",
+     "→ Alishan · sacred tree trail"
+    ],
+    [
+     "Taipei",
+     "Alishan sunrise + forest railway → Taipei (HSR)"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Jiufen and Shifen sky lanterns · Taroko Gorge · Sun Moon Lake and Alishan sunrise"
+  }
+ ],
+ "hongkong": [
+  {
+   "id": "T15",
+   "name": "Hong Kong and Macau",
+   "headline": "Hong Kong and Macau: hikes, dai pai dongs and egg tarts",
+   "days": 5,
+   "price": 60000,
+   "start": "2027-11-14",
+   "end": "2027-11-18",
+   "batch": 15,
+   "difficulty": "Easy",
+   "highlights": [
+    "Dragon's Back hike",
+    "Lantau Big Buddha and Tai O",
+    "Macau old town overnight"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Hong Kong",
+     "Arrive; Tsim Sha Tsui, Symphony of Lights, Temple St"
+    ],
+    [
+     "Hong Kong",
+     "Dragon's Back hike → Shek O; Central/Soho evening"
+    ],
+    [
+     "Macau",
+     "Ferry to Macau · Senado Square, St Paul's, egg tarts"
+    ],
+    [
+     "Hong Kong",
+     "→ Lantau · Big Buddha, Tai O; Sham Shui Po food crawl"
+    ],
+    [
+     "Fly out",
+     "Victoria Peak morning; fly out"
+    ]
+   ],
+   "blurb": "Dragon's Back hike · Lantau Big Buddha and Tai O · Macau old town overnight"
+  }
+ ],
+ "odisha": [
+  {
+   "id": "T16",
+   "name": "Konark Dance Festival and Chilika",
+   "headline": "Odisha: Konark Dance Festival, Chilika and pattachitra villages",
+   "days": 6,
+   "price": 45000,
+   "start": "2027-11-28",
+   "end": "2027-12-03",
+   "batch": 15,
+   "difficulty": "Easy",
+   "highlights": [
+    "Two festival nights at Konark",
+    "Chilika dolphins and winter birds",
+    "Raghurajpur pattachitra village"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Bhubaneswar",
+     "Old Town temples, Udayagiri caves"
+    ],
+    [
+     "Satapada (Chilika)",
+     "→ Chilika / Satapada · winter birds"
+    ],
+    [
+     "Puri",
+     "Dolphins at dawn → Puri; Raghurajpur pattachitra village"
+    ],
+    [
+     "Puri",
+     "Konark Sun Temple by day; festival night 1"
+    ],
+    [
+     "Puri",
+     "Chandrabhaga sand art; festival night 2"
+    ],
+    [
+     "Fly out",
+     "→ Bhubaneswar; fly out"
+    ]
+   ],
+   "blurb": "Two festival nights at Konark · Chilika dolphins and winter birds · Raghurajpur pattachitra village"
+  }
+ ],
+ "nagaland": [
+  {
+   "id": "T17",
+   "name": "Hornbill and the Naga villages",
+   "headline": "Hornbill + hidden Naga villages",
+   "days": 8,
+   "price": 35000,
+   "start": "2027-12-04",
+   "end": "2027-12-11",
+   "batch": 15,
+   "difficulty": "Easy–moderate",
+   "highlights": [
+    "Hornbill Festival at Kisama",
+    "Khonoma and Kigwema homestays",
+    "Glory Peak sunrise and Chizami weavers"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Kohima",
+     "Dimapur → Kohima"
+    ],
+    [
+     "Kigwema homestay",
+     "Hornbill at Kisama + Kigwema village"
+    ],
+    [
+     "Khonoma homestay",
+     "Khonoma green village"
+    ],
+    [
+     "Pfutsero",
+     "Khezhakeno → Pfutsero"
+    ],
+    [
+     "Pfutsero",
+     "Glory Peak sunrise + Chizami weavers"
+    ],
+    [
+     "Kohima",
+     "Kohima + War Cemetery"
+    ],
+    [
+     "Kohima",
+     "Hornbill finale at Kisama"
+    ],
+    [
+     "Fly out",
+     "Fly out (optional Dzükou extension to 13 Dec)"
+    ]
+   ],
+   "blurb": "Hornbill Festival at Kisama · Khonoma and Kigwema homestays · Glory Peak sunrise and Chizami weavers"
+  }
+ ],
+ "mizoram": [
+  {
+   "id": "T18",
+   "name": "Christmas and New Year in Mizoram",
+   "headline": "Christmas and New Year the Mizo way",
+   "days": 10,
+   "price": 42000,
+   "start": "2027-12-24",
+   "end": "2028-01-02",
+   "batch": 20,
+   "difficulty": "Easy",
+   "highlights": [
+    "Christmas in Aizawl",
+    "Vantawng falls and Thenzawl weavers",
+    "Mizo New Year's feast"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Aizawl",
+     "Arrive Aizawl (Lengpui); Christmas Eve carols"
+    ],
+    [
+     "Aizawl",
+     "Christmas service + community feast"
+    ],
+    [
+     "Aizawl",
+     "Bara Bazar, Durtlang hills, cafés"
+    ],
+    [
+     "Thenzawl",
+     "→ Thenzawl; Vantawng falls"
+    ],
+    [
+     "Thenzawl",
+     "Puan weavers of Thenzawl"
+    ],
+    [
+     "Reiek",
+     "→ Reiek ridge hike; heritage village"
+    ],
+    [
+     "Aizawl",
+     "→ Aizawl"
+    ],
+    [
+     "Aizawl",
+     "New Year's Eve the Mizo way"
+    ],
+    [
+     "Aizawl",
+     "New Year's Day feast"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Christmas in Aizawl · Vantawng falls and Thenzawl weavers · Mizo New Year's feast"
+  }
+ ],
+ "andaman": [
+  {
+   "id": "T19",
+   "name": "Andaman",
+   "headline": "Andaman: try-dive at Havelock, cycle Neil",
+   "days": 7,
+   "price": 35000,
+   "start": "2028-01-08",
+   "end": "2028-01-14",
+   "batch": 12,
+   "difficulty": "Easy",
+   "highlights": [
+    "PADI try-dive or snorkel at Havelock",
+    "Radhanagar sunset",
+    "Cycle Neil island"
+   ],
+   "provisional": true,
+   "plan": [
+    [
+     "Port Blair",
+     "Port Blair · Cellular Jail light show"
+    ],
+    [
+     "Havelock",
+     "→ Havelock; Radhanagar sunset"
+    ],
+    [
+     "Havelock",
+     "Try-dive / snorkel; Elephant Beach"
+    ],
+    [
+     "Havelock",
+     "Kayak mangroves or second dive"
+    ],
+    [
+     "Neil",
+     "→ Neil; cycle the island"
+    ],
+    [
+     "Port Blair",
+     "Neil → Port Blair; Chidiya Tapu"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "PADI try-dive or snorkel at Havelock · Radhanagar sunset · Cycle Neil island"
+  }
+ ],
+ "kutch": [
+  {
+   "id": "T20",
+   "name": "Kutch under the full moon",
+   "headline": "White Rann under the full moon + Modhera and Uttarayan",
+   "days": 5,
+   "price": 42000,
+   "start": "2028-01-12",
+   "end": "2028-01-16",
+   "batch": 15,
+   "difficulty": "Easy",
+   "highlights": [
+    "White Rann on the full moon",
+    "Bhujodi and Ajrakhpur craft villages",
+    "Modhera festival + Ahmedabad kites"
+   ],
+   "provisional": true,
+   "plan": [
+    [
+     "Dhordo (tent)",
+     "Fly to Bhuj → Dhordo; White Rann at full-moon rise"
+    ],
+    [
+     "Bhuj",
+     "Kala Dungar sunrise; Hodka craft village"
+    ],
+    [
+     "Dasada (Little Rann)",
+     "Bhujodi & Ajrakhpur → Little Rann"
+    ],
+    [
+     "Ahmedabad",
+     "Wild-ass safari → Modhera Sun Temple + Rani ki Vav; Uttarayan kites"
+    ],
+    [
+     "Fly out",
+     "Ahmedabad heritage walk; fly out"
+    ]
+   ],
+   "blurb": "White Rann on the full moon · Bhujodi and Ajrakhpur craft villages · Modhera festival + Ahmedabad kites"
+  }
+ ],
+ "russia": [
+  {
+   "id": "T21",
+   "name": "Winter Russia",
+   "headline": "Winter Russia: Moscow, St Petersburg and Karelia huskies",
+   "days": 10,
+   "price": 170000,
+   "start": "2028-01-22",
+   "end": "2028-01-31",
+   "batch": 18,
+   "difficulty": "Easy (cold, −10 to −20°C)",
+   "highlights": [
+    "Red Square and the Moscow metro",
+    "Hermitage and Peterhof in snow",
+    "Karelia husky ride and log-cabin night"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Moscow",
+     "Arrive; Red Square at night"
+    ],
+    [
+     "Moscow",
+     "Kremlin; metro stations tour"
+    ],
+    [
+     "Moscow",
+     "Izmailovo market; banya"
+    ],
+    [
+     "St Petersburg",
+     "Sapsan train → St Petersburg"
+    ],
+    [
+     "St Petersburg",
+     "Hermitage; frozen Neva"
+    ],
+    [
+     "St Petersburg",
+     "Peterhof in snow"
+    ],
+    [
+     "Karelia cabin",
+     "→ Karelia: husky ride, log-cabin night"
+    ],
+    [
+     "St Petersburg",
+     "Ruskeala marble canyon → St Petersburg"
+    ],
+    [
+     "St Petersburg",
+     "Canals; ballet night"
+    ],
+    [
+     "Fly out",
+     "Fly out"
+    ]
+   ],
+   "blurb": "Red Square and the Moscow metro · Hermitage and Peterhof in snow · Karelia husky ride and log-cabin night"
+  }
+ ],
+ "srilanka": [
+  {
+   "id": "T22",
+   "name": "Sri Lanka",
+   "headline": "Sri Lanka: Sigiriya, the Ella train and Galle",
+   "days": 7,
+   "price": null,
+   "start": "2028-02-05",
+   "end": "2028-02-11",
+   "batch": null,
+   "difficulty": "Easy",
+   "highlights": [
+    "Pidurangala sunrise over Sigiriya",
+    "Kandy–Ella train",
+    "Yala safari and Galle Fort"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Negombo",
+     "Colombo → Negombo"
+    ],
+    [
+     "Sigiriya",
+     "Sigiriya / Pidurangala sunrise"
+    ],
+    [
+     "Kandy",
+     "Dambulla → Kandy"
+    ],
+    [
+     "Ella",
+     "Train Kandy → Ella"
+    ],
+    [
+     "Ella",
+     "Little Adam's Peak, Nine Arch bridge"
+    ],
+    [
+     "Yala / Tissa",
+     "→ Yala safari"
+    ],
+    [
+     "Fly out",
+     "Galle Fort → Colombo; fly out"
+    ]
+   ],
+   "blurb": "Pidurangala sunrise over Sigiriya · Kandy–Ella train · Yala safari and Galle Fort"
+  }
+ ],
+ "meghalaya": [
+  {
+   "id": "T23",
+   "name": "Meghalaya",
+   "headline": "Meghalaya: root bridges, Nongriat nights and the Jaintia hills",
+   "days": 7,
+   "price": 40000,
+   "start": "2028-02-19",
+   "end": "2028-02-25",
+   "batch": 9,
+   "difficulty": "Moderate (3,500-step trek)",
+   "highlights": [
+    "Overnight in Nongriat village",
+    "Laitlum canyon",
+    "Nartiang monoliths"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Shillong",
+     "Guwahati → Shillong; Khasi food evening"
+    ],
+    [
+     "Sohra",
+     "Laitlum canyon → Sohra (Cherrapunjee)"
+    ],
+    [
+     "Nongriat",
+     "Trek to Nongriat; overnight in village"
+    ],
+    [
+     "Shnongpdeng",
+     "Root bridges at dawn → Mawlynnong → Shnongpdeng camp"
+    ],
+    [
+     "Shnongpdeng",
+     "Jaintia hills · Nartiang monoliths, Krang Suri"
+    ],
+    [
+     "Shillong",
+     "Shillong · live-music night"
+    ],
+    [
+     "Fly out",
+     "→ Guwahati"
+    ]
+   ],
+   "blurb": "Overnight in Nongriat village · Laitlum canyon · Nartiang monoliths"
+  }
+ ],
+ "bhutan": [
+  {
+   "id": "T24",
+   "name": "Bhutan, unhurried",
+   "headline": "Bhutan, unhurried: Phobjikha farmhouse and Tiger's Nest",
+   "days": 8,
+   "price": 35000,
+   "start": "2028-03-04",
+   "end": "2028-03-11",
+   "batch": 18,
+   "difficulty": "Moderate (Tiger's Nest hike)",
+   "highlights": [
+    "Phobjikha valley farmhouse stay",
+    "Punakha Dzong",
+    "Tiger's Nest hike"
+   ],
+   "provisional": false,
+   "plan": [
+    [
+     "Phuentsholing",
+     "Bagdogra → Phuentsholing (walk the border)"
+    ],
+    [
+     "Thimphu",
+     "→ Thimphu"
+    ],
+    [
+     "Thimphu",
+     "Thimphu · Buddha Dordenma, craft school, archery"
+    ],
+    [
+     "Punakha",
+     "Dochu La → Punakha Dzong"
+    ],
+    [
+     "Phobjikha",
+     "→ Phobjikha valley farmhouse stay"
+    ],
+    [
+     "Paro",
+     "→ Paro"
+    ],
+    [
+     "Paro",
+     "Tiger's Nest hike; hot-stone bath"
+    ],
+    [
+     "Fly out",
+     "→ Phuentsholing / Bagdogra"
+    ]
+   ],
+   "blurb": "Phobjikha valley farmhouse stay · Punakha Dzong · Tiger's Nest hike"
+  }
+ ]
+}

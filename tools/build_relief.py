@@ -164,8 +164,9 @@ LOOKS = {
                warm='#ffe0a0', cool='#283f96', sea=['#7df4e2', '#36dcd6', '#10b5d3', '#0f78c4', '#103f9b'], sat=1.42, lift=0, tint=.32),
 }
 PAL = LOOKS['natural']
-DEST_GREEN = {'ladakh': .08, 'rajasthan': .1, 'morocco': .15, 'santorini': .2, 'maldives': .3, 'iceland': .35, 'patagonia': .4,
-              'serengeti': .45, 'lofoten': .5, 'peru': .55, 'newzealand': .7, 'kyoto': .85, 'bali': .95}
+DEST_GREEN = {'ladakh': .08, 'apricot': .1, 'zanskar': .08, 'spiti': .08, 'kutch': .1, 'mongolia': .2, 'kazakhstan': .25, 'gurez': .5,
+              'kyrgyzstan': .4, 'nepal': .6, 'russia': .5, 'odisha': .6, 'bhutan': .7, 'hongkong': .75, 'taiwan': .85, 'srilanka': .85,
+              'nagaland': .85, 'mizoram': .85, 'meghalaya': .9, 'ziro': .9, 'andaman': .9, 'bali': .95}
 
 _LANDMASK = None
 def decode_rings(rs):
@@ -394,9 +395,7 @@ def mworld(levels=(0, 1, 2)):
     look(2); PAL.clear(); PAL.update(base)
     json.dump({'size0': S0, 'tile': 1024, 'levels': {str(k): v for k, v in sorted(have.items())}}, open(OUT + 'm/tiles.json', 'w'))
 
-LOOK_PALETTE = {'ladakh': '#c7ad86', 'rajasthan': '#dcc28f', 'morocco': '#d6b98a', 'serengeti': '#c9c07f', 'iceland': '#a9ad8e',
-                'patagonia': '#b5b48c', 'peru': '#a9ae7c', 'kyoto': '#86a66d', 'bali': '#76a061', 'newzealand': '#93ad74',
-                'lofoten': '#9fae86', 'santorini': '#c9b593', 'maldives': '#e8dcae'}
+LOOK_PALETTE = {}   # unused (was a per-place swatch for the earlier looks)
 
 def crops(only=None):
     meta = {}

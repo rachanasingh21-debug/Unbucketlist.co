@@ -16,9 +16,20 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
 
 ## Project facts
 - Firebase project / hosting site: `unbucketlist-co` (owner account: the user's Google account). Config in `firebase.json` and `.firebaserc`.
-- `public/app.js`: trips data (`TRIPS`, `CAL` = first-12-months calendar), globe, reels, story banners, itinerary drawer.
-- `public/facts.js`: facts and pull-quotes per destination for the story banners.
-- `public/media/`: Wikimedia Commons photos; `credits.json` is the source of truth, regenerate `photos.js` from it. Keep photo credits (licences require attribution).
+- REAL TRIPS come from the client's Claude Sheet "Unbucketlist Itinerary Builder FY28" (https://claude.ai/artifact/WXTAFJaExHaSp9V6So4Stn; tabs Trips,
+  Website, Itinerary). Re-sync: read those three tabs with the Claude Docs connector, save each as a JSON list of rows (first row = headers) in a scratch
+  folder (trips.json, website.json, itin.json), run `python3 tools/sheet_to_site.py <folder>`. It writes `public/offers.js` (GENERATED: each place's
+  fixed departures with dates, days, price, batch, headline, highlights, difficulty, day plan) and `tools/sheet/fy28-public.json`. Only public
+  columns are exported: never publish costs, margins, competitor notes, visa notes from the sheet or people's names (Captain). Run status
+  "Dropped" = left out, "Pick one" = provisional ("Dates to be confirmed"). A new trip ID needs a place in `PLACE` in the script; planning notes
+  that must not show go in `INTERNAL`; trips without overnight bases get them in `BASES`.
+- `public/places.js`: the 22 places (one per trip product; Gurez Jun+Sep and Kyrgyzstan May+Oct are one place with two departures; the two Ladakh
+  trips are separate places `apricot` and `ladakh`): name, region, tag, hook, story, dot position, fallback colours. `app.js` builds `TRIPS` from
+  places.js + offers.js, in departure order (`t.deps`, `t.when`, `t.next`, `t.fromText`; Sri Lanka has no price yet: "Price coming soon", booking off).
+- `public/app.js`: TRIPS, reels, story banners, destination pages.
+- `public/facts.js`: facts and pull-quotes per destination for the story banners (all files below are keyed by the place ids in places.js).
+- `public/media/`: Wikimedia Commons photos, 3 per place; `credits.json` is the source of truth. `python3 tools/fetch_photos.py <place> "query|Caption" ...`
+  finds free-licence landscape photos, saves them and regenerates `photos.js` (`--js` only regenerates). Keep photo credits (licences require attribution).
 - Front page hero is an illustrated, zoomable flat map (`public/map.js`, canvas). No globe, no satellite data, no month strip, no photo pins (the user rejected those).
   Coastlines: Natural Earth via world-atlas, pre-converted to `public/data/land-110.json`, `land-50.json`, `land-detail.json` (10m, clipped around each destination).
   Natural look: relief layers built from open elevation data (AWS Terrain Tiles) with designed colours (climate-style greenness, region tints,
@@ -45,10 +56,11 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
   `public/bucket.js` holds TASTE and TAKE AWAY per place (tied to stop names) and time zones. No "wishlist", "save", "itinerary", hearts.
 - Header pill opens the place finder (`#finder`); the bucket icon opens "My bucket list" in the same panel.
 - `public/wildlife.js`: 3-5 real wildlife spots per destination (EXPLORE): dots that bloom into badges as you zoom in; tap for the story.
-- `public/offers.js`: 2-3 offerings per destination, shown on the destination page and in the booking form.
+- `public/offers.js`: GENERATED from the sheet (see above): the fixed departures, shown under 02 Dates & prices and in the booking form.
 - Destination pages are a full-screen overlay routed by hash (`#ladakh`). They read in five numbered steps, most important first, with a sticky
-  numbered nav: 01 Go (route schematic + day by day; each day carries small TASTE/EXPLORE/TAKE AWAY chips, tap to read), 02 Ways & prices
-  (compact rows), 03 Taste · Explore · Take away (small cards that keep the one-line story: a swipeable row on phones, three columns on
+  numbered nav: 01 Go (route schematic + day by day with real dates, from the chosen departure; places with two departures get a date switcher;
+  each day carries small TASTE/EXPLORE/TAKE AWAY chips, tap to read), 02 Dates & prices (one card per departure: dates, headline, highlights,
+  group size, difficulty, price, Choose), 03 Taste · Explore · Take away (small cards that keep the one-line story: a swipeable row on phones, three columns on
   laptops; the client liked the explanations, not bare chips), 04 The story (banner), 05 Unbucket it (form). The client asked for
   small chips, not big cards: the itinerary is the most important thing on the page.
 - Map labels are small editorial cards: spaced-caps day in sea green above a Fraunces name in slate (day only; the note is in the pop-up).
@@ -87,11 +99,11 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
   (`flapBoard` in app.js): "Charting your journey…", the trip's stops flip into place row by row (dark tiles, cream letters, aqua arrows), then
   BOARDING and UNBUCKETING dates (light aqua letters), then STATUS "REQUESTED" in aqua; any journey lands in ~4 s; reduced motion shows it settled. Below: "Almost unbucketed, <name>" and
   way / when / travellers / total. Status says REQUESTED (preview) or DEPOSIT PAID / PAID (payment verified by the server), never CONFIRMED. Our own colours, not the amber-on-black original.
-- Booking form dates: the visitor picks a Boarding date (earliest two weeks out, default the 1st of the place's best month);
-  the Unbucketing date (trip end) is worked out from the chosen way's days (boarding + days - 1) and shown read-only.
+- Booking form: the visitor picks a Departure (fixed dates from the sheet); Boarding and Unbucketing dates are the departure's own, shown read-only.
+  Booking closes two weeks before boarding. The server (functions/core.js) refuses any date that isn't the departure's start.
 - Trip inclusions and booking terms (DRAFT from the client's docs "Unbucketlist – Booking, Cancellation, EMI & Privacy Policy" (31 Oct 2026)
   and the competitor scan; the client will edit them once the payment gateway is in): `public/inclusions.js` (COMMON per domestic/international +
-  each trip's own included / not included / good to know) shows under 02 Ways & prices; a "Booking & cancellation" summary (deposit, balance,
+  each trip's own included / not included / good to know) shows under 02 Dates & prices; a "Booking & cancellation" summary (deposit, balance,
   48 h cooling-off, swap, date change, if we cancel, slab table) sits under the form in 05; full pages `public/terms.html` and `public/privacy.html`
   (linked from the footer and the form). Business details (legal name, address, GSTIN, grievance officer, contacts) are still to come.
   The numbers in terms.html mirror pay-config.js: change both together.
@@ -102,7 +114,7 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
   the promise points. Never publish founders' names/photos until the client sends them. The contact form stores nothing: it opens WhatsApp (wa.me)
   or email with the message written, and stays disabled until a number/email is in business.js.
 - Payments (Razorpay) are built but OFF (`PAY.on:false` in `public/pay-config.js`); while off the booking form is a preview that sends/stores nothing.
-  `pay-config.js` holds the switch AND the money rules from the policy doc (domestic vs international + Schengen, deposit ₹10k/person or 25% min ₹25k/person, balance 30/60/90 days out, 2% TCS on international, GST when set, cancellation slabs; `PAY.quote(place, price, pax, start, today)`) and is read by both the site and the
+  `pay-config.js` holds the switch AND the money rules from the policy doc (domestic = the Indian places listed in `domestic`; everything else incl. Nepal and Bhutan is international; Schengen list empty in FY28; deposit ₹10k/person or 25% min ₹25k/person, balance 30/60/90 days out, 2% TCS on international, GST when set, cancellation slabs; `PAY.quote(place, price, pax, start, today)`) and is read by both the site and the
   server, so never put prices or sums anywhere else. `public/pay.js` = Razorpay Checkout; server = `functions/` (Cloud Functions 2nd gen,
   asia-south1: createOrder, verifyPayment, razorpayWebhook; bookings in Firestore `bookings`; secrets RAZORPAY_KEY_ID / _KEY_SECRET /
   _WEBHOOK_SECRET; `npm test` in functions/). The server re-prices every booking from offers.js; never trust amounts from the browser.

@@ -10,3 +10,10 @@
   `python3 build_relief.py relief world crops` rebuilds everything (about 15 min); `... relief world0` only the overview (40 s, for colour tests);
   `... relief crops ladakh` one place. Colour comes from NASA Blue Marble tiles used only as a hidden guide, graded in `grade()`.
   Tiles are built with a margin and share one brightness scale (`norms`), so their seams don't show.
+
+- `sheet_to_site.py`: turns the client's Itinerary Builder sheet (Trips, Website, Itinerary tabs, dumped as JSON lists of rows) into
+  `public/offers.js` (the fixed departures; public columns only) and `sheet/fy28-public.json`. See CLAUDE.md for the re-sync steps.
+- `fetch_photos.py`: finds free-licence Wikimedia Commons photos for a place (`python3 tools/fetch_photos.py <place> "query|Caption" ...`),
+  saves 1280 px copies in `public/media/` and their credits in `credits.json`, then regenerates `photos.js`. Commons rate-limits: it waits and retries.
+- Map close-ups and coastlines for the places: `python3 build_relief.py relief crops` (after copying the new ROUTES into `mapdata.json`)
+  and `node convert_land.js '<boxes json>'` (needs `world-atlas` and `topojson-client` installed next to it).

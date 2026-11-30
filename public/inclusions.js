@@ -1,5 +1,6 @@
-/* What each trip includes, and what it doesn't. DRAFT, built from the competitor scan and the booking policy doc
-   ("Unbucketlist – Booking, Cancellation, EMI & Privacy Policy", 31 Oct 2026) and each trip's own day plan.
+/* What each trip includes, and what it doesn't. DRAFT, built from the booking policy doc
+   ("Unbucketlist – Booking, Cancellation, EMI & Privacy Policy", 31 Oct 2026) and each trip's day plan in the Itinerary Builder FY28 sheet
+   (the sheet's Inclusions / Exclusions columns are still empty: once filled, copy them here).
    Edit freely: the destination page and the booking terms read straight from here.
    Whether a trip is domestic or international (and Schengen) lives in pay-config.js, with the money rules it decides.
    Lines in COMMON apply to every trip of that kind; `inc` / `exc` / `know` add the trip's own. */
@@ -21,57 +22,114 @@ window.INCLUSIONS = {
       know: ['TCS (tax collected at source) on overseas packages is deposited against your PAN; you claim it back in your income-tax return.'],
     },
   },
+  apricot: {
+    inc: ['Two easy days in Leh before going higher', 'A homestay night with a Brokpa family in Dha-Hanu', 'SUV with a driver over Khardung La',
+      'A night in Turtuk', 'Oxygen cylinder and first-aid kit in every vehicle'],
+    exc: ['Inner Line Permits and the Ladakh environment fee, at actual'],
+    know: ['High altitude (3,500 m in Leh): travel insurance that covers altitude is mandatory.', 'You fill a short health declaration before the trip (altitude, medication).',
+      'Blossom depends on the spring; mid-April is usually the peak.'] },
+  nepal: {
+    inc: ['Teahouse lodges on the trek, twin sharing where available', 'All meals on the trek', 'A licensed trekking guide and porters (one porter for two trekkers)',
+      'ACAP entry and TIMS card', 'Transfers between Pokhara and the trailhead'],
+    exc: ['Flights to and from Pokhara', 'Hot showers, charging and Wi-Fi at the lodges', 'A porter of your own (on request)'],
+    know: ['A challenging trek: 6 to 7 hours of walking most days, up to 4,130 m. Train for it.', 'Indians need no visa for Nepal: carry a passport or voter ID.',
+      'Insurance must cover trekking to 4,500 m.'] },
+  kyrgyzstan: {
+    inc: ['Guesthouses and a yurt or hot-spring stay as in the plan', 'Breakfast and dinner every day', 'An English-speaking local guide',
+      'The eagle-hunter demonstration and the felt workshop', 'Hot-spring entry at Altyn-Arashan'],
+    exc: ['The Kyrgyz e-visa fee'],
+    know: ['Indians need an e-visa: apply at least three weeks before boarding.', 'Roads are long and sometimes rough; days include 3 to 5 hours of driving.'] },
   ladakh: {
-    inc: ['Acclimatisation days in Leh before going higher', 'SUV with a driver over Khardung La and Chang La', 'Camp nights at Nubra and Pangong as in the plan',
+    inc: ['Two easy days in Leh before going higher', 'SUV with a driver over Khardung La and along the Shyok', 'Camp nights at Nubra and Pangong as in the plan',
       'Guided stargazing at Hanle', 'Oxygen cylinder and first-aid kit in every vehicle'],
-    exc: ['Inner Line Permits and the Ladakh environment fee, at actual', 'Motorbike fuel and damage deposit (two-wheel trip)'],
-    know: ['High altitude: travel insurance that covers altitude is mandatory.', 'You fill a short health declaration before the trip (altitude, medication).'] },
-  rajasthan: {
-    inc: ['Heritage hotels in Jaipur, Jodhpur and Udaipur', 'A night at a desert camp with dinner and a camel ride', 'Fort and palace entries in the plan'],
-    exc: ['Camera fees at monuments'],
-    know: ['Desert nights are cold from November to February; bring a warm layer.'] },
-  kyoto: {
-    inc: ['A night in a ryokan with a kaiseki dinner', 'Tea ceremony in Kyoto', 'Day trip to Nara', 'IC transport card for trains and buses in the plan'],
-    exc: ['Japan visa fee'],
-    know: ['Japanese visa for Indian passports: apply 4–6 weeks before; we share the document list.'] },
-  santorini: {
-    inc: ['Cave or cliffside hotel in Fira or Oia', 'Volcanic winery tasting', 'Catamaran day to the volcano with lunch on board'],
-    exc: ['Schengen visa fee', 'Ferry or flight to Naxos is included only on the Santorini & Naxos way'],
-    know: ['Schengen visa: apply 6–8 weeks before; balance is due 90 days out so the visa file is complete.'] },
-  lofoten: {
-    inc: ['Rorbu fishing-cabin stays', 'Guided kayak at Reine', 'Sea eagle safari from Henningsvær', 'A guided northern-lights night (winter departures)'],
-    exc: ['Schengen visa fee', 'Flights within Norway to Leknes, at actual'],
-    know: ['Northern lights depend on the sky; the guided night is included, a sighting cannot be promised.'] },
-  iceland: {
-    inc: ['Golden Circle and south-coast road trip with a driver', 'Guided glacier hike on Sólheimajökull, with crampons', 'Boat on the Jökulsárlón ice lagoon', 'Blue Lagoon entry on the last day'],
-    exc: ['Schengen visa fee'],
-    know: ['Weather can close roads; the trip leader re-routes the day when it does.'] },
-  maldives: {
-    inc: ['Seaplane transfer from Malé and back', 'Villa stay with all meals at the resort', 'House-reef snorkel gear', 'Private sandbank picnic'],
-    exc: ['Green tax (paid at the resort, at actual)'],
-    know: ['Visa on arrival for Indian passports; carry your return ticket and stay confirmation.'] },
-  serengeti: {
-    inc: ['Lodges and tented camps in the parks', 'All meals on safari days', '4×4 game drives with a driver-guide', 'Park and Ngorongoro Crater fees', 'Maasai village visit'],
-    exc: ['Tanzania visa fee', 'Sunrise balloon safari (optional, at actual)', 'Yellow-fever certificate if your route needs one'],
-    know: ['Bags on safari are soft-sided and limited to about 15 kg for the vehicles.'] },
+    exc: ['Inner Line Permits and the Ladakh environment fee, at actual'],
+    know: ['High altitude (up to 4,500 m at Hanle and Tso Moriri): travel insurance that covers altitude is mandatory.',
+      'You fill a short health declaration before the trip (altitude, medication).'] },
   bali: {
-    inc: ['Villa stay in Ubud and a cliffside stay in Uluwatu', 'Temple visits with a local guide', 'A surf lesson at Padang Padang', 'Boat day to Nusa Penida'],
-    exc: ['Bali tourist levy and visa on arrival fee, at actual'],
-    know: ['Temples ask for covered shoulders and a sarong; we bring sarongs.'] },
-  peru: {
-    inc: ['Train to Aguas Calientes and back', 'Machu Picchu entry and a guided citadel visit', 'Sacred Valley transfers', 'Rainbow Mountain day with a guide'],
-    exc: ['Peru visa fee if your passport needs one', 'Inca Trail permit is included only on the Inca Trail way'],
-    know: ['High altitude in Cusco: we build in an easy first day. Insurance must cover altitude.'] },
-  morocco: {
-    inc: ['Riad stays in Marrakech and Fes', 'Desert camp at Merzouga with dinner and a camel ride', 'Berber village lunch in the Atlas', 'Guided medina walks'],
-    exc: ['Morocco visa or e-visa fee'],
-    know: ['Dress for the medina: covered shoulders and knees are polite.'] },
-  newzealand: {
-    inc: ['Milford Sound cruise', 'Hooker Valley walk with a guide', 'Stargazing at Lake Tekapo', 'Road trip with a driver between towns'],
-    exc: ['New Zealand visa fee'],
-    know: ['New Zealand visa for Indian passports: apply 6–8 weeks before.'] },
-  patagonia: {
-    inc: ['Torres del Paine park entry', 'Guided hike to Base Torres', 'Boat to the Grey Glacier ice face', 'Welcome asado in Puerto Natales'],
-    exc: ['Chile visa fee if your passport needs one', 'Flights to Punta Arenas, at actual', 'Refugio upgrades on the W Trek'],
-    know: ['Patagonian wind is real: layers and a shell jacket matter more than warmth.'] },
+    inc: ['A scooter for every rider, with helmets and insurance', 'A ride leader and a support vehicle for luggage', 'The Batur sunrise trek with a local guide',
+      'A cooking class in Ubud', 'Snorkel gear at Amed'],
+    exc: ['Fuel', 'The scooter damage deposit', 'Bali’s tourist levy, paid on arrival'],
+    know: ['Riders need an International Driving Permit with a motorcycle endorsement. Not riding? Ride pillion or in the support car.',
+      'Indians get a visa on arrival (or e-VOA online).'] },
+  zanskar: {
+    inc: ['SUV with a driver from Manali to Padum and back', 'Guesthouse and homestay nights as in the plan', 'A local guide for the walk to Phugtal',
+      'Oxygen cylinder and first-aid kit in every vehicle'],
+    exc: ['Monastery donations'],
+    know: ['High passes and long drives: travel insurance that covers altitude is mandatory.', 'We check the Shinku La road two weeks before departure.'] },
+  gurez: {
+    inc: ['A houseboat night in Srinagar', 'Guesthouse and host-family nights in Gurez and Lolab', 'SUV with a driver over Razdan Pass',
+      'The police and army registration for Gurez and Keran (we handle it)'],
+    exc: ['Shikara rides not in the plan'],
+    know: ['Gurez and Keran are border areas: carry original ID; plans can change at short notice on official advice.'] },
+  spiti: {
+    inc: ['Overnight bus from Delhi to Shimla and from Manali back to Delhi', 'Tempo traveller or SUV with a driver through Kinnaur and Spiti',
+      'A homestay night in Komic or Langza', 'A camp night at Chandratal'],
+    exc: ['Monastery donations'],
+    know: ['Altitudes up to 4,500 m: travel insurance that covers altitude is mandatory.', 'Long mountain drives; we keep the pace easy.'] },
+  ziro: {
+    inc: ['Apatani homestay nights in Ziro', 'Festival passes for the Ziro Festival of Music', 'Road transfers from Guwahati and back',
+      'A guided village walk in Hong and Hari'],
+    exc: ['Food and drinks at the festival'],
+    know: ['Arunachal needs an Inner Line Permit (online, about a week); we apply for you.', 'Festival nights are cold; bring layers.'] },
+  mongolia: {
+    inc: ['Ger camps and a night with a nomad family', 'All meals outside Ulaanbaatar', 'A 4x4 or van with a driver and an English-speaking guide',
+      'National park fees at Terelj and Hustai', 'A camel ride at Elsen Tasarkhai and a throat-singing show'],
+    exc: ['The Mongolia visa fee'],
+    know: ['Remote and cold at night (below zero in October): we send a packing list.', 'Visa rules for Indians are being confirmed with the embassy.'] },
+  kazakhstan: {
+    inc: ['A village guesthouse in Saty', 'SUV with a driver to Charyn, Kolsai and Kaindy', 'Park fees for Charyn and the Kolsai lakes',
+      'The Shymbulak cable car'],
+    exc: [],
+    know: ['Indians can visit Kazakhstan visa-free for short stays (we confirm the rule before you book).'] },
+  taiwan: {
+    inc: ['Train and high-speed rail tickets in the plan', 'The Alishan forest railway', 'A local guide at Taroko', 'Bicycle hire at Sun Moon Lake'],
+    exc: ['The Taiwan visa or eVisa fee'],
+    know: ['Indians need a visa or eVisa for Taiwan: apply three to four weeks ahead.'] },
+  hongkong: {
+    inc: ['The ferry to Macau and back', 'The Ngong Ping cable car on Lantau', 'A guided food crawl in Sham Shui Po', 'An Octopus card with travel credit'],
+    exc: [],
+    know: ['Hong Kong needs a free pre-arrival registration for Indians; we help you fill it.'] },
+  odisha: {
+    inc: ['Passes for two nights of the Konark Dance Festival', 'A dawn boat on Chilika to see the dolphins', 'A visit to the Raghurajpur painters',
+      'A guide for the Bhubaneswar and Konark temples'],
+    exc: ['Temple donations'],
+    know: ['Non-Hindus cannot enter the Jagannath temple in Puri; we see it from outside.'] },
+  nagaland: {
+    inc: ['Homestay nights in Kigwema and Khonoma', 'Hornbill Festival entry on two days', 'A local guide from each village',
+      'The Glory Peak sunrise walk'],
+    exc: [],
+    know: ['Nagaland needs an Inner Line Permit (online); we apply for you.', 'Pfutsero nights go below freezing in December; bring warm layers.'] },
+  mizoram: {
+    inc: ['The Christmas community feast and the New Year’s feast', 'A local host in Aizawl for Christmas and New Year', 'A visit to the Thenzawl weavers',
+      'The Reiek ridge hike'],
+    exc: [],
+    know: ['Mizoram needs an Inner Line Permit (online or on arrival at Lengpui); we arrange it.', 'Shops close on Christmas Day and Sundays: it’s a quiet, family day.'] },
+  andaman: {
+    inc: ['Ferries between Port Blair, Havelock and Neil', 'A PADI try-dive or a snorkel trip at Havelock', 'Bicycles on Neil', 'The Cellular Jail light show'],
+    exc: ['Extra dives and water sports'],
+    know: ['Try-dives need a short medical form; snorkelling is the easy alternative.', 'Ferries depend on the weather; we keep a spare half day.'] },
+  kutch: {
+    inc: ['A tent at the Rann Utsav or a bhunga near Dhordo', 'The Rann permit', 'A jeep safari in the Little Rann',
+      'Visits to the Bhujodi and Ajrakhpur artisans', 'Kites on Uttarayan'],
+    exc: ['Rann Utsav add-ons (parasailing, ATVs)'],
+    know: ['The White Rann is cold at night in January; bring a warm layer.'] },
+  russia: {
+    inc: ['The Sapsan train from Moscow to St Petersburg', 'A husky ride and a log-cabin night in Karelia', 'Hermitage and Peterhof entries',
+      'A ballet ticket in St Petersburg', 'A banya visit'],
+    exc: ['The Russia e-visa fee'],
+    know: ['Apply for the unified e-visa at least four weeks out.', 'Indian cards don’t work in Russia: we share a cash plan before you go.',
+      'It will be −10 to −20°C: we send a cold-weather kit list.'] },
+  srilanka: {
+    inc: ['The Kandy to Ella train', 'A jeep safari in Yala', 'Sigiriya or Pidurangala entry', 'A guided walk in Galle Fort'],
+    exc: ['The Sri Lanka ETA fee'],
+    know: ['Indians apply for an ETA online before travel.'] },
+  meghalaya: {
+    inc: ['A village night in Nongriat', 'A riverside camp at Shnongpdeng', 'A local Khasi guide for the root-bridge trek', 'A live-music evening in Shillong'],
+    exc: ['Boating and water sports at Shnongpdeng'],
+    know: ['The walk to Nongriat is about 3,500 steps down and back up: moderate fitness needed.'] },
+  bhutan: {
+    inc: ['Bhutan’s Sustainable Development Fee for Indians', 'A licensed Bhutanese guide throughout (required by law)', 'A farmhouse night in Phobjikha',
+      'Dzong and monastery entries', 'A hot-stone bath in Paro'],
+    exc: [],
+    know: ['Indians need a passport or voter ID; no visa.', 'The Tiger’s Nest hike takes 4 to 5 hours up and down.'] },
 };

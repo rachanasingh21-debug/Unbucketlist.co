@@ -678,3 +678,17 @@ footer input::placeholder{color:var(--muted)}
 .book .total small{font-size:.74rem;color:var(--muted)}
 footer .legal{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;font-size:.85rem}
 footer .legal a{color:var(--deep-ink);opacity:.8}footer .legal a:hover{opacity:1;color:var(--accent)}
+
+/* fixed departures (offers.js from the client's sheet): dates on each card, highlights, "to be confirmed", a date switcher in 01 Go */
+.d-sec .offer .offer-when{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--label);font-weight:700;-webkit-line-clamp:unset;display:block}
+.offer-when em{font-style:normal;letter-spacing:.04em;text-transform:none;font-weight:600;color:var(--muted);border:1px dashed var(--line2);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.offer-hl{list-style:none;margin:2px 0 4px;padding:0;display:grid;gap:3px;font-size:.86rem;color:var(--text2)}
+.offer-hl li{position:relative;padding-left:16px}.offer-hl li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.d-sec .offer .offer-meta span{flex:1}
+.offer-closed{font-size:.8rem;color:var(--muted);padding:8px 12px;border:1px solid var(--line2);border-radius:99px;white-space:nowrap}
+.offer .btn:disabled{opacity:.45;cursor:not-allowed}
+.dep-switch{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px}
+.dep-switch button{font-size:.82rem;padding:8px 14px;border-radius:99px;border:1px solid var(--line2);color:var(--ink);background:var(--card)}
+.dep-switch button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+#bookForm .btn:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:820px){.d-sec .offer .offer-closed{grid-column:2;justify-self:start}}

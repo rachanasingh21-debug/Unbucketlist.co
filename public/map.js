@@ -441,10 +441,10 @@ function showCard(id){
   const t=TRIPS.find(x=>x.id===id),r=R[id],offers=(window.OFFERS||{})[id]||[],B=(window.BUCKET||{})[id]||{},wild=WILD[id]||[],mine=wish.has(id),time=B.tz?localTime(B.tz):'';
   crumb.innerHTML=`<button type="button" data-world>World</button><span aria-hidden="true">›</span><b>${t.name}</b>`;
   card.innerHTML=`<div class="pc-bar"><button class="pc-open" type="button" data-sheet aria-expanded="false" aria-label="More about ${t.name}">
-     <b>${t.name}</b><span>${t.days} days · from ${money(t.price)}</span><i aria-hidden="true"></i></button>
+     <b>${t.name}</b><span>${t.days} days · ${t.fromText}</span><i aria-hidden="true"></i></button>
     <button class="btn" type="button" data-unbucket="${id}">Unbucket</button></div>
    <div class="pc-more"><div class="pc-in">
-    <p class="pc-eye">Best in ${MONTH_FULL[t.m]} · ${t.place}${time?` · ${time} there now`:''}</p>
+    <p class="pc-eye">${t.when} · ${t.place}${time?` · ${time} there now`:''}</p>
     <p class="pc-tag">${t.hook}</p>
     <dl class="pc-rows">
      <div><dt>Go</dt><dd>${r.stops.length} stops in ${t.days} days, ${r.loop?`a loop from ${r.stops[0][0]}`:`from ${r.stops[0][0]} to ${r.stops[r.stops.length-1][0]}`}</dd></div>
@@ -454,7 +454,7 @@ function showCard(id){
     <p class="pc-hint">Tap any stop on the map to walk the journey, day by day.</p>
     <div class="pc-row"><button class="btn ghost3" type="button" data-explore="${id}">See the full story</button>
      <button class="btn ghost3" type="button" data-bucket="${id}" aria-pressed="${mine}">${mine?'✓ On my bucket list':'+ My bucket list'}</button></div>
-    <p class="pc-ways">${offers.length} way${offers.length===1?'':'s'} to unbucket ${t.name}</p>
+    <p class="pc-ways">${offers.length>1?`${offers.length} departures`:'Departs'}: ${esc2(t.when)}</p>
    </div></div>`;
   card.classList.add('on');setSheet(false);
 }
@@ -471,7 +471,7 @@ crumb.addEventListener('click',e=>{if(e.target.closest('[data-world]'))flyTo(wor
 let arriveT=0;
 function showArrive(id){
   const t=TRIPS.find(x=>x.id===id);if(!t||reduce)return;
-  arrive.innerHTML=`<p>${MONTH_FULL[t.m]} · ${t.place}</p><h2>${t.name}</h2><span>${t.tag}</span>`;
+  arrive.innerHTML=`<p>${t.when} · ${t.place}</p><h2>${t.name}</h2><span>${t.tag}</span>`;
   arrive.hidden=false;arrive.classList.remove('in');void arrive.offsetWidth;arrive.classList.add('in');
   holdUntil[id]=performance.now()+2000;prog[id]=0;clearTimeout(arriveT);arriveT=setTimeout(hideArrive,1900);
 }
@@ -492,7 +492,7 @@ function flyTo(to,{ms=0,place=null,keep=false}={}){
   anim={step(now){const t=cl((now-t0)/dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const [x,y,w]=f(e);V.x=x;V.y=y;V.k=W/w;if(t>=1){anim=null;if(place)showArrive(place)}}};
   wake();
 }
-function worldView(){return {x:phone()?82:42,y:MY(phone()?32:24),k:kStart}}
+function worldView(){return {x:phone()?78:58,y:MY(phone()?30:31),k:kStart}}   // framed on Asia, where every FY28 trip is (Russia at the left edge, Bali and Taiwan on the right)
 function flyToPlace(id){if(!R[id])return;setSheet(false);hideArrive(true);flyTo(fitView(id),{place:id})}
 window.mapFlyTo=flyToPlace;
 window.mapProject=(lng,lat)=>({x:sx(lng),y:sy(MY(lat))});          // screen position of any lng/lat
@@ -565,7 +565,7 @@ let kStart=4;
 function resize(){
   const r=wrap.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);DPR=Math.min(devicePixelRatio||1,3);
   cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';
-  kMin=Math.max(W/360,H/(YB-YT));kStart=Math.max(kMin*1.05,phone()?W/95:W/170);statKey='';for(const k in fitCache)delete fitCache[k];clampView();wake();
+  kMin=Math.max(W/360,H/(YB-YT));kStart=Math.max(kMin*1.05,phone()?W/105:Math.min(W/180,(H-170)/81))   // laptops: Russia (top) to Bali (bottom) must fit under the header;statKey='';for(const k in fitCache)delete fitCache[k];clampView();wake();
 }
 addEventListener('resize',resize);
 async function load(){
