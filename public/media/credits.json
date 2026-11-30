@@ -626,6 +626,52 @@
    "license": "CC BY-SA 4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Nine_arch_bridge,_Ella,_Sri_lanka.jpg",
    "caption": "Nine Arch bridge"
+  },
+  {
+   "file": "srilanka-3.jpg",
+   "title": "File:Galle Fort lighthouse Leuchtturm (35113214702).jpg",
+   "author": "FLASHPACKER TRAVELGUIDE",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Galle_Fort_lighthouse_Leuchtturm_(35113214702).jpg",
+   "caption": "Galle Fort"
+  }
+ ],
+ "bhutan": [
+  {
+   "file": "bhutan-1.jpg",
+   "title": "File:Phobjika Valley view, Bhutan.jpg",
+   "author": "stull17",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Phobjika_Valley_view,_Bhutan.jpg",
+   "caption": "Phobjikha valley"
+  }
+ ],
+ "russia": [
+  {
+   "file": "russia-1.jpg",
+   "title": "File:Saint Basil's Cathedral in winter, Moscow, Russia.jpg",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_winter,_Moscow,_Russia.jpg",
+   "caption": "St Basil's in winter"
+  },
+  {
+   "file": "russia-2.jpg",
+   "title": "File:00 2038 Winter Palace - Hermitage Museum (St. Petersburg).jpg",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:00_2038_Winter_Palace_-_Hermitage_Museum_(St._Petersburg).jpg",
+   "caption": "The Winter Palace"
+  }
+ ],
+ "kyrgyzstan": [
+  {
+   "file": "kyrgyzstan-1.jpg",
+   "title": "File:Issyk-Kul, Kyrgyzstan (44573339822).jpg",
+   "author": "Ninara from Helsinki, Finland",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Issyk-Kul,_Kyrgyzstan_(44573339822).jpg",
+   "caption": "Skazka canyon"
   }
  ]
 }
