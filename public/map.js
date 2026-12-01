@@ -232,7 +232,7 @@ function drawLife(){
   if(reduce)return;
   const far=1-ramp(V.k,14,30);
   if(far>.02&&DEST.length>1){ // one small plane at a time, flying the year's trips in order
-    const leg=14000,n=Math.floor(tNow/leg)%DEST.length,t=(tNow%leg)/leg,a=DEST[n],b=DEST[(n+1)%DEST.length];
+    const leg=LEG,n=Math.floor(tNow/leg)%DEST.length,t=(tNow%leg)/leg,a=DEST[n],b=DEST[(n+1)%DEST.length];
     let dx=b.lng-a.lng;if(dx>180)dx-=360;if(dx<-180)dx+=360;
     const x0=a.lng,y0=MY(a.lat),x1=a.lng+dx,y1=MY(b.lat),lift=Math.min(18,Math.hypot(dx,y1-y0)*.22),mx=(x0+x1)/2,my=(y0+y1)/2-lift;
     const pt=u=>[(1-u)*(1-u)*x0+2*(1-u)*u*mx+u*u*x1,(1-u)*(1-u)*y0+2*(1-u)*u*my+u*u*y1];
@@ -276,11 +276,13 @@ function placeLabel(name,sub,x,y,gap=22){
     placed.push([lx-9,ly-5,w+18,h+10]);return {x:x+dx,y:y+dy,al,n,s,lx,ly,w,h}}
   return sub?placeLabel(name,'',x,y,gap):null}
 function drawLabel(pl,a){
-  ctx.save();ctx.shadowColor=`rgba(30,44,56,${.2*a})`;ctx.shadowBlur=14;ctx.shadowOffsetY=4;
-  ctx.fillStyle=`rgba(255,253,250,${.97*a})`;ctx.beginPath();ctx.roundRect(pl.lx-9,pl.ly-5,pl.w+18,pl.h+10,10);ctx.fill();ctx.restore();
+  // dark glass in the site's colours (the client found the cream cards too loud): off-white name, aqua day line
+  ctx.save();ctx.shadowColor=`rgba(0,0,0,${.3*a})`;ctx.shadowBlur=12;ctx.shadowOffsetY=3;
+  ctx.fillStyle=`rgba(11,15,16,${.84*a})`;ctx.beginPath();ctx.roundRect(pl.lx-9,pl.ly-5,pl.w+18,pl.h+10,10);ctx.fill();ctx.restore();
+  ctx.strokeStyle=`rgba(70,205,187,${.28*a})`;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(pl.lx-8.5,pl.ly-4.5,pl.w+17,pl.h+9,9.5);ctx.stroke();
   ctx.textAlign=pl.al;ctx.textBaseline='middle';
-  if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(46,128,118,${a})`;ctx.fillText(pl.s,pl.x,pl.y-8)}
-  ctx.font=NAME_F;ctx.fillStyle=`rgba(47,72,88,${a})`;ctx.fillText(pl.n,pl.x,pl.s?pl.y+7:pl.y+.5)}
+  if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(70,205,187,${a})`;ctx.fillText(pl.s,pl.x,pl.y-8)}
+  ctx.font=NAME_F;ctx.fillStyle=`rgba(238,243,240,${a})`;ctx.fillText(pl.n,pl.x,pl.s?pl.y+7:pl.y+.5)}
 
 /* ---------- the journey: stops joined in travel order ---------- */
 const prog={},holdUntil={};let hits=[],stopHits=[],wildHits=[];
@@ -337,22 +339,31 @@ function drawWild(list){
   for(const {x,y,x0,y0,r,a,big,w,id,i} of list){
     const sel=pop&&pop.kind==='wild'&&pop.id===id&&pop.i===i;
     ctx.globalAlpha=a;
-    if(Math.hypot(x-x0,y-y0)>4){ctx.strokeStyle='rgba(255,253,250,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.stroke()}
-    ctx.shadowColor='rgba(30,44,56,.28)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;ctx.fillStyle='rgba(255,253,250,.96)';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    if(sel){ctx.strokeStyle='rgb(70,205,187)';ctx.lineWidth=2.5;ctx.stroke()}
+    if(Math.hypot(x-x0,y-y0)>4){ctx.strokeStyle='rgba(11,15,16,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.stroke()}
+    ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;ctx.fillStyle='rgba(11,15,16,.88)';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    ctx.strokeStyle=sel?'rgb(70,205,187)':'rgba(70,205,187,.45)';ctx.lineWidth=sel?2.5:1.2;ctx.stroke()
     ctx.font=`${Math.round(r*1.12)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#000';ctx.fillText(w[0],x,y+1)
     ctx.globalAlpha=1;wildHits.push({x,y,r:Math.max(16,r+6),id,i})}
 }
 
 /* ---------- place markers (world view) ---------- */
+const nameA=()=>ramp(V.k,kStart*1.55,kStart*1.8);   // a short fade: names are either there or not, never a half-see-through grey
+// the little plane flies the year's trips in order (drawLife); the place it is heading to shows its name as it lands, then lets it go
+const LEG=14000;
+function planeA(id){if(reduce||DEST.length<2)return 0;const far=1-ramp(V.k,14,30);if(far<=.02)return 0;
+  const n=Math.floor(tNow/LEG)%DEST.length,t=(tNow%LEG)/LEG,to=DEST[(n+1)%DEST.length].id,from=DEST[n].id;
+  if(id===to)return ramp(t,.55,.72)*far;if(id===from)return (1-ramp(t,.12,.3))*far;return 0}
 function drawMarker(d){
   const a=focus&&focus!==d.id?1:1-starAlpha(d.id);if(a<=.02)return;const x=sx(d.lng),y=sy(MY(d.lat));if(x<-60||x>W+60||y<-30||y>H+30)return;
   const mine=typeof wish!=='undefined'&&wish.has(d.id),ph=reduce?0:(tNow*.0012+d.m*.37)%1;
-  ctx.globalAlpha=a;ctx.strokeStyle=`rgba(255,255,255,${.75*(1-ph)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,7+ph*14,0,7);ctx.stroke();
+  ctx.globalAlpha=a;ctx.strokeStyle=`rgba(70,205,187,${.6*(1-ph)})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,7+ph*12,0,7);ctx.stroke();
   ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.shadowOffsetY=2;ctx.fillStyle=mine?'#ffc94d':'rgb(70,205,187)';ctx.beginPath();ctx.arc(x,y,6.5,0,7);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-  ctx.strokeStyle='#fff';ctx.lineWidth=2.4;ctx.stroke();
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.8;ctx.stroke();
   if(mine){ctx.strokeStyle='#5a3d00';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-2.8,y+.2);ctx.lineTo(x-.8,y+2.3);ctx.lineTo(x+3,y-2.2);ctx.stroke()} // on your bucket list
-  placed.push([x-9,y-9,18,18]);const pl=placeLabel(d.name,'',x,y,12);if(pl)drawLabel(pl,1);
+  placed.push([x-9,y-9,18,18]);
+  // no wall of names at world view: they come in as you zoom, or as the plane gets there; inside a place, other places keep only their dot
+  const la=focus?0:Math.max(mine?1:0,nameA(),planeA(d.id));
+  if(la>.04){const pl=placeLabel(d.name,'',x,y,12);if(pl)drawLabel(pl,la)}
   ctx.globalAlpha=1;hits.push({x,y,id:d.id});
 }
 

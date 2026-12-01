@@ -63,14 +63,21 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
   group size, difficulty, price, Choose), 03 Taste · Explore · Take away (small cards that keep the one-line story: a swipeable row on phones, three columns on
   laptops; the client liked the explanations, not bare chips), 04 The story (banner), 05 Unbucket it (form). The client asked for
   small chips, not big cards: the itinerary is the most important thing on the page.
-- Map labels are small editorial cards: spaced-caps day in sea green above a Fraunces name in slate (day only; the note is in the pop-up).
+- World view shows only the place dots (aqua, thin white ring, soft aqua pulse): no names (the client found a wall of label cards cluttered on
+  phones). Names fade in quickly once you zoom in (`nameA`, short ramp so they're never half see-through), pop up for the place the little plane
+  is landing on (`planeA`), always show for bucket-list places, and hide for other places while you're inside one.
+- Map labels are small dark-glass cards in the site's colours (near-black, thin aqua edge, off-white Fraunces name, aqua spaced-caps day line);
+  the client disliked the earlier cream/white-grey cards. Wild-thing badges are dark circles with an aqua edge. (day only; the note is in the pop-up).
   The route is one solid aqua line with a white edge (no dashes) and a soft light travelling along it; stops are numbered markers in travel
   order (start & end aqua, stops near-black, side trips sea green, white ring); wild things are small cream badges with the animal and give way to labels.
   Inside a place the terrain keeps its warm colour (`VEIL` in map.js: light warm soft-light, slate edge vignette). The client called the earlier grey
   wash "dull, not premium": never grey out the terrain. Canvas draws at up to 3x DPR (iPhones). No birds over a place.
 - Home list (below the map): one place fills the screen at a time (stack of sticky full-screen panels, the next slides over the last, like
-  oneintheorangejacket.com). `pager` in app.js moves exactly one place per swipe / wheel step / arrow key inside the list; CSS scroll-snap was
-  unreliable across browsers. No category chips (the client removed them).
+  oneintheorangejacket.com). `pager` in app.js moves exactly one place per swipe / wheel gesture / arrow key inside the list; CSS scroll-snap was
+  unreliable across browsers. No category chips (the client removed them). The client reported the list skipping places, so: a wheel gesture
+  (events < 200 ms apart, a trackpad flick and its inertia) moves one place only, and one that began above the list only settles on its edge;
+  a native fling from the map is caught on the list's edge the moment it crosses; panel height `--vh` is set from `innerHeight` by JS (100svh
+  left the next place peeking in once the phone's address bar hid). Test with scratch `scrolltest2.js`-style 16 ms wheel streams.
 - Android smoothness: in the list only the place on screen animates (`.cur`), fully covered places get `.buried` (not painted), no
   backdrop-filter inside `.reel`, scroll work is batched per frame. Keep it that way; Android stuttered and painted grey boxes before.
 - Story banner: drifts by JS (`initTale`, ~40 px/s phone, 52 desktop), and the visitor can swipe/drag it, use ‹ ❚❚ ›; it waits 3 s after a touch.

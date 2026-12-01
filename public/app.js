@@ -150,10 +150,15 @@ const pager=(()=>{
     if(dir>0&&a[i]<y-4)i--;if(dir<0&&a[i]>y+4)i++;           // between two stops: the nearer one in the gesture's direction
     const j=i+dir;if(j<0||j>=a.length)return false;go(a[j]);return true}
   // mouse wheel / trackpad
-  addEventListener('wheel',e=>{if(e.ctrlKey||busyUI()||e.target.closest('#mapWrap'))return;const a=stops(),y=scrollY;if(!inRegion(a,y))return;
+  // one gesture = wheel events less than 200 ms apart (a trackpad flick keeps sending them for a second or more): one place per gesture,
+  // and a gesture that started above or below the list (scrolling down from the map) only lands on the list's edge, it never skips a place
+  let wheelT=0;
+  addEventListener('wheel',e=>{const now=performance.now(),fresh=now-wheelT>200;wheelT=now;
+    if(e.ctrlKey||busyUI()||e.target.closest('#mapWrap'))return;const a=stops(),y=scrollY;if(!inRegion(a,y))return;
     const dir=Math.sign(e.deltaY);if(!dir)return;
     if((dir<0&&y<=a[0]+4)||(dir>0&&y>=a[a.length-1]-4))return;  // leaving the list: normal scrolling
-    e.preventDefault();if(anim||performance.now()<lockUntil){lockUntil=Math.max(lockUntil,performance.now()+140);return}
+    e.preventDefault();if(anim||now<lockUntil){lockUntil=Math.max(lockUntil,now+140);return}
+    if(!fresh){lockUntil=now+140;const i=nearest(a,y);if(Math.abs(a[i]-y)>3)go(a[i],380);return}   // the tail of a gesture from outside: settle, don't move on
     move(dir)},{passive:false});
   // touch: the page follows the finger, then settles on the next (or same) place
   let t=null;
@@ -172,9 +177,21 @@ const pager=(()=>{
   // keys
   addEventListener('keydown',e=>{if(busyUI()||e.target.closest('input,select,textarea,[contenteditable]'))return;const a=stops();if(!inRegion(a,scrollY))return;
     const dir={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(!dir)return;if(move(dir))e.preventDefault()});
+  // a fling from the map (native momentum) must not fly past the first place: catch it on the list's edge the moment it crosses
+  let lastY=scrollY,caught=0;
+  addEventListener('scroll',()=>{const y=scrollY,py=lastY;lastY=y;if(anim||t||busyUI()||performance.now()<lockUntil)return;
+    const a=stops(),top=a[0],end=a[a.length-1],now=performance.now();
+    if((py<top-2&&y>top+2)||(now<caught&&y>top+2&&y<top+innerHeight)){caught=caught>now?caught:now+450;scrollTo({top,behavior:'instant'});lastY=top;return}
+    if(py>end+2&&y<end-2){scrollTo({top:end,behavior:'instant'});lastY=end}},{passive:true});
   // a scroll that stopped half way (scrollbar drag, find-in-page, a link) settles on the nearest place
   let idle;addEventListener('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{if(anim||t||busyUI())return;const a=stops(),y=scrollY;
     if(y>a[0]+4&&y<a[a.length-1]-4){const i=nearest(a,y);if(Math.abs(a[i]-y)>3)go(a[i],380)}},220)},{passive:true});
+  // panels are exactly the visible height. CSS 100svh is the height with the phone's address bar showing; once the bar hides (it does as
+  // you scroll down from the map) the next place peeked in at the bottom and looked like it was arriving on its own. So measure it.
+  let vh=0;const setVH=()=>{const h=innerHeight;if(Math.abs(h-vh)<2)return;const a=stops(),y=scrollY,i=inRegion(a,y)?nearest(a,y):-1;
+    vh=h;document.documentElement.style.setProperty('--vh',h+'px');
+    if(i>=0&&!anim&&!t){const b=stops();scrollTo({top:b[i],behavior:'instant'});lastY=b[i]}};
+  setVH();addEventListener('resize',setVH);if(window.visualViewport)visualViewport.addEventListener('resize',setVH);
   return {go:i=>{const a=stops();go(a[Math.max(0,Math.min(a.length-1,i+1))])}};
 })();
 
