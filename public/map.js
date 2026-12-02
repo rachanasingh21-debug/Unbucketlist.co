@@ -71,7 +71,9 @@ for(const d of DEST){const b=routeBox(R[d.id]);for(let i=0;i<9;i++){const a=i/9*
   CLOUDS.push({x:b.cx+Math.cos(a)*rr,y:b.cy+Math.sin(a)*rr*.7,s:b.span*(1.1+rnd()*1.2),i:i%3,v:b.span*.004,d:d.id,p:1})}}
 function cloudAlpha(c){
   if(c.g)return (c.wisp?.42:.5)*(1-ramp(V.k,14,40));
-  const f=fitK(c.d),q=V.k/f;return .9*ramp(q,.05,.16)*(1-ramp(q,.26,.5));
+  // a place's own clouds only part as you fly in to it; zooming by hand never parks you in a wall of cloud
+  if(c.d!==flyTo.place||flyA<.01)return 0;
+  const f=fitK(c.d),q=V.k/f;return .9*flyA*ramp(q,.05,.16)*(1-ramp(q,.26,.5));
 }
 
 /* ---------- views ---------- */
@@ -86,13 +88,13 @@ function clampView(){V.k=cl(V.k,kMin,kMax);const hw=W/2/V.k,hh=H/2/V.k;
   V.x=360<2*hw?0:cl(V.x,-180+hw,180-hw);V.y=YB-YT<2*hh?(YT+YB)/2:cl(V.y,YT+hh,YB-hh)}
 
 /* ---------- render ---------- */
-const IMG={m0:null,crop:{}};let RELIEF={};
+const IMG={m0:null,crop:{},at:{}};let RELIEF={};
 /* The world comes in Mercator tiles: a 2048 px overview (it is also the sea under everything), then sharper 1024 px tiles
    (4096 and 8192 px worlds) that load only where you look, so the relief stays crisp as you zoom. Built by tools/build_relief.py. */
 let TILES=null;const tcache=new Map();
 function tileImg(L,key){const id=L+'/'+key;let t=tcache.get(id);
-  if(t){tcache.delete(id);tcache.set(id,t);return t.ok?t.im:null}                // most recently used last
-  t={ok:false,im:null};tcache.set(id,t);t.im=img(`data/looks/${LOOK.dir}/m/${L}/${key}.webp`,()=>{t.ok=true});
+  if(t){tcache.delete(id);tcache.set(id,t);return t.ok?t:null}                // most recently used last
+  t={ok:false,im:null};tcache.set(id,t);t.im=img(`data/looks/${LOOK.dir}/m/${L}/${key}.webp`,()=>{t.ok=true;t.at=performance.now()});
   while(tcache.size>40)tcache.delete(tcache.keys().next().value);              // keep memory small on phones
   return null}
 function drawWorld(c,vx0,vx1,vy0,vy1,land){
@@ -102,7 +104,7 @@ function drawWorld(c,vx0,vx1,vy0,vy1,land){
     const set=(TILES.sets||(TILES.sets={}))[L]||(TILES.sets[L]=new Set(TILES.levels[L]||[]));const n=S/TILES.tile,T=360/n;
     const i0=Math.max(0,Math.floor((vx0+180)/T)),i1=Math.min(n-1,Math.floor((vx1+180)/T)),j0=Math.max(0,Math.floor((vy0+180)/T)),j1=Math.min(n-1,Math.floor((vy1+180)/T));
     const fade=L===2?ramp(need,S/360*.55,S/360*.95):1;c.globalAlpha=fade;   // the strong close-up relief eases in as you zoom, never pops
-    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const key=j+'-'+i;if(!set.has(key))continue;const im=tileImg(L,key);if(im)c.drawImage(im,-180+i*T,-180+j*T,T+e,T+e)}c.globalAlpha=1}
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const key=j+'-'+i;if(!set.has(key))continue;const t=tileImg(L,key);if(!t)continue;const fi=easeIn(t.at);c.globalAlpha=fade*fi;c.drawImage(t.im,-180+i*T,-180+j*T,T+e,T+e)}c.globalAlpha=1}
 }
 /* Colour looks: each is a full set of relief images in data/looks/<id>/ plus light, haze and vignette colours */
 /* Map colours. One look ships at a time; its relief images live in data/looks/<dir>/ (build with tools/build_relief.py <dir>).
@@ -114,7 +116,9 @@ const LOOKS={relief:{dir:'relief',flat:false,calm:true,dataLakes:true,sun:'255,2
              vivid:{dir:'vivid',flat:false,sun:'255,214,140',sunA:.55,vig:'10,30,90',sea:['#36dcd6','#0f78c4'],shade:'6,28,80',shimmer:.22}};
 const LOOK=LOOKS.relief;
 function img(src,cb){const i=new Image();i.decoding='async';i.onload=()=>{cb(i);statKey='';wake()};i.src=src;return i}
-function loadCrop(id){IMG.crop[id]='loading';img(`data/looks/${LOOK.dir}/relief-${id}.webp`,i=>IMG.crop[id]=i)}
+function loadCrop(id){IMG.crop[id]='loading';img(`data/looks/${LOOK.dir}/relief-${id}.webp`,i=>{IMG.crop[id]=i;IMG.at[id]=performance.now()})}
+// pictures that arrive while you look ease in over a quarter second instead of popping (keeps the static layer redrawing until they're in)
+let easing=false;const easeIn=at=>{const f=cl((performance.now()-(at||0))/260);if(f<1)easing=true;return f};
 const omask=document.createElement('canvas'),mctx=omask.getContext('2d');    // where the sea is (for the shimmer)
 const shim=document.createElement('canvas'),hctx=shim.getContext('2d');
 const dof=document.createElement('canvas'),dctx=dof.getContext('2d');let dofOn=false; // miniature depth of field
@@ -123,12 +127,16 @@ let landA=null,landB=null;const detailPath={};
 function activeDetail(){ // the destination whose detailed coastline should be added for this view
   if(V.k<25)return null;for(const d of DEST){const dd=land.detail[d.id];if(!dd||!dd.length)continue;const b=routeBox(R[d.id]),m=2.2;
     if(V.x>b.x0-m&&V.x<b.x1+m&&V.y>b.y0-m&&V.y<b.y1+m)return d.id}return null}
+// reuse canvases: setting width/height every frame re-allocates them (a fresh 3x-screen bitmap per frame was a big part of the stutter)
+function size(cv2,w,h){w=Math.round(w);h=Math.round(h);if(cv2.width!==w||cv2.height!==h){cv2.width=w;cv2.height=h}}
+const moving=()=>!!anim||ptrs.size>0;
 function drawStatic(){
-  const c=sctx;stat.width=W*DPR;stat.height=H*DPR;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-  const T=[V.k*DPR,0,0,V.k*DPR,(W/2-V.x*V.k)*DPR,(H/2-V.y*V.k)*DPR];
+  const SD=moving()?Math.min(DPR,2):DPR;   // while the map moves it draws at up to 2x (a third fewer pixels on 3x phones); the full-sharp picture lands the moment it stops
+  const c=sctx;size(stat,W*SD,H*SD);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,stat.width,stat.height);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  const T=[V.k*SD,0,0,V.k*SD,(W/2-V.x*V.k)*SD,(H/2-V.y*V.k)*SD];
   const vx0=wx(0),vx1=wx(W),vy0=wy(0),vy1=wy(H);
   // sea: depth-shaded (turquoise shelves, deep blue ocean)
-  c.setTransform(DPR,0,0,DPR,0,0);
+  c.setTransform(SD,0,0,SD,0,0);
   const og=c.createLinearGradient(0,0,0,H);og.addColorStop(0,LOOK.sea[0]);og.addColorStop(1,LOOK.sea[1]);c.fillStyle=og;c.fillRect(0,0,W,H);
   c.setTransform(...T);
   if(!LOOK.flat)drawWorld(c,vx0,vx1,vy0,vy1,false);
@@ -138,7 +146,7 @@ function drawStatic(){
   for(const p of coastal?[path,extra]:[path]){c.strokeStyle=LOOK.coast||(LOOK.flat?'rgba(150,196,214,.22)':'rgba(225,246,240,.35)');c.lineWidth=6/V.k;c.stroke(p)}
   // the land sits a little proud of the sea, like a relief model: a soft shadow falls to the south-east
   const sl=LOOK.shadeLen||1,sk=LOOK.shadeK||(LOOK.flat?1.6:1);
-  for(const [ox,oy,al] of [[2,3,.16],[4,7,.12],[7,12,.07],[11,18,.04]]){c.setTransform(T[0],0,0,T[3],T[4]+ox*sl*DPR,T[5]+oy*sl*DPR);c.fillStyle=`rgba(${LOOK.shade},${al*sk})`;c.fill(path);if(coastal)c.fill(extra)}
+  for(const [ox,oy,al] of [[2,3,.16],[4,7,.12],[7,12,.07],[11,18,.04]]){c.setTransform(T[0],0,0,T[3],T[4]+ox*sl*SD,T[5]+oy*sl*SD);c.fillStyle=`rgba(${LOOK.shade},${al*sk})`;c.fill(path);if(coastal)c.fill(extra)}
   c.setTransform(...T);
   // land: natural relief (real elevation, designed colours), kept to the coastline
   const clipPath=extra?(()=>{const p=new Path2D(path);p.addPath(extra);return p})():path;
@@ -148,7 +156,7 @@ function drawStatic(){
   // sharper close-ups melt in as you zoom into a place
   if(V.k>9)for(const id in RELIEF){const bx=RELIEF[id];const yt=MY(bx[3]),yb=MY(bx[1]);if(bx[2]<vx0||bx[0]>vx1||yb<vy0||yt>vy1)continue;
     const img=IMG.crop[id];if(!img){loadCrop(id);continue}if(img==='loading')continue;
-    c.globalAlpha=ramp(V.k,9,20);c.drawImage(img,bx[0],yt,bx[2]-bx[0],yb-yt);c.globalAlpha=1}
+    c.globalAlpha=ramp(V.k,9,20)*easeIn(IMG.at[id]);c.drawImage(img,bx[0],yt,bx[2]-bx[0],yb-yt);c.globalAlpha=1}
   // lakes and rivers
   c.setTransform(...T);
   const lakes=[...LAKES.map(l=>l),...DEST.flatMap(d=>(R[d.id].lakes||[]).map(([la,lo,rx,ry,rot])=>[lo,la,rx,ry,rot||0,R[d.id].lakeColor]))];
@@ -161,16 +169,16 @@ function drawStatic(){
   // coastline
   c.strokeStyle='rgba(70,105,110,.45)';c.lineWidth=.8/V.k;c.stroke(path);if(coastal)c.stroke(extra);
   // sea mask for the shimmer (land cut out)
-  omask.width=W;omask.height=H;mctx.setTransform(V.k,0,0,V.k,W/2-V.x*V.k,H/2-V.y*V.k);mctx.fillStyle='#000';mctx.fill(clipPath);
+  size(omask,W,H);mctx.setTransform(1,0,0,1,0,0);mctx.clearRect(0,0,W,H);mctx.setTransform(V.k,0,0,V.k,W/2-V.x*V.k,H/2-V.y*V.k);mctx.fillStyle='#000';mctx.fill(clipPath);
   // depth of field: when you are inside a place, the top and bottom of the view soften like a tilt-shift photo
   let near=0;for(const d of DEST)near=Math.max(near,ramp(V.k/fitK(d.id),.45,.8)*onScreen(d.id));
   dofOn=!LOOK.calm&&near>.05&&!ptrs.size&&!anim&&!reduce;
-  if(dofOn){dof.width=W*DPR;dof.height=H*DPR;dctx.setTransform(1,0,0,1,0,0);dctx.filter=`blur(${(W<760?2.2:3)*DPR}px)`;dctx.drawImage(stat,0,0);dctx.filter='none';
-    dctx.globalCompositeOperation='destination-in';const gm=dctx.createLinearGradient(0,0,0,H*DPR);
+  if(dofOn){size(dof,W*SD,H*SD);dctx.setTransform(1,0,0,1,0,0);dctx.clearRect(0,0,dof.width,dof.height);dctx.filter=`blur(${(W<760?2.2:3)*SD}px)`;dctx.drawImage(stat,0,0);dctx.filter='none';
+    dctx.globalCompositeOperation='destination-in';const gm=dctx.createLinearGradient(0,0,0,H*SD);
     gm.addColorStop(0,`rgba(0,0,0,${near})`);gm.addColorStop(.26,'rgba(0,0,0,0)');gm.addColorStop(.74,'rgba(0,0,0,0)');gm.addColorStop(1,`rgba(0,0,0,${near})`);
-    dctx.fillStyle=gm;dctx.fillRect(0,0,W*DPR,H*DPR);dctx.globalCompositeOperation='source-over'}
+    dctx.fillStyle=gm;dctx.fillRect(0,0,W*SD,H*SD);dctx.globalCompositeOperation='source-over'}
   // ocean names
-  c.setTransform(DPR,0,0,DPR,0,0);
+  c.setTransform(SD,0,0,SD,0,0);
   const spaced=(t,g)=>t.split('').join(g);
   const put=(list,a,font,col,gap)=>{if(a<=.02)return;c.globalAlpha=a;c.font=font;c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';
     for(const [n,lo,la] of list){const x=sx(lo),y=sy(MY(la));if(x>-160&&x<W+160&&y>-20&&y<H+20)c.fillText(spaced(n,gap),x,y)}c.globalAlpha=1};
@@ -183,12 +191,12 @@ function drawAtolls(c){for(const [la,lo,rx,ry] of R.maldives.atolls){c.save();c.
 
 function render(){
   const key=[V.x.toFixed(5),V.y.toFixed(5),V.k.toFixed(4),W,H,landB?1:0,Object.keys(land.detail).length,ptrs.size?1:0,anim?1:0].join('|');
-  if(key!==statKey){drawStatic();statKey=key}
-  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(stat,0,0);
+  if(key!==statKey){easing=false;drawStatic();statKey=easing?'':key}
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(stat,0,0,cv.width,cv.height);
   ctx.setTransform(DPR,0,0,DPR,0,0);
   if(dofOn)ctx.drawImage(dof,0,0,W,H);
   // sun shimmer drifting across the water (masked to the sea)
-  if(!reduce){hctx.setTransform(1,0,0,1,0,0);shim.width=Math.ceil(W/2);shim.height=Math.ceil(H/2);
+  if(!reduce){hctx.setTransform(1,0,0,1,0,0);size(shim,Math.ceil(W/2),Math.ceil(H/2));hctx.clearRect(0,0,shim.width,shim.height);
     const gx=shim.width*(.5+.35*Math.cos(tNow*.00007)),gy=shim.height*(.35+.2*Math.sin(tNow*.00005));
     const gl=hctx.createRadialGradient(gx,gy,0,gx,gy,shim.width*.55);gl.addColorStop(0,'rgba(255,248,228,.55)');gl.addColorStop(1,'rgba(255,248,228,0)');
     hctx.fillStyle=gl;hctx.fillRect(0,0,shim.width,shim.height);hctx.globalCompositeOperation='destination-out';hctx.drawImage(omask,0,0,shim.width,shim.height);hctx.globalCompositeOperation='source-over';
@@ -212,7 +220,7 @@ function render(){
   if(dusk>0&&!LOOK.flat&&!LOOK.calm){ctx.fillStyle=`rgba(18,28,58,${.16*dusk})`;ctx.fillRect(0,0,W,H);
     const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(10,16,40,0)');vg.addColorStop(1,`rgba(10,16,40,${.4*dusk})`);ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
   // journeys, wild things and place markers; labels are placed so they never collide with each other or the page's own controls
-  stopHits=[];hits=[];wildHits=[];placed=[];reserveUI();
+  stopHits=[];hits=[];wildHits=[];placed=[];labFrame++;reserveUI();
   let veil=0;for(const d of DEST)veil=Math.max(veil,starAlpha(d.id)*onScreen(d.id));
   if(veil>.01){const G=window.__veil||VEIL;   // inside a place: warm, clean light (no grey wash), and a soft frame that draws the eye to the journey
     if(G.sat){ctx.globalCompositeOperation='saturation';ctx.fillStyle=`rgba(128,128,128,${G.sat*veil})`;ctx.fillRect(0,0,W,H)}
@@ -222,7 +230,7 @@ function render(){
     ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
   for(const d of DEST)drawJourney(d);
   drawWild(layoutWild());
-  for(const d of DEST)drawMarker(d);
+  const names=DEST.map(drawMarker);names.forEach(f=>f&&f());   // every dot first, then the names, so a name never covers another place's dot
   positionPop();
 }
 
@@ -262,20 +270,32 @@ const KIND_RGB={arrive:'70,205,187',depart:'70,205,187',stop:'7,10,11',side:'63,
 const NAME_F='600 14px Fraunces, Georgia, serif',CAPS_F='600 9.5px Inter, system-ui, sans-serif';
 const caps=t=>t.toUpperCase().split('').join('\u200a');
 function fit(text,max){if(ctx.measureText(text).width<=max)return text;while(text.length>3&&ctx.measureText(text+'…').width>max)text=text.slice(0,-1);return text.trim()+'…'}
-// place a label (name, optional second line) next to a dot without colliding with anything already placed; tries right, left, below, above
-function placeLabel(name,sub,x,y,gap=22){
+// place a label (name, optional second line) next to a dot without colliding with anything already placed; tries right, left, below, above.
+// Like web maps do it: a label keeps the side it had while that side is free (no hopping from side to side as you zoom), fades in when
+// it gets room, and fades out where it was when it loses it, instead of blinking.
+const LAB=new Map();let labFrame=0,fdt=16;
+function placeLabel(name,sub,x,y,gap=22,key=name){
   const maxW=phone()?150:230;
   ctx.font=NAME_F;const n=fit(name,maxW),w1=ctx.measureText(n).width;
   ctx.font=CAPS_F;const s=sub?fit(caps(sub),maxW):'',w2=s?ctx.measureText(s).width:0;
   const w=Math.max(w1,w2),h=s?31:17;
   const spots=g=>[[g,0,'left'],[-g,0,'right'],[0,g+11,'center'],[0,-g-11,'center'],[g-4,-h/2-6,'left'],[g-4,h/2+6,'left'],[-g+4,-h/2-6,'right'],[-g+4,h/2+6,'right']];
-  for(const [dx,dy,al] of [...spots(gap),...spots(gap+18)]){   // close by first, then a little further out
-    const lx=al==='left'?x+dx:al==='right'?x+dx-w:x-w/2,ly=y+dy-h/2;
+  const all=[...spots(gap),...spots(gap+18)];   // close by first, then a little further out
+  const rec=LAB.get(key)||{i:-1,f:0,seen:-9};LAB.set(key,rec);
+  if(rec.seen<labFrame-1){rec.f=0;rec.i=-1}rec.seen=labFrame;const step=fdt/170;
+  const geo=i=>{const [dx,dy,al]=all[i],lx=al==='left'?x+dx:al==='right'?x+dx-w:x-w/2,ly=y+dy-h/2;return {x:x+dx,y:y+dy,al,n,s,lx,ly,w,h}};
+  const order=rec.i>=0?[rec.i,...all.keys()].filter((v,j,arr)=>arr.indexOf(v)===j):[...all.keys()];
+  for(const i of order){const g=geo(i),{lx,ly}=g;
     if(lx<10||lx+w>W-10||ly<6||ly+h>H-6)continue;
     if(placed.some(r=>lx-9<r[0]+r[2]&&lx+w+9>r[0]&&ly-5<r[1]+r[3]&&ly+h+5>r[1]))continue;
-    placed.push([lx-9,ly-5,w+18,h+10]);return {x:x+dx,y:y+dy,al,n,s,lx,ly,w,h}}
-  return sub?placeLabel(name,'',x,y,gap):null}
+    placed.push([lx-9,ly-5,w+18,h+10]);
+    if(i!==rec.i&&rec.i>=0&&rec.f>.5)rec.f=.5;   // a real move: a short cross-fade rather than a jump
+    rec.i=i;rec.f=Math.min(1,rec.f+step);g.f=rec.f;return g}
+  if(sub){const pl=placeLabel(name,'',x,y,gap,key+'|1');if(pl){rec.f=0;return pl}}
+  if(rec.i>=0&&rec.f>.02){rec.f=Math.max(0,rec.f-step);const g=geo(rec.i);g.f=rec.f;g.ghost=true;return g}   // no room now: fade out where it was
+  return null}
 function drawLabel(pl,a){
+  if(MS!=='now')return drawLabel2(pl,a);
   // dark glass in the site's colours (the client found the cream cards too loud): off-white name, aqua day line
   ctx.save();ctx.shadowColor=`rgba(0,0,0,${.3*a})`;ctx.shadowBlur=12;ctx.shadowOffsetY=3;
   ctx.fillStyle=`rgba(11,15,16,${.84*a})`;ctx.beginPath();ctx.roundRect(pl.lx-9,pl.ly-5,pl.w+18,pl.h+10,10);ctx.fill();ctx.restore();
@@ -283,6 +303,19 @@ function drawLabel(pl,a){
   ctx.textAlign=pl.al;ctx.textBaseline='middle';
   if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(70,205,187,${a})`;ctx.fillText(pl.s,pl.x,pl.y-8)}
   ctx.font=NAME_F;ctx.fillStyle=`rgba(238,243,240,${a})`;ctx.fillText(pl.n,pl.x,pl.s?pl.y+7:pl.y+.5)}
+
+function drawLabel2(pl,a){
+  ctx.textAlign=pl.al;ctx.textBaseline='middle';const ny=pl.s?pl.y+7:pl.y+.5,cy=pl.y-8;
+  if(MS==='a'){   // map lettering: dark text with a soft light halo, no box (Google / Apple Maps)
+    ctx.lineJoin='round';ctx.strokeStyle=`rgba(255,253,248,${.92*a})`;
+    if(pl.s){ctx.font=CAPS_F;ctx.lineWidth=3.2;ctx.strokeText(pl.s,pl.x,cy);ctx.fillStyle=`rgba(18,122,110,${a})`;ctx.fillText(pl.s,pl.x,cy)}
+    ctx.font=NAME_F;ctx.lineWidth=3.6;ctx.strokeText(pl.n,pl.x,ny);ctx.fillStyle=`rgba(16,24,26,${a})`;ctx.fillText(pl.n,pl.x,ny);return}
+  const b=MS==='b';
+  ctx.save();ctx.shadowColor=`rgba(0,0,0,${.28*a})`;ctx.shadowBlur=10;ctx.shadowOffsetY=3;
+  ctx.fillStyle=b?`rgba(${AQUA},${.97*a})`:`rgba(17,56,74,${.93*a})`;ctx.beginPath();ctx.roundRect(pl.lx-9,pl.ly-5,pl.w+18,pl.h+10,b?(pl.h+10)/2:10);ctx.fill();ctx.restore();
+  if(!b){ctx.strokeStyle=`rgba(156,230,218,${.3*a})`;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(pl.lx-8.5,pl.ly-4.5,pl.w+17,pl.h+9,9.5);ctx.stroke()}
+  if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=b?`rgba(4,32,28,${.72*a})`:`rgba(156,230,218,${a})`;ctx.fillText(pl.s,pl.x,cy)}
+  ctx.font=NAME_F;ctx.fillStyle=b?`rgba(4,32,28,${a})`:`rgba(244,248,246,${a})`;ctx.fillText(pl.n,pl.x,ny)}
 
 /* ---------- the journey: stops joined in travel order ---------- */
 const prog={},holdUntil={};let hits=[],stopHits=[],wildHits=[];
@@ -310,20 +343,24 @@ function drawJourney(d){
   ctx.restore();
   const shown=i=>i<=Math.ceil(P)||i===0;
   r.stops.forEach((s,i)=>{if(shown(i)){const [x,y]=pts[i];placed.push([x-12,y-12,24,24])}});
-  const labs=r.stops.map((s,i)=>shown(i)&&!sel0(d.id,i)?placeLabel(s[0],s[3],pts[i][0],pts[i][1]):null);   // labels claim their spots in travel order
+  const labs=r.stops.map((s,i)=>shown(i)&&!sel0(d.id,i)?placeLabel(s[0],s[3],pts[i][0],pts[i][1],22,d.id+':'+i):null);   // labels claim their spots in travel order
   r.stops.map((s,i)=>i).slice(1).concat(0).forEach(i=>{const s=r.stops[i];if(!shown(i))return;const [x,y]=pts[i],k=s[5]||'stop',rgb=sel0(d.id,i)?KIND_RGB.arrive:KIND_RGB[k],sel=sel0(d.id,i);
     const R0=sel?12.5:k==='arrive'||k==='depart'?10.5:9.5;
     if(sel&&!reduce){const ph=(tNow*.0011)%1;ctx.strokeStyle=`rgba(70,205,187,${.7*(1-ph)*a})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,R0+3+ph*14,0,7);ctx.stroke()}
-    ctx.save();ctx.shadowColor=`rgba(30,44,56,${.32*a})`;ctx.shadowBlur=8;ctx.shadowOffsetY=2;
-    ctx.fillStyle=`rgba(255,253,250,${a})`;ctx.beginPath();ctx.arc(x,y,R0+2.2,0,7);ctx.fill();ctx.restore();   // white ring
-    ctx.fillStyle=`rgba(${rgb},${a})`;ctx.beginPath();ctx.arc(x,y,R0,0,7);ctx.fill();
-    ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.font=`600 ${sel?12:10.5}px Inter, system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),x,y+.5);   // stops are numbered in travel order
+    const end=k==='arrive'||k==='depart'||sel;
+    // a: white discs, dark numbers (start/end and the chosen one aqua); b: all aqua, white numbers; c: white discs ringed in the kind's colour
+    const [ring,fill,num]=MS==='now'?['255,253,250',rgb,'255,255,255']:MS==='a'?(end?['255,255,255',AQUA,'4,32,28']:[AQUA,'255,255,255','16,24,26'])
+      :MS==='b'?['255,255,255',end?AQUA:k==='side'?'63,154,142':'28,150,136','255,255,255']:(end?['255,255,255',KIND_COL[d.kind]||AQUA,'255,255,255']:[KIND_COL[d.kind]||AQUA,'255,255,255','16,24,26']);
+    ctx.save();ctx.shadowColor=`rgba(20,30,36,${.4*a})`;ctx.shadowBlur=8;ctx.shadowOffsetY=2;
+    ctx.fillStyle=`rgba(${ring},${a})`;ctx.beginPath();ctx.arc(x,y,R0+(MS==='now'?2.2:2.6),0,7);ctx.fill();ctx.restore();   // the ring
+    ctx.fillStyle=`rgba(${fill},${a})`;ctx.beginPath();ctx.arc(x,y,R0,0,7);ctx.fill();
+    ctx.fillStyle=`rgba(${num},${a})`;ctx.font=`${MS==='now'?600:700} ${sel?12:10.5}px Inter, system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),x,y+.5);   // stops are numbered in travel order
     stopHits.push({x,y,id:d.id,i})});
-  labs.forEach(pl=>pl&&drawLabel(pl,a));
+  labs.forEach(pl=>pl&&drawLabel(pl,a*pl.f));
 }
 
 /* ---------- wild things: small dots that bloom into badges as you zoom in ---------- */
-const WILD=window.WILDLIFE||{};
+const WILD=window.WILDLIFE||{},WILD_KIND=Object.fromEntries(DEST.map(d=>[d.id,d.kind]));
 function layoutWild(){const out=[];
   for(const d of DEST){const list=WILD[d.id];if(!list||(focus&&focus!==d.id))continue;const q=V.k/fitK(d.id),a=ramp(q,.55,.8)*onScreen(d.id);if(a<=.02)continue;
     if(tNow<(holdUntil[d.id]||0)+700)continue;
@@ -339,14 +376,51 @@ function drawWild(list){
   for(const {x,y,x0,y0,r,a,big,w,id,i} of list){
     const sel=pop&&pop.kind==='wild'&&pop.id===id&&pop.i===i;
     ctx.globalAlpha=a;
-    if(Math.hypot(x-x0,y-y0)>4){ctx.strokeStyle='rgba(11,15,16,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.stroke()}
-    ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;ctx.fillStyle='rgba(11,15,16,.88)';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    ctx.strokeStyle=sel?'rgb(70,205,187)':'rgba(70,205,187,.45)';ctx.lineWidth=sel?2.5:1.2;ctx.stroke()
+    if(Math.hypot(x-x0,y-y0)>4){ctx.strokeStyle=MS==='now'?'rgba(11,15,16,.55)':'rgba(255,253,248,.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.stroke()}
+    ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;ctx.fillStyle=MS==='now'?'rgba(11,15,16,.88)':'rgba(255,253,248,.97)';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    ctx.strokeStyle=sel?'rgb(70,205,187)':MS==='c'?`rgba(${KIND_COL[WILD_KIND[id]]||AQUA},.8)`:MS==='now'?'rgba(70,205,187,.45)':'rgba(70,205,187,.85)';ctx.lineWidth=sel?2.5:MS==='now'?1.2:1.6;ctx.stroke()
     ctx.font=`${Math.round(r*1.12)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#000';ctx.fillText(w[0],x,y+1)
     ctx.globalAlpha=1;wildHits.push({x,y,r:Math.max(16,r+6),id,i})}
 }
 
 /* ---------- place markers (world view) ---------- */
+/* ---------- marker styles (client to choose; try them with ?map=a / b / c on the live site) ----------
+   now: aqua dots, dark-glass labels, near-black stops.
+   a "map badges" (how Google and Apple Maps do it): round aqua badges with a white icon for the kind of place, names as plain text with a light halo
+     (no boxes), stops as white discs with dark numbers, so they read on dark mountains as well as pale desert.
+   b "brand pins": aqua teardrop pins with the icon, names on aqua pills, stops as aqua discs with white numbers.
+   c "colour by kind": each kind of place has its own colour (mountains slate blue, beaches sea, festivals coral...), names on deep-blue cards. */
+const MS=(()=>{let v='now';try{v=new URLSearchParams(location.search).get('map')||localStorage.getItem('ubl-map')||'now';if(/^[abc]$|^now$/.test(v))localStorage.setItem('ubl-map',v)}catch(e){}return /^[abc]$/.test(v)?v:'now'})();
+// icons on a 24-unit grid (white on the badge)
+const GLYPH={
+  mountain:{d:'M1.5 20 L8.5 7.5 L12 13.5 L15.2 9 L22.5 20 Z M8.5 7.5 L6.6 10.9 L8.1 10.2 L9.3 11.3 L10.3 10.6 Z'},
+  beach:{d:'M12.6 9.4 C10 6.6 6.2 6.4 3.6 8.6 C6.6 7.9 9.4 8.8 11.4 10.6 Z M12.4 9.4 C15 6.6 18.8 6.4 21.4 8.6 C18.4 7.9 15.6 8.8 13.6 10.6 Z M12.4 9.6 C11.8 6 9.2 3.8 6.2 3.8 C8.8 5 10.6 7.4 11.2 10.4 Z M12.6 9.6 C13.2 6 15.8 3.8 18.8 3.8 C16.2 5 14.4 7.4 13.8 10.4 Z M11.6 9.8 C11.6 13.6 10.9 17 9.4 20.2 L11.3 20.2 C12.6 17 13.4 13.6 13.4 9.8 Z M2.5 21.8 C6.5 19.6 17.5 19.6 21.5 21.8 Z'},
+  festival:{d:'M10.5 2.5 C11.2 7.6 13.4 9.8 18.5 10.5 C13.4 11.2 11.2 13.4 10.5 18.5 C9.8 13.4 7.6 11.2 2.5 10.5 C7.6 9.8 9.8 7.6 10.5 2.5 Z M18 14.5 C18.3 16.6 19.2 17.5 21.5 17.8 C19.2 18.1 18.3 19 18 21.3 C17.7 19 16.8 18.1 14.5 17.8 C16.8 17.5 17.7 16.6 18 14.5 Z'},
+  steppe:{d:'M2.5 14.5 C5 10 9 8.6 12 8.6 C15 8.6 19 10 21.5 14.5 L21.5 20.5 L13.7 20.5 L13.7 15.2 L10.3 15.2 L10.3 20.5 L2.5 20.5 Z M10.2 8.9 L11 6.4 L13 6.4 L13.8 8.9 Z',rule:'nonzero'},
+  city:{d:'M2.5 21 V11.5 H7.5 V21 Z M9 21 V4.5 H15 V21 Z M16.5 21 V8.5 H21.5 V21 Z'},
+  snow:{d:'M12 2.5 V21.5 M3.8 7.25 L20.2 16.75 M3.8 16.75 L20.2 7.25 M9.4 3.9 L12 6.2 L14.6 3.9 M9.4 20.1 L12 17.8 L14.6 20.1 M3.6 10.9 L6.9 9.9 L6.1 6.6 M20.4 13.1 L17.1 14.1 L17.9 17.4 M3.6 13.1 L6.9 14.1 L6.1 17.4 M20.4 10.9 L17.1 9.9 L17.9 6.6',stroke:2},
+  forest:{d:'M12 1.8 L18.2 10 H15.2 L20.4 16.6 H13.2 V21.8 H10.8 V16.6 H3.6 L8.8 10 H5.8 Z'},
+  heritage:{d:'M11.4 2.5 H12.6 L13.2 7.6 H10.8 Z M9.4 7.6 H14.6 V9.8 H9.4 Z M4.8 16.6 C4.8 12.2 8.2 9.8 12 9.8 C15.8 9.8 19.2 12.2 19.2 16.6 Z M3.2 16.6 H20.8 V20.6 H3.2 Z'}};
+for(const k in GLYPH)GLYPH[k].p=new Path2D(GLYPH[k].d);
+const KIND_COL={mountain:'74,111,165',beach:'34,170,160',festival:'226,108,86',steppe:'196,146,52',city:'122,99,199',snow:'84,160,222',forest:'63,145,88',heritage:'192,104,63'};
+const AQUA='70,205,187';
+function glyph(kind,x,y,size,col='#fff'){const g=GLYPH[kind]||GLYPH.mountain,sc=size/24;ctx.save();ctx.translate(x-size/2,y-size/2);ctx.scale(sc,sc);
+  if(g.stroke){ctx.strokeStyle=col;ctx.lineWidth=g.stroke;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(g.p)}else{ctx.fillStyle=col;ctx.fill(g.p,g.rule||'evenodd')}ctx.restore()}
+// a place marker in the chosen style; s: 0 = small dot (far out, or crowded by a neighbour), 1 = full badge/pin. Returns where its label should sit.
+function placeMark(d,x,y,s,mine,a){
+  const col=mine?'255,201,77':MS==='c'?KIND_COL[d.kind]||AQUA:AQUA,r=4.8+6.4*s;
+  ctx.save();ctx.globalAlpha=a;ctx.shadowColor='rgba(0,0,0,.32)';ctx.shadowBlur=6+4*s;ctx.shadowOffsetY=2;
+  if(MS==='b'&&s>.05){const h=r*1.25,ty=y,cy=y-h-r*.55;   // teardrop pin: the tip sits on the place
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,cy,r+2,Math.PI*.78,Math.PI*2.22);ctx.lineTo(x,ty+1.5);ctx.closePath();ctx.fill();ctx.shadowColor='transparent';
+    ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.arc(x,cy,r,Math.PI*.78,Math.PI*2.22);ctx.lineTo(x,ty-1.2);ctx.closePath();ctx.fill();
+    if(s>.45){ctx.globalAlpha=a*ramp(s,.45,.9);glyph(d.kind,x,cy,r*1.4,mine?'#5a3d00':'#fff')}
+    ctx.restore();return {lx:x,ly:cy,gap:r+6,box:[x-r-3,cy-r-3,2*r+6,y-cy+r+6]}}
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r+1.8+.4*s,0,7);ctx.fill();ctx.shadowColor='transparent';
+  ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+  if(s>.45){ctx.globalAlpha=a*ramp(s,.45,.9);glyph(d.kind,x,y,r*1.45,mine?'#5a3d00':'#fff')}
+  ctx.restore();return {lx:x,ly:y,gap:r+7,box:[x-r-3,y-r-3,2*r+6,2*r+6]}}
+const MK=new Map();   // per place: how open its badge is (eases, so badges grow and shrink instead of popping)
+
 const nameA=()=>ramp(V.k,kStart*1.55,kStart*1.8);   // a short fade: names are either there or not, never a half-see-through grey
 // the little plane flies the year's trips in order (drawLife); the place it is heading to shows its name as it lands, then lets it go
 const LEG=14000;
@@ -356,6 +430,7 @@ function planeA(id){if(reduce||DEST.length<2)return 0;const far=1-ramp(V.k,14,30
 function drawMarker(d){
   const a=focus&&focus!==d.id?1:1-starAlpha(d.id);if(a<=.02)return;const x=sx(d.lng),y=sy(MY(d.lat));if(x<-60||x>W+60||y<-30||y>H+30)return;
   const mine=typeof wish!=='undefined'&&wish.has(d.id),ph=reduce?0:(tNow*.0012+d.m*.37)%1;
+  if(MS!=='now')return drawMarker2(d,x,y,a,mine);
   ctx.globalAlpha=a;ctx.strokeStyle=`rgba(70,205,187,${.6*(1-ph)})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,7+ph*12,0,7);ctx.stroke();
   ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.shadowOffsetY=2;ctx.fillStyle=mine?'#ffc94d':'rgb(70,205,187)';ctx.beginPath();ctx.arc(x,y,6.5,0,7);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   ctx.strokeStyle='#fff';ctx.lineWidth=1.8;ctx.stroke();
@@ -363,9 +438,18 @@ function drawMarker(d){
   placed.push([x-9,y-9,18,18]);
   // no wall of names at world view: they come in as you zoom, or as the plane gets there; inside a place, other places keep only their dot
   const la=focus?0:Math.max(mine?1:0,nameA(),planeA(d.id));
-  if(la>.04){const pl=placeLabel(d.name,'',x,y,12);if(pl)drawLabel(pl,la)}
   ctx.globalAlpha=1;hits.push({x,y,id:d.id});
+  return la>.04?()=>{const pl=placeLabel(d.name,'',x,y,12,'@'+d.id);if(pl)drawLabel(pl,la*a*pl.f)}:null;
 }
+
+function drawMarker2(d,x,y,a,mine){
+  // badges open as you zoom in; one that would sit on a neighbour already drawn stays a small dot until there's room (as Apple Maps does)
+  const want=ramp(V.k,kStart*.7,kStart*1.1),R1=11.2,crowd=hits.some(h=>Math.hypot(h.x-x,h.y-y)<(MS==='b'?R1*1.6:R1*2.1)*(h.s||0)+6);
+  const rec=MK.get(d.id)||{s:want};MK.set(d.id,rec);const tgt=(focus&&focus!==d.id)||(crowd&&!mine)?0:Math.max(want,mine?1:0);
+  rec.s+=(tgt-rec.s)*Math.min(1,fdt/160);   // (inside a place, the others keep only a small dot)
+  const m=placeMark(d,x,y,rec.s,mine,a);placed.push(m.box);hits.push({x,y,id:d.id,s:rec.s});
+  const la=focus?0:Math.max(mine?1:0,nameA(),planeA(d.id));
+  return la>.04?()=>{const pl=placeLabel(d.name,'',m.lx,m.ly,m.gap,'@'+d.id);if(pl)drawLabel(pl,la*a*pl.f)}:null}
 
 /* ---------- pop-ups: one design, pinned to its spot on the map, follows as you move ---------- */
 let pop=null;
@@ -438,9 +522,10 @@ let focus=null;
 function updateFocus(){
   // the place you are in: zoomed in enough, and looking at its journey (its centre is near, or the view centre is inside its area)
   let best=null,bd=1e9;
-  for(const d of DEST){const q=V.k/fitK(d.id);if(q<.3)continue;const b=routeBox(R[d.id]),m=b.span*.7;
+  // (tight on purpose: zooming from India towards Ladakh used to land 'in' Kyrgyzstan on the way, just because it was on screen; the place you're in holds a little longer)
+  for(const d of DEST){const q=V.k/fitK(d.id),cur=d.id===focus;if(q<(cur?.26:.3))continue;const b=routeBox(R[d.id]),m=b.span*(cur?.7:.45);
     const dist=Math.hypot((V.x-b.cx)*V.k,(V.y-b.cy)*V.k),inside=V.x>b.x0-m&&V.x<b.x1+m&&V.y>b.y0-m&&V.y<b.y1+m;
-    if((inside||dist<Math.max(W,H)*.6)&&dist<bd){bd=dist;best=d.id}}
+    if((inside||dist<Math.min(W,H)*(cur?.5:.32))&&dist<bd){bd=dist;best=d.id}}
   if(pop&&focus===pop.id&&V.k/fitK(pop.id)>=.3)best=pop.id;      // an open pop-up keeps you in its place
   if(best!==focus){focus=best;if(pop&&pop.id!==best)closePop();if(!best)hideArrive(true);showCard(best)}
   heroCopy.classList.toggle('away',!!focus||interacted&&V.k>kStart*1.5);
@@ -500,7 +585,8 @@ function flyTo(to,{ms=0,place=null,keep=false}={}){
     const cosh=x=>(Math.exp(x)+Math.exp(-x))/2,sinh=x=>(Math.exp(x)-Math.exp(-x))/2,tanh=x=>sinh(x)/cosh(x);
     f=t=>{const s=t*S,c0=cosh(r0),u=p0[2]/(r2*d1)*(c0*tanh(rho*s+r0)-sinh(r0));return [p0[0]+u*dx,p0[1]+u*dy,p0[2]*c0/cosh(rho*s+r0)]}}
   const dur=reduce?1:(ms||cl(Math.abs(S)*700,900,3200));const t0=performance.now();
-  anim={step(now){const t=cl((now-t0)/dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const [x,y,w]=f(e);V.x=x;V.y=y;V.k=W/w;if(t>=1){anim=null;if(place)showArrive(place)}}};
+  if(place)flyTo.place=place;
+  anim={place,step(now){const t=cl((now-t0)/dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const [x,y,w]=f(e);V.x=x;V.y=y;V.k=W/w;if(t>=1){anim=null;if(place)showArrive(place)}}};
   wake();
 }
 function worldView(){return {x:phone()?78:58,y:MY(phone()?30:31),k:kStart}}   // framed on Asia, where every FY28 trip is (Russia at the left edge, Bali and Taiwan on the right)
@@ -566,7 +652,8 @@ cv.addEventListener('keydown',e=>{const m={ArrowLeft:[-60,0],ArrowRight:[60,0],A
 
 /* ---------- loop ---------- */
 let visible=true,raf=0;
-function frame(now){raf=0;tNow=now;if(anim)anim.step(now);clampView();render();updateFocus();if(visible&&!document.hidden)raf=requestAnimationFrame(frame)}
+let flyA=0;
+function frame(now){raf=0;const dt=Math.min(100,now-(tNow||now));flyA+=((anim&&anim.place?1:0)-flyA)*Math.min(1,dt/220);fdt=dt||16;tNow=now;if(anim)anim.step(now);clampView();render();updateFocus();if(visible&&!document.hidden)raf=requestAnimationFrame(frame)}
 function wake(){if(!raf)raf=requestAnimationFrame(frame)}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)wake()}).observe(wrap);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});

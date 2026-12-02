@@ -66,6 +66,15 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
 - World view shows only the place dots (aqua, thin white ring, soft aqua pulse): no names (the client found a wall of label cards cluttered on
   phones). Names fade in quickly once you zoom in (`nameA`, short ramp so they're never half see-through), pop up for the place the little plane
   is landing on (`planeA`), always show for bucket-list places, and hide for other places while you're inside one.
+- Marker styles (client choosing, Dec 2026): `MS` in map.js, picked by `?map=a|b|c` (remembered per browser; default `now` = the dark labels
+  below). a = round aqua badges with a white icon per `kind` (places.js: mountain, beach, festival, steppe, city, snow, forest, heritage; icons in
+  `GLYPH`), names as text with a light halo, white stops with dark numbers; b = aqua teardrop pins, aqua pill labels, aqua stops; c = badge colour
+  per kind (`KIND_COL`), deep-blue label cards, white stops ringed in the kind colour. Badges are small dots when far out or crowded by a
+  neighbour and grow into badges as you zoom (`MK`, eased). The client said near-black stops vanish on Ladakh's dark mountains.
+- Zoom smoothness rules (map.js): reuse canvases (`size()`, never set width/height per frame); the static layer draws at up to 2x while moving
+  and full DPR when still; tiles and close-ups ease in (`easeIn`); labels keep their side and fade (`LAB`, `placeLabel(..., key)`), never hop;
+  a place's clouds only part while flying in to it (`flyA`, `flyTo.place`), never while zooming by hand; focus needs the view near that
+  place (zooming to Ladakh used to pass "through" Kyrgyzstan). Check with a k-sweep of screenshots (scratch `sweep.js`).
 - Map labels are small dark-glass cards in the site's colours (near-black, thin aqua edge, off-white Fraunces name, aqua spaced-caps day line);
   the client disliked the earlier cream/white-grey cards. Wild-thing badges are dark circles with an aqua edge. (day only; the note is in the pop-up).
   The route is one solid aqua line with a white edge (no dashes) and a soft light travelling along it; stops are numbered markers in travel
