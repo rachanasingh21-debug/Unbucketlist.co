@@ -267,7 +267,16 @@ function reserveUI(){ // screen areas labels must stay out of: the site header a
     const r=el.getBoundingClientRect();if(!r.width)continue;placed.push([r.left-wr.left-6,r.top-wr.top-6,r.width+12,r.height+12])}
 }
 const KIND_RGB={arrive:'70,205,187',depart:'70,205,187',stop:'7,10,11',side:'63,154,142'};   // start & end in aqua, stops near-black, side trips in sea green
-const NAME_F='600 14px Fraunces, Georgia, serif',CAPS_F='600 9.5px Inter, system-ui, sans-serif';
+/* Lettering on the map. The client picked Arial (Dec 2026) and is comparing others: ?font=arial|inter|poppins|montserrat|nunito,
+   and the colour of the names with ?ink=pill (aqua pill, dark text) | pillw (sea-green pill, white text) | black | white | blue (no box, a soft halo). */
+const opt=(k,ok,d)=>{let v=d;try{v=new URLSearchParams(location.search).get(k)||localStorage.getItem('ubl-'+k)||d;if(ok.includes(v))localStorage.setItem('ubl-'+k,v)}catch(e){}return ok.includes(v)?v:d};
+const FONTS={arial:['Arial, Helvetica, sans-serif',700,null],inter:['Inter, system-ui, sans-serif',600,null],poppins:['Poppins, Arial, sans-serif',600,'Poppins:wght@500;600'],
+  montserrat:['Montserrat, Arial, sans-serif',600,'Montserrat:wght@600;700'],nunito:['Nunito, Arial, sans-serif',700,'Nunito:wght@700;800']};
+const FK=opt('font',Object.keys(FONTS),'arial'),INK=opt('ink',['pill','pillw','black','white','blue'],'pill');
+const [FAM,FW,GF]=FONTS[FK];
+if(GF){const l=document.createElement('link');l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${GF}&display=swap`;document.head.appendChild(l)}
+let NAME_F=`${FW} 13.5px ${FAM}`,CAPS_F=`${FW} 9px ${FAM}`;
+if(document.fonts)document.fonts.load(NAME_F).then(()=>{LAB.clear();wake()}).catch(()=>{});   // canvas text needs the font in before it measures
 const caps=t=>t.toUpperCase().split('').join('\u200a');
 function fit(text,max){if(ctx.measureText(text).width<=max)return text;while(text.length>3&&ctx.measureText(text+'…').width>max)text=text.slice(0,-1);return text.trim()+'…'}
 // place a label (name, optional second line) next to a dot without colliding with anything already placed; tries right, left, below, above.
@@ -306,16 +315,20 @@ function drawLabel(pl,a){
 
 function drawLabel2(pl,a){
   ctx.textAlign=pl.al;ctx.textBaseline='middle';const ny=pl.s?pl.y+7:pl.y+.5,cy=pl.y-8;
-  if(MS==='a'){   // map lettering: dark text with a soft light halo, no box (Google / Apple Maps)
-    ctx.lineJoin='round';ctx.strokeStyle=`rgba(255,253,248,${.92*a})`;
-    if(pl.s){ctx.font=CAPS_F;ctx.lineWidth=3.2;ctx.strokeText(pl.s,pl.x,cy);ctx.fillStyle=`rgba(18,122,110,${a})`;ctx.fillText(pl.s,pl.x,cy)}
-    ctx.font=NAME_F;ctx.lineWidth=3.6;ctx.strokeText(pl.n,pl.x,ny);ctx.fillStyle=`rgba(16,24,26,${a})`;ctx.fillText(pl.n,pl.x,ny);return}
-  const b=MS==='b';
+  const ink=MS==='c'?'card':MS==='a'&&INK.startsWith('pill')?'black':INK;
+  if(!ink.startsWith('pill')&&ink!=='card'){   // map lettering: no box, a soft halo so it reads on pale desert and dark mountains alike
+    const [txt,sub,halo]={black:['16,24,26','18,122,110','255,253,248'],white:['255,255,255','190,240,232','8,22,24'],blue:['168,226,250','255,255,255','8,26,34']}[ink];
+    ctx.lineJoin='round';ctx.save();ctx.shadowColor=`rgba(${halo},${.55*a})`;ctx.shadowBlur=6;ctx.strokeStyle=`rgba(${halo},${.82*a})`;
+    if(pl.s){ctx.font=CAPS_F;ctx.lineWidth=3;ctx.strokeText(pl.s,pl.x,cy)}ctx.font=NAME_F;ctx.lineWidth=3.4;ctx.strokeText(pl.n,pl.x,ny);ctx.restore();
+    if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(${sub},${a})`;ctx.fillText(pl.s,pl.x,cy)}
+    ctx.font=NAME_F;ctx.fillStyle=`rgba(${txt},${a})`;ctx.fillText(pl.n,pl.x,ny);return}
+  const pill=ink!=='card',bg=ink==='pillw'?'28,150,136':ink==='pill'?AQUA:'17,56,74';
   ctx.save();ctx.shadowColor=`rgba(0,0,0,${.28*a})`;ctx.shadowBlur=10;ctx.shadowOffsetY=3;
-  ctx.fillStyle=b?`rgba(${AQUA},${.97*a})`:`rgba(17,56,74,${.93*a})`;ctx.beginPath();ctx.roundRect(pl.lx-9,pl.ly-5,pl.w+18,pl.h+10,b?(pl.h+10)/2:10);ctx.fill();ctx.restore();
-  if(!b){ctx.strokeStyle=`rgba(156,230,218,${.3*a})`;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(pl.lx-8.5,pl.ly-4.5,pl.w+17,pl.h+9,9.5);ctx.stroke()}
-  if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=b?`rgba(4,32,28,${.72*a})`:`rgba(156,230,218,${a})`;ctx.fillText(pl.s,pl.x,cy)}
-  ctx.font=NAME_F;ctx.fillStyle=b?`rgba(4,32,28,${a})`:`rgba(244,248,246,${a})`;ctx.fillText(pl.n,pl.x,ny)}
+  ctx.fillStyle=`rgba(${bg},${.97*a})`;ctx.beginPath();ctx.roundRect(pl.lx-9,pl.ly-5,pl.w+18,pl.h+10,pill?(pl.h+10)/2:10);ctx.fill();ctx.restore();
+  if(!pill){ctx.strokeStyle=`rgba(156,230,218,${.3*a})`;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(pl.lx-8.5,pl.ly-4.5,pl.w+17,pl.h+9,9.5);ctx.stroke()}
+  const [t1,t2]=ink==='pill'?['4,32,28','4,32,28']:['255,255,255','214,246,240'];
+  if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(${t2},${(ink==='pill'?.72:.9)*a})`;ctx.fillText(pl.s,pl.x,cy)}
+  ctx.font=NAME_F;ctx.fillStyle=`rgba(${t1},${a})`;ctx.fillText(pl.n,pl.x,ny)}
 
 /* ---------- the journey: stops joined in travel order ---------- */
 const prog={},holdUntil={};let hits=[],stopHits=[],wildHits=[];
@@ -390,7 +403,7 @@ function drawWild(list){
      (no boxes), stops as white discs with dark numbers, so they read on dark mountains as well as pale desert.
    b "brand pins": aqua teardrop pins with the icon, names on aqua pills, stops as aqua discs with white numbers.
    c "colour by kind": each kind of place has its own colour (mountains slate blue, beaches sea, festivals coral...), names on deep-blue cards. */
-const MS=(()=>{let v='now';try{v=new URLSearchParams(location.search).get('map')||localStorage.getItem('ubl-map')||'now';if(/^[abc]$|^now$/.test(v))localStorage.setItem('ubl-map',v)}catch(e){}return /^[abc]$/.test(v)?v:'now'})();
+const MS=opt('map',['now','a','b','c'],'b');   // the client chose b, brand pins (Dec 2026)
 // icons on a 24-unit grid (white on the badge)
 const GLYPH={
   mountain:{d:'M1.5 20 L8.5 7.5 L12 13.5 L15.2 9 L22.5 20 Z M8.5 7.5 L6.6 10.9 L8.1 10.2 L9.3 11.3 L10.3 10.6 Z'},

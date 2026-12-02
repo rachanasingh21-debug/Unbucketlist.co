@@ -66,8 +66,10 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
 - World view shows only the place dots (aqua, thin white ring, soft aqua pulse): no names (the client found a wall of label cards cluttered on
   phones). Names fade in quickly once you zoom in (`nameA`, short ramp so they're never half see-through), pop up for the place the little plane
   is landing on (`planeA`), always show for bucket-list places, and hide for other places while you're inside one.
-- Marker styles (client choosing, Dec 2026): `MS` in map.js, picked by `?map=a|b|c` (remembered per browser; default `now` = the dark labels
-  below). a = round aqua badges with a white icon per `kind` (places.js: mountain, beach, festival, steppe, city, snow, forest, heritage; icons in
+- Marker styles: `MS` in map.js, `?map=now|a|b|c` (remembered per browser). The client chose **b, brand pins** (Dec 2026): it is the default.
+  Map lettering: Arial by the client's pick (`?font=arial|inter|poppins|montserrat|nunito`, extra Google fonts load only when chosen) and the
+  name colour/treatment `?ink=pill|pillw|black|white|blue` (pill = aqua pill, dark text; no-box inks get a soft halo); still being compared.
+  The client disliked the dark-blue cards, the black cards and the earlier white cards for names. a = round aqua badges with a white icon per `kind` (places.js: mountain, beach, festival, steppe, city, snow, forest, heritage; icons in
   `GLYPH`), names as text with a light halo, white stops with dark numbers; b = aqua teardrop pins, aqua pill labels, aqua stops; c = badge colour
   per kind (`KIND_COL`), deep-blue label cards, white stops ringed in the kind colour. Badges are small dots when far out or crowded by a
   neighbour and grow into badges as you zoom (`MK`, eased). The client said near-black stops vanish on Ladakh's dark mountains.
