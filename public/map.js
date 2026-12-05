@@ -268,11 +268,11 @@ function reserveUI(){ // screen areas labels must stay out of: the site header a
 }
 const KIND_RGB={arrive:'70,205,187',depart:'70,205,187',stop:'7,10,11',side:'63,154,142'};   // start & end in aqua, stops near-black, side trips in sea green
 /* Lettering on the map. The client picked Arial (Dec 2026) and is comparing others: ?font=arial|inter|poppins|montserrat|nunito,
-   and the colour of the names with ?ink=pill (aqua pill, dark text) | pillw (sea-green pill, white text) | black | white | blue (no box, a soft halo) | cloud (black names on the map's own clouds, the client's idea; being previewed with pins c). */
-const opt=(k,ok,d)=>{let v=d;try{v=new URLSearchParams(location.search).get(k)||localStorage.getItem('ubl-'+k)||d;if(ok.includes(v))localStorage.setItem('ubl-'+k,v)}catch(e){}return ok.includes(v)?v:d};
+   and the colour of the names with ?ink=pill (aqua pill, dark text) | pillw (sea-green pill, white text) | black | white | blue (no box, a soft halo) | cloud (black names on a light haze of the map's own clouds: the client's pick, the default). Choices are remembered per browser (key ubl2-). */
+const opt=(k,ok,d)=>{let v=d;try{v=new URLSearchParams(location.search).get(k)||localStorage.getItem('ubl2-'+k)||d;if(ok.includes(v))localStorage.setItem('ubl2-'+k,v)}catch(e){}return ok.includes(v)?v:d};
 const FONTS={arial:['Arial, Helvetica, sans-serif',700,null],inter:['Inter, system-ui, sans-serif',600,null],poppins:['Poppins, Arial, sans-serif',600,'Poppins:wght@500;600'],
   montserrat:['Montserrat, Arial, sans-serif',600,'Montserrat:wght@600;700'],nunito:['Nunito, Arial, sans-serif',700,'Nunito:wght@700;800']};
-const FK=opt('font',Object.keys(FONTS),'arial'),INK=opt('ink',['pill','pillw','black','white','blue','cloud'],'pill');
+const FK=opt('font',Object.keys(FONTS),'arial'),INK=opt('ink',['pill','pillw','black','white','blue','cloud'],'cloud');   // the client chose cloud with the brand pins (Dec 2026)
 const [FAM,FW,GF]=FONTS[FK];
 if(GF){const l=document.createElement('link');l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${GF}&display=swap`;document.head.appendChild(l)}
 let NAME_F=`${FW} 13.5px ${FAM}`,CAPS_F=`${FW} 9px ${FAM}`;
