@@ -268,7 +268,7 @@ function reserveUI(){ // screen areas labels must stay out of: the site header a
 }
 const KIND_RGB={arrive:'70,205,187',depart:'70,205,187',stop:'7,10,11',side:'63,154,142'};   // start & end in aqua, stops near-black, side trips in sea green
 /* Lettering on the map. The client picked Arial (Dec 2026) and is comparing others: ?font=arial|inter|poppins|montserrat|nunito,
-   and the colour of the names with ?ink=pill (aqua pill, dark text) | pillw (sea-green pill, white text) | black | white | blue (no box, a soft halo) | cloud (black on a small light cloud, the client's idea; being previewed with pins c). */
+   and the colour of the names with ?ink=pill (aqua pill, dark text) | pillw (sea-green pill, white text) | black | white | blue (no box, a soft halo) | cloud (black names on the map's own clouds, the client's idea; being previewed with pins c). */
 const opt=(k,ok,d)=>{let v=d;try{v=new URLSearchParams(location.search).get(k)||localStorage.getItem('ubl-'+k)||d;if(ok.includes(v))localStorage.setItem('ubl-'+k,v)}catch(e){}return ok.includes(v)?v:d};
 const FONTS={arial:['Arial, Helvetica, sans-serif',700,null],inter:['Inter, system-ui, sans-serif',600,null],poppins:['Poppins, Arial, sans-serif',600,'Poppins:wght@500;600'],
   montserrat:['Montserrat, Arial, sans-serif',600,'Montserrat:wght@600;700'],nunito:['Nunito, Arial, sans-serif',700,'Nunito:wght@700;800']};
@@ -283,6 +283,7 @@ function fit(text,max){if(ctx.measureText(text).width<=max)return text;while(tex
 // Like web maps do it: a label keeps the side it had while that side is free (no hopping from side to side as you zoom), fades in when
 // it gets room, and fades out where it was when it loses it, instead of blinking.
 const LAB=new Map();let labFrame=0,fdt=16;
+const PX=INK==='cloud'?15:9,PY=INK==='cloud'?9:5;   // room kept round a label (clouds are puffier than pills)
 function placeLabel(name,sub,x,y,gap=22,key=name){
   const maxW=phone()?150:230;
   ctx.font=NAME_F;const n=fit(name,maxW),w1=ctx.measureText(n).width;
@@ -292,12 +293,12 @@ function placeLabel(name,sub,x,y,gap=22,key=name){
   const all=[...spots(gap),...spots(gap+18)];   // close by first, then a little further out
   const rec=LAB.get(key)||{i:-1,f:0,seen:-9};LAB.set(key,rec);
   if(rec.seen<labFrame-1){rec.f=0;rec.i=-1}rec.seen=labFrame;const step=fdt/170;
-  const geo=i=>{const [dx,dy,al]=all[i],lx=al==='left'?x+dx:al==='right'?x+dx-w:x-w/2,ly=y+dy-h/2;return {x:x+dx,y:y+dy,al,n,s,lx,ly,w,h}};
+  const geo=i=>{const [dx,dy,al]=all[i],lx=al==='left'?x+dx:al==='right'?x+dx-w:x-w/2,ly=y+dy-h/2;return {x:x+dx,y:y+dy,al,n,s,lx,ly,w,h,key}};
   const order=rec.i>=0?[rec.i,...all.keys()].filter((v,j,arr)=>arr.indexOf(v)===j):[...all.keys()];
   for(const i of order){const g=geo(i),{lx,ly}=g;
     if(lx<10||lx+w>W-10||ly<6||ly+h>H-6)continue;
-    if(placed.some(r=>lx-9<r[0]+r[2]&&lx+w+9>r[0]&&ly-5<r[1]+r[3]&&ly+h+5>r[1]))continue;
-    placed.push([lx-9,ly-5,w+18,h+10]);
+    if(placed.some(r=>lx-PX<r[0]+r[2]&&lx+w+PX>r[0]&&ly-PY<r[1]+r[3]&&ly+h+PY>r[1]))continue;
+    placed.push([lx-PX,ly-PY,w+PX*2,h+PY*2]);
     if(i!==rec.i&&rec.i>=0&&rec.f>.5)rec.f=.5;   // a real move: a short cross-fade rather than a jump
     rec.i=i;rec.f=Math.min(1,rec.f+step);g.f=rec.f;return g}
   if(sub){const pl=placeLabel(name,'',x,y,gap,key+'|1');if(pl){rec.f=0;return pl}}
@@ -316,15 +317,14 @@ function drawLabel(pl,a){
 function drawLabel2(pl,a){
   ctx.textAlign=pl.al;ctx.textBaseline='middle';const ny=pl.s?pl.y+7:pl.y+.5,cy=pl.y-8;
   const ink=MS==='c'&&INK!=='cloud'?'card':MS==='a'&&INK.startsWith('pill')?'black':INK;
-  if(ink==='cloud'){   // black lettering on a small light cloud (client's idea, Dec 2026): a soft body with puffs along the top
-    const bx=pl.lx-10,by=pl.ly-5,bw=pl.w+20,bh=pl.h+10,n=Math.max(2,Math.round(bw/24)),cl=new Path2D();
-    cl.roundRect(bx,by+bh*.18,bw,bh*.82,bh*.41);
-    cl.moveTo(bx+bh*.5+bh*.46,by+bh*.55);cl.arc(bx+bh*.5,by+bh*.55,bh*.46,0,7);
-    cl.moveTo(bx+bw-bh*.5+bh*.46,by+bh*.55);cl.arc(bx+bw-bh*.5,by+bh*.55,bh*.46,0,7);
-    for(let i=0;i<n;i++){const cx=bx+bh*.45+(bw-bh*.9)*(n<2?.5:i/(n-1)),r=bh*(i%2?.36:.46),cy=by+bh*.4;cl.moveTo(cx+r,cy);cl.arc(cx,cy,r,0,7)}
-    ctx.save();ctx.shadowColor=`rgba(0,20,24,${.3*a})`;ctx.shadowBlur=12;ctx.shadowOffsetY=3;ctx.fillStyle=`rgba(255,255,255,${.93*a})`;ctx.fill(cl);ctx.restore();
-    ctx.save();ctx.clip(cl);const gr=ctx.createLinearGradient(0,by,0,by+bh);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,`rgba(205,226,232,${.45*a})`);
-    ctx.fillStyle=gr;ctx.fillRect(bx-bh,by-bh,bw+2*bh,bh*2);ctx.restore();   // a faint blue-grey belly, like a real cloud's shade
+  if(ink==='cloud'){   // the client's idea (Dec 2026): each name sits on one of the map's own clouds (same sprites as the clouds you see on opening), black lettering on top
+    let hs=0;for(const ch of (pl.key||pl.n))hs=(hs*31+ch.charCodeAt(0))>>>0;const rr=()=>(hs=(hs*1103515245+12345)>>>0)/4294967296;   // same cloud for a name every frame
+    const cx0=pl.lx+pl.w/2,cy0=pl.ly+pl.h/2,sz=pl.h*2.4+46,n=Math.max(3,Math.round((pl.w+30)/(sz*.28))),P=[];
+    for(let i=0;i<n;i++){const t=i/(n-1),edge=Math.abs(t-.5)*2;P.push([pl.lx-10+t*(pl.w+20)+(rr()-.5)*8,cy0-sz*.05*(1-edge)+(rr()-.5)*5,sz*(1-.22*edge)*(.92+rr()*.2),Math.floor(rr()*3)])}
+    ctx.save();ctx.globalAlpha=.18*a;for(const [x,y,z,i] of P)ctx.drawImage(SPR[i].shadow,x-z/2+z*.05,y-z*.42+z*.1,z,z*.84);   // its soft shadow on the land, like the map's clouds
+    ctx.globalAlpha=a;for(let k=0;k<2;k++)for(const [x,y,z,i] of P)ctx.drawImage(SPR[i],x-z/2,y-z*.42,z,z*.84);ctx.globalAlpha=1;   // twice: a fuller, whiter cloud than the thin ones drifting by
+    const sc=ctx.getTransform().a;ctx.shadowColor=`rgba(255,255,255,${.95*a})`;ctx.shadowBlur=12*sc;ctx.shadowOffsetX=10000*sc;ctx.fillStyle='#fff';   // a soft white heart so the name always reads
+    ctx.beginPath();ctx.roundRect(pl.lx-4-10000,pl.ly-1,pl.w+8,pl.h+2,(pl.h+2)/2);ctx.fill();ctx.restore();
     if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(18,122,110,${a})`;ctx.fillText(pl.s,pl.x,cy+1)}
     ctx.font=NAME_F;ctx.fillStyle=`rgba(12,16,18,${a})`;ctx.fillText(pl.n,pl.x,ny+1);return}
   if(!ink.startsWith('pill')&&ink!=='card'){   // map lettering: no box, a soft halo so it reads on pale desert and dark mountains alike
