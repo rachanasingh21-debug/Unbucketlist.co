@@ -70,10 +70,9 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
   Map lettering: Arial by the client's pick (`?font=arial|inter|poppins|montserrat|nunito`, extra Google fonts load only when chosen); names are
   black on a LIGHT haze of the map's own cloud sprites (`ink=cloud`, the client's pick, default; drawn once at ~.6 alpha with a faint shadow and a
   soft white heart so names read: keep it subtle, the client said it must not look "on the face"). Other inks stay for comparison:
-  `?ink=pill|pillw|black|white|blue`. Choices are remembered per browser under `ubl2-` keys. Ways to fit more place names are in PREVIEW (Dec 2026), switched on with
-  `?names=` + digits (not remembered): 1 short names (`short` in places.js), 2 small clouds outside a place, 3 near places grouped into one
-  numbered pin (`groupMarks`, tap = `openGroup`), 4 a crowded name moves out with a thin line to its pin, 5 a strip of the places on screen
-  (`.mstrip`), 6 names only on tap (first tap shows it, second flies in). The client is choosing; `?names=123` was the recommended mix. The client disliked the dark-blue cards, the black cards and the earlier white cards for names. a = round aqua badges with a white icon per `kind` (places.js: mountain, beach, festival, steppe, city, snow, forest, heritage; icons in
+  `?ink=pill|pillw|black|white|blue`. Choices are remembered per browser under `ubl2-` keys. Place names outside a place (client's pick, Dec 2026): the SHORT name
+  (`short` in places.js, e.g. Mizoram, Konark; the full name shows on tap) on a SMALL cloud (`labSm`); stop names inside a place keep full-size
+  clouds. The client tried and rejected grouped numbered pins, names with leader lines, a strip of names and names-only-on-tap: don't bring them back. The client disliked the dark-blue cards, the black cards and the earlier white cards for names. a = round aqua badges with a white icon per `kind` (places.js: mountain, beach, festival, steppe, city, snow, forest, heritage; icons in
   `GLYPH`), names as text with a light halo, white stops with dark numbers; b = aqua teardrop pins, aqua pill labels, aqua stops; c = badge colour
   per kind (`KIND_COL`), deep-blue label cards, white stops ringed in the kind colour. Badges are small dots when far out or crowded by a
   neighbour and grow into badges as you zoom (`MK`, eased). The client said near-black stops vanish on Ladakh's dark mountains.

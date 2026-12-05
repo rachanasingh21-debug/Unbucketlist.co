@@ -1,7 +1,7 @@
 /* The places on the map, one per trip product (from the client's Itinerary Builder FY28 sheet).
    Dates, days, prices and day plans come from offers.js (generated from the sheet); this file holds what the sheet doesn't:
    the name and region shown on the site, a one-line hook, the story line, where the dot sits, and fallback colours for the painted scene.
-   kind picks the place's map icon (mountain, beach, festival, steppe, city, snow, forest, heritage); cat is only used by search; short is the name on the map when it's short-named (?names=1 preview; the full name shows on tap). Order on the site follows the first departure date. */
+   kind picks the place's map icon (mountain, beach, festival, steppe, city, snow, forest, heritage); cat is only used by search; short is the name on the map (the full name shows on tap). Order on the site follows the first departure date. */
 window.PLACES = [
  {id:'apricot',kind:'mountain',name:'Ladakh in bloom',short:'Ladakh in bloom',place:'Ladakh, India',tag:'Apricot season',cat:['mountain','culture'],lat:34.45,lng:76.9,
   sky:['#f6c9d2','#d98aa4','#5b4a6e'],land:['#a58a6a','#7a6550','#4a3d33'],
