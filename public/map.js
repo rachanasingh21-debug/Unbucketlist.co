@@ -3,6 +3,12 @@
    then the brand's own layer: places, journeys (GO), wild things (EXPLORE), pop-ups with TASTE and TAKE AWAY. */
 (function(){
 const wrap=document.getElementById('mapWrap'),cv=document.getElementById('map');
+/* Ways to fit more place names (client preview, Dec 2026), switched on with ?names= and any of the digits:
+   1 short names (places.js short), 2 small clouds outside a place, 3 close places grouped into one numbered pin (tap to split),
+   4 a name with no room nearby moves into open space with a thin line to its pin, 5 a strip of the places on screen, 6 names only on tap. */
+const NM=(()=>{try{return new URLSearchParams(location.search).get('names')||''}catch(e){return ''}})(),NO=n=>NM.includes(String(n));
+let labSm=false,labFar=false,reveal={id:null,t:-1e9};
+const revealA=id=>reveal.id===id?ramp(tNow-reveal.t,0,220)*(1-ramp(tNow-reveal.t,6000,6600)):0;
 if(!wrap||!cv)return;
 const ctx=cv.getContext('2d');
 const R=window.ROUTES||{},DEST=TRIPS.filter(t=>R[t.id]);
@@ -230,7 +236,7 @@ function render(){
     ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
   for(const d of DEST)drawJourney(d);
   drawWild(layoutWild());
-  const names=DEST.map(drawMarker);names.forEach(f=>f&&f());   // every dot first, then the names, so a name never covers another place's dot
+  const names=NO(3)&&!focus?groupMarks():DEST.map(drawMarker);names.forEach(f=>f&&f());if(NO(5))updStrip();   // every dot first, then the names, so a name never covers another place's dot
   positionPop();
 }
 
@@ -260,10 +266,17 @@ function drawLife(){
 /* ---------- labels ---------- */
 let placed=[];
 const btns=document.querySelector('.map-btns'),crumb=document.getElementById('crumb'),popEl=document.getElementById('mapPop'),arrive=document.getElementById('arrive');
+// 5: a strip along the bottom naming the places on screen; tap one to fly there
+const strip=NO(5)?Object.assign(document.createElement('nav'),{className:'mstrip',ariaLabel:'Places on the map'}):null;
+if(strip){wrap.appendChild(strip);strip.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)flyToPlace(b.dataset.id)})}
+let stripKey='';
+function updStrip(){const ids=focus?[]:DEST.filter(d=>{const x=sx(d.lng),y=sy(MY(d.lat));return x>8&&x<W-8&&y>70&&y<H-8}).map(d=>d.id),k=ids.join();
+  if(k===stripKey)return;stripKey=k;strip.hidden=!ids.length;
+  strip.innerHTML='<span>On the map</span>'+ids.map(id=>{const d=DEST.find(t=>t.id===id);return `<button type="button" data-id="${id}">${esc2(NO(1)&&d.short||d.name)}</button>`}).join('')}
 function reserveUI(){ // screen areas labels must stay out of: the site header and the map's own controls
   placed.push([0,0,W,74]);
   const wr=wrap.getBoundingClientRect();
-  for(const el of [btns,card,crumb,heroCopy]){if(!el||el.hidden)continue;if(el===card&&!card.classList.contains('on'))continue;if(el===heroCopy&&heroCopy.classList.contains('away'))continue;
+  for(const el of [btns,card,crumb,heroCopy,strip]){if(!el||el.hidden)continue;if(el===card&&!card.classList.contains('on'))continue;if(el===heroCopy&&heroCopy.classList.contains('away'))continue;
     const r=el.getBoundingClientRect();if(!r.width)continue;placed.push([r.left-wr.left-6,r.top-wr.top-6,r.width+12,r.height+12])}
 }
 const KIND_RGB={arrive:'70,205,187',depart:'70,205,187',stop:'7,10,11',side:'63,154,142'};   // start & end in aqua, stops near-black, side trips in sea green
@@ -275,7 +288,7 @@ const FONTS={arial:['Arial, Helvetica, sans-serif',700,null],inter:['Inter, syst
 const FK=opt('font',Object.keys(FONTS),'arial'),INK=opt('ink',['pill','pillw','black','white','blue','cloud'],'cloud');   // the client chose cloud with the brand pins (Dec 2026)
 const [FAM,FW,GF]=FONTS[FK];
 if(GF){const l=document.createElement('link');l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${GF}&display=swap`;document.head.appendChild(l)}
-let NAME_F=`${FW} 13.5px ${FAM}`,CAPS_F=`${FW} 9px ${FAM}`;
+let NAME_F=`${FW} 13.5px ${FAM}`,CAPS_F=`${FW} 9px ${FAM}`,SMALL_F=`${FW} 11.5px ${FAM}`;
 if(document.fonts)document.fonts.load(NAME_F).then(()=>{LAB.clear();wake()}).catch(()=>{});   // canvas text needs the font in before it measures
 const caps=t=>t.toUpperCase().split('').join('\u200a');
 function fit(text,max){if(ctx.measureText(text).width<=max)return text;while(text.length>3&&ctx.measureText(text+'…').width>max)text=text.slice(0,-1);return text.trim()+'…'}
@@ -286,19 +299,20 @@ const LAB=new Map();let labFrame=0,fdt=16;
 const PX=INK==='cloud'?15:9,PY=INK==='cloud'?9:5;   // room kept round a label (clouds are puffier than pills)
 function placeLabel(name,sub,x,y,gap=22,key=name){
   const maxW=phone()?150:230;
-  ctx.font=NAME_F;const n=fit(name,maxW),w1=ctx.measureText(n).width;
+  const sm=labSm,far=labFar,px=sm?10:PX,py=sm?6:PY;
+  ctx.font=sm?SMALL_F:NAME_F;const n=fit(name,maxW),w1=ctx.measureText(n).width;
   ctx.font=CAPS_F;const s=sub?fit(caps(sub),maxW):'',w2=s?ctx.measureText(s).width:0;
-  const w=Math.max(w1,w2),h=s?31:17;
+  const w=Math.max(w1,w2),h=s?(sm?28:31):(sm?15:17);
   const spots=g=>[[g,0,'left'],[-g,0,'right'],[0,g+11,'center'],[0,-g-11,'center'],[g-4,-h/2-6,'left'],[g-4,h/2+6,'left'],[-g+4,-h/2-6,'right'],[-g+4,h/2+6,'right']];
-  const all=[...spots(gap),...spots(gap+18)];   // close by first, then a little further out
+  const all=[...spots(gap),...spots(gap+18),...(far?[...spots(gap+46),...spots(gap+80)]:[])];   // far: out into open space, joined by a line   // close by first, then a little further out
   const rec=LAB.get(key)||{i:-1,f:0,seen:-9};LAB.set(key,rec);
   if(rec.seen<labFrame-1){rec.f=0;rec.i=-1}rec.seen=labFrame;const step=fdt/170;
-  const geo=i=>{const [dx,dy,al]=all[i],lx=al==='left'?x+dx:al==='right'?x+dx-w:x-w/2,ly=y+dy-h/2;return {x:x+dx,y:y+dy,al,n,s,lx,ly,w,h,key}};
+  const geo=i=>{const [dx,dy,al]=all[i],lx=al==='left'?x+dx:al==='right'?x+dx-w:x-w/2,ly=y+dy-h/2;return {x:x+dx,y:y+dy,al,n,s,lx,ly,w,h,key,sm,far:i>=16,ax:x,ay:y}};
   const order=rec.i>=0?[rec.i,...all.keys()].filter((v,j,arr)=>arr.indexOf(v)===j):[...all.keys()];
   for(const i of order){const g=geo(i),{lx,ly}=g;
     if(lx<10||lx+w>W-10||ly<6||ly+h>H-6)continue;
-    if(placed.some(r=>lx-PX<r[0]+r[2]&&lx+w+PX>r[0]&&ly-PY<r[1]+r[3]&&ly+h+PY>r[1]))continue;
-    placed.push([lx-PX,ly-PY,w+PX*2,h+PY*2]);
+    if(placed.some(r=>lx-px<r[0]+r[2]&&lx+w+px>r[0]&&ly-py<r[1]+r[3]&&ly+h+py>r[1]))continue;
+    placed.push([lx-px,ly-py,w+px*2,h+py*2]);
     if(i!==rec.i&&rec.i>=0&&rec.f>.5)rec.f=.5;   // a real move: a short cross-fade rather than a jump
     rec.i=i;rec.f=Math.min(1,rec.f+step);g.f=rec.f;return g}
   if(sub){const pl=placeLabel(name,'',x,y,gap,key+'|1');if(pl){rec.f=0;return pl}}
@@ -315,31 +329,35 @@ function drawLabel(pl,a){
   ctx.font=NAME_F;ctx.fillStyle=`rgba(238,243,240,${a})`;ctx.fillText(pl.n,pl.x,pl.s?pl.y+7:pl.y+.5)}
 
 function drawLabel2(pl,a){
-  ctx.textAlign=pl.al;ctx.textBaseline='middle';const ny=pl.s?pl.y+7:pl.y+.5,cy=pl.y-8;
+  if(pl.far){const tx=cl(pl.ax,pl.lx-4,pl.lx+pl.w+4),ty=cl(pl.ay,pl.ly-2,pl.ly+pl.h+2);   // a thin line back to its pin, like a printed atlas
+    ctx.save();ctx.lineCap='round';ctx.shadowColor=`rgba(0,0,0,${.35*a})`;ctx.shadowBlur=3;ctx.strokeStyle=`rgba(255,255,255,${.9*a})`;ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(pl.ax,pl.ay);ctx.lineTo(tx,ty);ctx.stroke();ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.beginPath();ctx.arc(tx,ty,2.2,0,7);ctx.fill();ctx.restore()}
+  const NF=pl.sm?SMALL_F:NAME_F;
+  ctx.textAlign=pl.al;ctx.textBaseline='middle';const ny=pl.s?pl.y+(pl.sm?6:7):pl.y+.5,cy=pl.y-(pl.sm?7:8);
   const ink=MS==='c'&&INK!=='cloud'?'card':MS==='a'&&INK.startsWith('pill')?'black':INK;
   if(ink==='cloud'){   // the client's idea (Dec 2026): each name sits on one of the map's own clouds (same sprites as the clouds you see on opening), black lettering on top
     let hs=0;for(const ch of (pl.key||pl.n))hs=(hs*31+ch.charCodeAt(0))>>>0;const rr=()=>(hs=(hs*1103515245+12345)>>>0)/4294967296;   // same cloud for a name every frame
-    const cx0=pl.lx+pl.w/2,cy0=pl.ly+pl.h/2,sz=pl.h*2.4+46,n=Math.max(3,Math.round((pl.w+30)/(sz*.28))),P=[];
+    const cx0=pl.lx+pl.w/2,cy0=pl.ly+pl.h/2,sz=pl.sm?pl.h*1.9+30:pl.h*2.4+46,n=Math.max(3,Math.round((pl.w+30)/(sz*.28))),P=[];
     for(let i=0;i<n;i++){const t=i/(n-1),edge=Math.abs(t-.5)*2;P.push([pl.lx-10+t*(pl.w+20)+(rr()-.5)*8,cy0-sz*.05*(1-edge)+(rr()-.5)*5,sz*(1-.22*edge)*(.92+rr()*.2),Math.floor(rr()*3)])}
     ctx.save();ctx.globalAlpha=.07*a;for(const [x,y,z,i] of P)ctx.drawImage(SPR[i].shadow,x-z/2+z*.05,y-z*.42+z*.1,z,z*.84);   // its soft shadow on the land, like the map's clouds
     ctx.globalAlpha=.62*a;for(const [x,y,z,i] of P)ctx.drawImage(SPR[i],x-z/2,y-z*.42,z,z*.84);ctx.globalAlpha=1;   // light: a hint of cloud, not a patch (client, Dec 2026)
     const sc=ctx.getTransform().a;ctx.shadowColor=`rgba(255,255,255,${.7*a})`;ctx.shadowBlur=14*sc;ctx.shadowOffsetX=10000*sc;ctx.fillStyle='#fff';   // a soft white heart so the name always reads
     ctx.beginPath();ctx.roundRect(pl.lx-4-10000,pl.ly-1,pl.w+8,pl.h+2,(pl.h+2)/2);ctx.fill();ctx.restore();
     if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(18,122,110,${a})`;ctx.fillText(pl.s,pl.x,cy+1)}
-    ctx.font=NAME_F;ctx.fillStyle=`rgba(12,16,18,${a})`;ctx.fillText(pl.n,pl.x,ny+1);return}
+    ctx.font=NF;ctx.fillStyle=`rgba(12,16,18,${a})`;ctx.fillText(pl.n,pl.x,ny+1);return}
   if(!ink.startsWith('pill')&&ink!=='card'){   // map lettering: no box, a soft halo so it reads on pale desert and dark mountains alike
     const [txt,sub,halo]={black:['16,24,26','18,122,110','255,253,248'],white:['255,255,255','190,240,232','8,22,24'],blue:['168,226,250','255,255,255','8,26,34']}[ink];
     ctx.lineJoin='round';ctx.save();ctx.shadowColor=`rgba(${halo},${.55*a})`;ctx.shadowBlur=6;ctx.strokeStyle=`rgba(${halo},${.82*a})`;
-    if(pl.s){ctx.font=CAPS_F;ctx.lineWidth=3;ctx.strokeText(pl.s,pl.x,cy)}ctx.font=NAME_F;ctx.lineWidth=3.4;ctx.strokeText(pl.n,pl.x,ny);ctx.restore();
+    if(pl.s){ctx.font=CAPS_F;ctx.lineWidth=3;ctx.strokeText(pl.s,pl.x,cy)}ctx.font=NF;ctx.lineWidth=3.4;ctx.strokeText(pl.n,pl.x,ny);ctx.restore();
     if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(${sub},${a})`;ctx.fillText(pl.s,pl.x,cy)}
-    ctx.font=NAME_F;ctx.fillStyle=`rgba(${txt},${a})`;ctx.fillText(pl.n,pl.x,ny);return}
+    ctx.font=NF;ctx.fillStyle=`rgba(${txt},${a})`;ctx.fillText(pl.n,pl.x,ny);return}
   const pill=ink!=='card',bg=ink==='pillw'?'28,150,136':ink==='pill'?AQUA:'17,56,74';
   ctx.save();ctx.shadowColor=`rgba(0,0,0,${.28*a})`;ctx.shadowBlur=10;ctx.shadowOffsetY=3;
   ctx.fillStyle=`rgba(${bg},${.97*a})`;ctx.beginPath();ctx.roundRect(pl.lx-9,pl.ly-5,pl.w+18,pl.h+10,pill?(pl.h+10)/2:10);ctx.fill();ctx.restore();
   if(!pill){ctx.strokeStyle=`rgba(156,230,218,${.3*a})`;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(pl.lx-8.5,pl.ly-4.5,pl.w+17,pl.h+9,9.5);ctx.stroke()}
   const [t1,t2]=ink==='pill'?['4,32,28','4,32,28']:['255,255,255','214,246,240'];
   if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(${t2},${(ink==='pill'?.72:.9)*a})`;ctx.fillText(pl.s,pl.x,cy)}
-  ctx.font=NAME_F;ctx.fillStyle=`rgba(${t1},${a})`;ctx.fillText(pl.n,pl.x,ny)}
+  ctx.font=NF;ctx.fillStyle=`rgba(${t1},${a})`;ctx.fillText(pl.n,pl.x,ny)}
 
 /* ---------- the journey: stops joined in travel order ---------- */
 const prog={},holdUntil={};let hits=[],stopHits=[],wildHits=[];
@@ -437,12 +455,13 @@ function placeMark(d,x,y,s,mine,a){
   if(MS==='b'&&s>.05){const h=r*1.25,ty=y,cy=y-h-r*.55;   // teardrop pin: the tip sits on the place
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,cy,r+2,Math.PI*.78,Math.PI*2.22);ctx.lineTo(x,ty+1.5);ctx.closePath();ctx.fill();ctx.shadowColor='transparent';
     ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.arc(x,cy,r,Math.PI*.78,Math.PI*2.22);ctx.lineTo(x,ty-1.2);ctx.closePath();ctx.fill();
-    if(s>.45){ctx.globalAlpha=a*ramp(s,.45,.9);glyph(d.kind,x,cy,r*1.4,mine?'#5a3d00':'#fff')}
+    if(s>.45){ctx.globalAlpha=a*ramp(s,.45,.9);if(d.count)num(d.count,x,cy,r);else glyph(d.kind,x,cy,r*1.4,mine?'#5a3d00':'#fff')}
     ctx.restore();return {lx:x,ly:cy,gap:r+6,box:[x-r-3,cy-r-3,2*r+6,y-cy+r+6]}}
   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r+1.8+.4*s,0,7);ctx.fill();ctx.shadowColor='transparent';
   ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
-  if(s>.45){ctx.globalAlpha=a*ramp(s,.45,.9);glyph(d.kind,x,y,r*1.45,mine?'#5a3d00':'#fff')}
+  if(s>.45){ctx.globalAlpha=a*ramp(s,.45,.9);if(d.count)num(d.count,x,y,r);else glyph(d.kind,x,y,r*1.45,mine?'#5a3d00':'#fff')}
   ctx.restore();return {lx:x,ly:y,gap:r+7,box:[x-r-3,y-r-3,2*r+6,2*r+6]}}
+function num(n,x,y,r){ctx.fillStyle='#fff';ctx.font=`700 ${Math.round(r*1.2)}px ${FAM}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,x,y+.5)}
 const MK=new Map();   // per place: how open its badge is (eases, so badges grow and shrink instead of popping)
 
 const nameA=()=>ramp(V.k,kStart*1.55,kStart*1.8);   // a short fade: names are either there or not, never a half-see-through grey
@@ -472,8 +491,25 @@ function drawMarker2(d,x,y,a,mine){
   const rec=MK.get(d.id)||{s:want};MK.set(d.id,rec);const tgt=(focus&&focus!==d.id)||(crowd&&!mine)?0:Math.max(want,mine?1:0);
   rec.s+=(tgt-rec.s)*Math.min(1,fdt/160);   // (inside a place, the others keep only a small dot)
   const m=placeMark(d,x,y,rec.s,mine,a);placed.push(m.box);hits.push({x,y,id:d.id,s:rec.s});
-  const la=focus?0:Math.max(mine?1:0,nameA(),planeA(d.id));
-  return la>.04?()=>{const pl=placeLabel(d.name,'',m.lx,m.ly,m.gap,'@'+d.id);if(pl)drawLabel(pl,la*a*pl.f)}:null}
+  const rv=NO(6)?revealA(d.id):0,la=focus?0:Math.max(mine?1:0,NO(6)?rv:nameA(),planeA(d.id));
+  return la>.04?()=>{labSm=NO(2);labFar=NO(4);const pl=placeLabel(NO(1)&&d.short||d.name,rv>.04&&!mine?'Tap again to fly in':'',m.lx,m.ly,m.gap,'@'+d.id);labSm=labFar=false;if(pl)drawLabel(pl,la*a*pl.f)}:null}
+// 3: places close together on screen become one numbered pin; zooming in (or tapping it) splits them
+const GR=46;
+function groupMarks(){
+  const P=DEST.map(d=>({d,x:sx(d.lng),y:sy(MY(d.lat))})),used=new Set(),out=[];
+  for(const p of P){if(used.has(p))continue;const g=[p];used.add(p);
+    for(const q of P)if(!used.has(q)&&Math.hypot(q.x-p.x,q.y-p.y)<GR){used.add(q);g.push(q)}   // only near the first one: no chains that swallow a whole country
+    if(g.length<2){out.push(drawMarker(p.d));continue}
+    const x=g.reduce((t,q)=>t+q.x,0)/g.length,y=g.reduce((t,q)=>t+q.y,0)/g.length;if(x<-60||x>W+60||y<-30||y>H+30)continue;
+    const m=placeMark({count:g.length},x,y,1.15,false,1);placed.push(m.box);hits.push({x:m.lx,y:m.ly,id:null,s:1,grp:g.map(q=>q.d)});
+    const la=nameA(),key='#'+g.map(q=>q.d.id).join();
+    out.push(la>.04?()=>{labSm=NO(2);labFar=NO(4);const pl=placeLabel(`${g.length} trips here`,'',m.lx,m.ly,m.gap,key);labSm=labFar=false;if(pl)drawLabel(pl,la*pl.f)}:null)}
+  return out}
+function openGroup(ds){   // fly in just far enough that the group's pins come apart
+  let md=1e9;for(const p of ds)for(const q of ds)if(p!==q)md=Math.min(md,Math.hypot(sx(p.lng)-sx(q.lng),sy(MY(p.lat))-sy(MY(q.lat))));
+  const cx=ds.reduce((t,d)=>t+d.lng,0)/ds.length,cy=ds.reduce((t,d)=>t+MY(d.lat),0)/ds.length,bw=Math.max(...ds.map(d=>d.lng))-Math.min(...ds.map(d=>d.lng)),bh=Math.max(...ds.map(d=>MY(d.lat)))-Math.min(...ds.map(d=>MY(d.lat))),
+    kFit=Math.min(W*.6/Math.max(bw,.01),H*.45/Math.max(bh,.01)),k=cl(Math.max(V.k*1.6,Math.min(V.k*GR*1.9/Math.max(md,1),kFit)),kMin,kMax);   // apart, but the whole group stays in view
+  flyTo({x:cx,y:cy,k},{ms:1000})}
 
 /* ---------- pop-ups: one design, pinned to its spot on the map, follows as you move ---------- */
 let pop=null;
@@ -618,7 +654,7 @@ function flyToPlace(id){if(!R[id])return;setSheet(false);hideArrive(true);flyTo(
 window.mapFlyTo=flyToPlace;
 window.mapProject=(lng,lat)=>({x:sx(lng),y:sy(MY(lat))});          // screen position of any lng/lat
 window.mapScreenPos=id=>{const d=TRIPS.find(t=>t.id===id);return d?{x:sx(d.lng),y:sy(MY(d.lat))}:null};
-window.mapState=()=>({moving:!!anim,drawn:focus?prog[focus]||0:0,focus,pop:pop&&{kind:pop.kind,i:pop.i},k:V.k,q:focus?V.k/fitK(focus):0,sheet:card.classList.contains('open'),wild:wildHits.map(h=>({x:h.x,y:h.y,i:h.i})),stops:stopHits.map(h=>({x:h.x,y:h.y,i:h.i}))});
+window.mapState=()=>({groups:hits.filter(h=>h.grp).map(h=>({x:h.x,y:h.y,n:h.grp.length})),moving:!!anim,drawn:focus?prog[focus]||0:0,focus,pop:pop&&{kind:pop.kind,i:pop.i},k:V.k,q:focus?V.k/fitK(focus):0,sheet:card.classList.contains('open'),wild:wildHits.map(h=>({x:h.x,y:h.y,i:h.i})),stops:stopHits.map(h=>({x:h.x,y:h.y,i:h.i}))});
 window.mapRefresh=()=>wake();
 window.mapView=(lng,lat,k)=>flyTo({x:lng,y:MY(lat),k},{ms:0});   // jump the view (used by the look checks)
 
@@ -650,7 +686,9 @@ function handleTap(x,y){
   for(const h of wildHits)cand.push({d:Math.hypot(h.x-x,h.y-y),r:h.r,kind:'wild',h});
   const hit=cand.filter(c=>c.d<c.r).sort((p,q)=>p.d-q.d)[0];
   if(hit){lastTap=0;return openPop({kind:hit.kind,id:hit.h.id,i:hit.h.i})}
-  const h=nearest(hits,x,y,26);if(h){lastTap=0;return flyToPlace(h.id)}
+  const h=nearest(hits,x,y,26);if(h){lastTap=0;if(h.grp)return openGroup(h.grp);
+    if(NO(6)&&!focus&&(reveal.id!==h.id||tNow-reveal.t>6600)){reveal={id:h.id,t:tNow};wake();return}   // 6: first tap shows the name, the second flies in
+    return flyToPlace(h.id)}
   if(pop){lastTap=0;return closePop(true)}
   if(card.classList.contains('open')){lastTap=0;return setSheet(false)}
   if(now-lastTap<320){lastTap=0;zoomSmooth(2.2,x,y)}else lastTap=now;
