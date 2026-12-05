@@ -268,11 +268,11 @@ function reserveUI(){ // screen areas labels must stay out of: the site header a
 }
 const KIND_RGB={arrive:'70,205,187',depart:'70,205,187',stop:'7,10,11',side:'63,154,142'};   // start & end in aqua, stops near-black, side trips in sea green
 /* Lettering on the map. The client picked Arial (Dec 2026) and is comparing others: ?font=arial|inter|poppins|montserrat|nunito,
-   and the colour of the names with ?ink=pill (aqua pill, dark text) | pillw (sea-green pill, white text) | black | white | blue (no box, a soft halo). */
+   and the colour of the names with ?ink=pill (aqua pill, dark text) | pillw (sea-green pill, white text) | black | white | blue (no box, a soft halo) | cloud (black on a small light cloud, the client's idea; being previewed with pins c). */
 const opt=(k,ok,d)=>{let v=d;try{v=new URLSearchParams(location.search).get(k)||localStorage.getItem('ubl-'+k)||d;if(ok.includes(v))localStorage.setItem('ubl-'+k,v)}catch(e){}return ok.includes(v)?v:d};
 const FONTS={arial:['Arial, Helvetica, sans-serif',700,null],inter:['Inter, system-ui, sans-serif',600,null],poppins:['Poppins, Arial, sans-serif',600,'Poppins:wght@500;600'],
   montserrat:['Montserrat, Arial, sans-serif',600,'Montserrat:wght@600;700'],nunito:['Nunito, Arial, sans-serif',700,'Nunito:wght@700;800']};
-const FK=opt('font',Object.keys(FONTS),'arial'),INK=opt('ink',['pill','pillw','black','white','blue'],'pill');
+const FK=opt('font',Object.keys(FONTS),'arial'),INK=opt('ink',['pill','pillw','black','white','blue','cloud'],'pill');
 const [FAM,FW,GF]=FONTS[FK];
 if(GF){const l=document.createElement('link');l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${GF}&display=swap`;document.head.appendChild(l)}
 let NAME_F=`${FW} 13.5px ${FAM}`,CAPS_F=`${FW} 9px ${FAM}`;
@@ -315,7 +315,18 @@ function drawLabel(pl,a){
 
 function drawLabel2(pl,a){
   ctx.textAlign=pl.al;ctx.textBaseline='middle';const ny=pl.s?pl.y+7:pl.y+.5,cy=pl.y-8;
-  const ink=MS==='c'?'card':MS==='a'&&INK.startsWith('pill')?'black':INK;
+  const ink=MS==='c'&&INK!=='cloud'?'card':MS==='a'&&INK.startsWith('pill')?'black':INK;
+  if(ink==='cloud'){   // black lettering on a small light cloud (client's idea, Dec 2026): a soft body with puffs along the top
+    const bx=pl.lx-10,by=pl.ly-5,bw=pl.w+20,bh=pl.h+10,n=Math.max(2,Math.round(bw/24)),cl=new Path2D();
+    cl.roundRect(bx,by+bh*.18,bw,bh*.82,bh*.41);
+    cl.moveTo(bx+bh*.5+bh*.46,by+bh*.55);cl.arc(bx+bh*.5,by+bh*.55,bh*.46,0,7);
+    cl.moveTo(bx+bw-bh*.5+bh*.46,by+bh*.55);cl.arc(bx+bw-bh*.5,by+bh*.55,bh*.46,0,7);
+    for(let i=0;i<n;i++){const cx=bx+bh*.45+(bw-bh*.9)*(n<2?.5:i/(n-1)),r=bh*(i%2?.36:.46),cy=by+bh*.4;cl.moveTo(cx+r,cy);cl.arc(cx,cy,r,0,7)}
+    ctx.save();ctx.shadowColor=`rgba(0,20,24,${.3*a})`;ctx.shadowBlur=12;ctx.shadowOffsetY=3;ctx.fillStyle=`rgba(255,255,255,${.93*a})`;ctx.fill(cl);ctx.restore();
+    ctx.save();ctx.clip(cl);const gr=ctx.createLinearGradient(0,by,0,by+bh);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,`rgba(205,226,232,${.45*a})`);
+    ctx.fillStyle=gr;ctx.fillRect(bx-bh,by-bh,bw+2*bh,bh*2);ctx.restore();   // a faint blue-grey belly, like a real cloud's shade
+    if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(18,122,110,${a})`;ctx.fillText(pl.s,pl.x,cy+1)}
+    ctx.font=NAME_F;ctx.fillStyle=`rgba(12,16,18,${a})`;ctx.fillText(pl.n,pl.x,ny+1);return}
   if(!ink.startsWith('pill')&&ink!=='card'){   // map lettering: no box, a soft halo so it reads on pale desert and dark mountains alike
     const [txt,sub,halo]={black:['16,24,26','18,122,110','255,253,248'],white:['255,255,255','190,240,232','8,22,24'],blue:['168,226,250','255,255,255','8,26,34']}[ink];
     ctx.lineJoin='round';ctx.save();ctx.shadowColor=`rgba(${halo},${.55*a})`;ctx.shadowBlur=6;ctx.strokeStyle=`rgba(${halo},${.82*a})`;
