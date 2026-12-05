@@ -321,9 +321,9 @@ function drawLabel2(pl,a){
     let hs=0;for(const ch of (pl.key||pl.n))hs=(hs*31+ch.charCodeAt(0))>>>0;const rr=()=>(hs=(hs*1103515245+12345)>>>0)/4294967296;   // same cloud for a name every frame
     const cx0=pl.lx+pl.w/2,cy0=pl.ly+pl.h/2,sz=pl.h*2.4+46,n=Math.max(3,Math.round((pl.w+30)/(sz*.28))),P=[];
     for(let i=0;i<n;i++){const t=i/(n-1),edge=Math.abs(t-.5)*2;P.push([pl.lx-10+t*(pl.w+20)+(rr()-.5)*8,cy0-sz*.05*(1-edge)+(rr()-.5)*5,sz*(1-.22*edge)*(.92+rr()*.2),Math.floor(rr()*3)])}
-    ctx.save();ctx.globalAlpha=.18*a;for(const [x,y,z,i] of P)ctx.drawImage(SPR[i].shadow,x-z/2+z*.05,y-z*.42+z*.1,z,z*.84);   // its soft shadow on the land, like the map's clouds
-    ctx.globalAlpha=a;for(let k=0;k<2;k++)for(const [x,y,z,i] of P)ctx.drawImage(SPR[i],x-z/2,y-z*.42,z,z*.84);ctx.globalAlpha=1;   // twice: a fuller, whiter cloud than the thin ones drifting by
-    const sc=ctx.getTransform().a;ctx.shadowColor=`rgba(255,255,255,${.95*a})`;ctx.shadowBlur=12*sc;ctx.shadowOffsetX=10000*sc;ctx.fillStyle='#fff';   // a soft white heart so the name always reads
+    ctx.save();ctx.globalAlpha=.07*a;for(const [x,y,z,i] of P)ctx.drawImage(SPR[i].shadow,x-z/2+z*.05,y-z*.42+z*.1,z,z*.84);   // its soft shadow on the land, like the map's clouds
+    ctx.globalAlpha=.62*a;for(const [x,y,z,i] of P)ctx.drawImage(SPR[i],x-z/2,y-z*.42,z,z*.84);ctx.globalAlpha=1;   // light: a hint of cloud, not a patch (client, Dec 2026)
+    const sc=ctx.getTransform().a;ctx.shadowColor=`rgba(255,255,255,${.7*a})`;ctx.shadowBlur=14*sc;ctx.shadowOffsetX=10000*sc;ctx.fillStyle='#fff';   // a soft white heart so the name always reads
     ctx.beginPath();ctx.roundRect(pl.lx-4-10000,pl.ly-1,pl.w+8,pl.h+2,(pl.h+2)/2);ctx.fill();ctx.restore();
     if(pl.s){ctx.font=CAPS_F;ctx.fillStyle=`rgba(18,122,110,${a})`;ctx.fillText(pl.s,pl.x,cy+1)}
     ctx.font=NAME_F;ctx.fillStyle=`rgba(12,16,18,${a})`;ctx.fillText(pl.n,pl.x,ny+1);return}
