@@ -65,7 +65,8 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
   small chips, not big cards: the itinerary is the most important thing on the page.
 - World view shows only the place dots (aqua, thin white ring, soft aqua pulse): no names (the client found a wall of label cards cluttered on
   phones). Names fade in quickly once you zoom in (`nameA`, short ramp so they're never half see-through), pop up for the place the little plane
-  is landing on (`planeA`), always show for bucket-list places, and hide for other places while you're inside one.
+  is landing on (`planeA`), always show for bucket-list places. Inside a place, neighbouring places keep their FULL pin and short name (the client: small dots
+  didn't read as destinations); a neighbour only shrinks to a dot where it would sit on a stop of the journey (`onStop`). Names keep clear of the arrival title.
 - Marker styles: `MS` in map.js, `?map=now|a|b|c` (remembered per browser). The client chose **b, brand pins** (Dec 2026): it is the default.
   Map lettering: Arial by the client's pick (`?font=arial|inter|poppins|montserrat|nunito`, extra Google fonts load only when chosen); names are
   black on a LIGHT haze of the map's own cloud sprites (`ink=cloud`, the client's pick, default; drawn once at ~.6 alpha with a faint shadow and a

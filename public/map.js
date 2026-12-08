@@ -265,7 +265,7 @@ const btns=document.querySelector('.map-btns'),crumb=document.getElementById('cr
 function reserveUI(){ // screen areas labels must stay out of: the site header and the map's own controls
   placed.push([0,0,W,74]);
   const wr=wrap.getBoundingClientRect();
-  for(const el of [btns,card,crumb,heroCopy]){if(!el||el.hidden)continue;if(el===card&&!card.classList.contains('on'))continue;if(el===heroCopy&&heroCopy.classList.contains('away'))continue;
+  for(const el of [btns,card,crumb,heroCopy,arrive]){if(!el||el.hidden)continue;if(el===card&&!card.classList.contains('on'))continue;if(el===heroCopy&&heroCopy.classList.contains('away'))continue;if(el===arrive&&!arrive.classList.contains('in'))continue;
     const r=el.getBoundingClientRect();if(!r.width)continue;placed.push([r.left-wr.left-6,r.top-wr.top-6,r.width+12,r.height+12])}
 }
 const KIND_RGB={arrive:'70,205,187',depart:'70,205,187',stop:'7,10,11',side:'63,154,142'};   // start & end in aqua, stops near-black, side trips in sea green
@@ -473,10 +473,13 @@ function drawMarker(d){
 function drawMarker2(d,x,y,a,mine){
   // badges open as you zoom in; one that would sit on a neighbour already drawn stays a small dot until there's room (as Apple Maps does)
   const want=ramp(V.k,kStart*.7,kStart*1.1),R1=11.2,crowd=hits.some(h=>Math.hypot(h.x-x,h.y-y)<(MS==='b'?R1*1.6:R1*2.1)*(h.s||0)+6);
-  const rec=MK.get(d.id)||{s:want};MK.set(d.id,rec);const tgt=(focus&&focus!==d.id)||(crowd&&!mine)?0:Math.max(want,mine?1:0);
-  rec.s+=(tgt-rec.s)*Math.min(1,fdt/160);   // (inside a place, the others keep only a small dot)
+  // inside a place, nearby places keep their full pin (the client: small dots didn't read as destinations); one only shrinks to a dot
+  // if it would sit on a stop of the journey you're in
+  const onStop=focus&&focus!==d.id&&stopHits.some(h=>Math.min(Math.hypot(h.x-x,h.y-y),Math.hypot(h.x-x,h.y-y+20))<30);   // tip or head of the pin
+  const rec=MK.get(d.id)||{s:want};MK.set(d.id,rec);const tgt=((crowd||onStop)&&!mine)?0:Math.max(want,mine?1:0);
+  rec.s+=(tgt-rec.s)*Math.min(1,fdt/160);
   const m=placeMark(d,x,y,rec.s,mine,a);placed.push(m.box);hits.push({x,y,id:d.id,s:rec.s});
-  const la=focus?0:Math.max(mine?1:0,nameA(),planeA(d.id));
+  const la=focus?(focus!==d.id&&rec.s>.6?.9*nameA():0):Math.max(mine?1:0,nameA(),planeA(d.id));   // inside a place, a neighbour's pin keeps its short name (stop names get the room first)
   return la>.04?()=>{labSm=true;const pl=placeLabel(d.short||d.name,'',m.lx,m.ly,m.gap,'@'+d.id);labSm=false;if(pl)drawLabel(pl,la*a*pl.f)}:null}
 
 /* ---------- pop-ups: one design, pinned to its spot on the map, follows as you move ---------- */
