@@ -135,6 +135,17 @@ Small fixes (typos, one-line tweaks) can be batched into the next deploy.
   About copy is a DRAFT from the client's GTM doc (positioning for 28–45 professionals, the Unbucketlist Promise, founder-hosted): the client must confirm
   the promise points. Never publish founders' names/photos until the client sends them. The contact form stores nothing: it opens WhatsApp (wa.me)
   or email with the message written, and stays disabled until a number/email is in business.js.
+- First-visit map guide (`public/hint.js`): three options for the client to pick, preview with `?hint=a|b|c` (nothing shows without it until a pick
+  becomes the default, once per browser): a = small welcome card with 3 steps, b = animated pinch / Ctrl+scroll gesture + glowing zoom buttons,
+  c = "Psst… tap me to fly in" bubble on a pin while the map gently breathes (`window.mapZoomBy`). Any touch of the map, a scroll or a tap dismisses it.
+- Unbucketed passport (`public/passport.js`, memory corner): after a trip, travellers open the passport (right-edge tab once below the map, "My passport"
+  in the bucket-list panel, footer link, `/passport` or `#passport`), send their best photo + what they loved + why this photo + courier address, and
+  get a printed photo magnet. Stamps are kept per browser (`ubl-stamps`). Data in Firestore (Spark plan, so no Cloud Storage): `memories/{id}`
+  (+ photo as Bytes chunks in `parts/`, max 4 x 900 kB) and `magnets/{id}` (address, never readable from the site); rules in `firestore.rules`
+  (tested in the emulator). The team approves a wall entry by setting `approved:true` in the console; the Unbucketed wall (above the footer)
+  shows approved memories whose traveller ticked "wall", first name only. `?wall=demo` previews the wall with SAMPLE cards. Live only once
+  `public/firebase-config.js` has the web app's apiKey/appId (empty = preview, sends nothing) and the rules are deployed
+  (`firebase deploy --only firestore:rules`). Privacy row: privacy.html#passport.
 - Payments (Razorpay) are built but OFF (`PAY.on:false` in `public/pay-config.js`); while off the booking form is a preview that sends/stores nothing.
   `pay-config.js` holds the switch AND the money rules from the policy doc (domestic = the Indian places listed in `domestic`; everything else incl. Nepal and Bhutan is international; Schengen list empty in FY28; deposit ₹10k/person or 25% min ₹25k/person, balance 30/60/90 days out, 2% TCS on international, GST when set, cancellation slabs; `PAY.quote(place, price, pax, start, today)`) and is read by both the site and the
   server, so never put prices or sums anywhere else. `public/pay.js` = Razorpay Checkout; server = `functions/` (Cloud Functions 2nd gen,

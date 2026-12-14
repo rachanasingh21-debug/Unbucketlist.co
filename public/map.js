@@ -627,6 +627,7 @@ window.mapProject=(lng,lat)=>({x:sx(lng),y:sy(MY(lat))});          // screen pos
 window.mapScreenPos=id=>{const d=TRIPS.find(t=>t.id===id);return d?{x:sx(d.lng),y:sy(MY(d.lat))}:null};
 window.mapState=()=>({moving:!!anim,drawn:focus?prog[focus]||0:0,focus,pop:pop&&{kind:pop.kind,i:pop.i},k:V.k,q:focus?V.k/fitK(focus):0,sheet:card.classList.contains('open'),wild:wildHits.map(h=>({x:h.x,y:h.y,i:h.i})),stops:stopHits.map(h=>({x:h.x,y:h.y,i:h.i}))});
 window.mapRefresh=()=>wake();
+window.mapZoomBy=f=>zoomSmooth(f);   // a gentle zoom about the middle (the first-visit guide uses it to show the map moves)
 window.mapView=(lng,lat,k)=>flyTo({x:lng,y:MY(lat),k},{ms:0});   // jump the view (used by the look checks)
 
 /* ---------- gestures: drag to move, pinch / buttons / double-tap / ctrl+scroll to zoom ---------- */

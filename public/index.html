@@ -7,7 +7,7 @@
 <meta name="description" content="We help you unbucket your bucket list. Zoom out to zoom in: pick a place, see where to go, what to taste and what to take away, then go.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=48">
+<link rel="stylesheet" href="styles.css?v=49">
 </head>
 <body>
 <div class="loader" id="loader" role="status" aria-live="polite">
@@ -58,6 +58,7 @@ if(/^#[a-z]+$/.test(location.hash))addEventListener('DOMContentLoaded',function(
 <!-- place finder: type or pick one of the places we're unbucketing -->
 <div class="finder" id="finder" role="dialog" aria-label="Find a place" hidden>
   <div class="finder-in">
+    <div class="ftabs" role="tablist" aria-label="Your lists"><button type="button" class="on" aria-selected="true">My bucket list</button><button type="button" data-passport aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>My passport</button></div>
     <label for="finderInput">Where do you wanna go?</label>
     <input id="finderInput" type="search" autocomplete="off" placeholder="Try “Ladakh”, “beach” or “June”">
     <ul id="finderList"></ul>
@@ -101,10 +102,20 @@ if(/^#[a-z]+$/.test(location.hash))addEventListener('DOMContentLoaded',function(
   <div class="story-steps" id="storySteps"></div>
 </section>
 
+<!-- 5. THE UNBUCKETED WALL: travellers' best photos from their trips (passport.js; only ones the team approved) -->
+<section class="wall" id="wall" hidden>
+  <p class="eyebrow">Unbucketed</p>
+  <h2>The <em>Unbucketed</em> wall</h2>
+  <p class="wall-lead">Our travellers’ favourite moments, in their own words. Each one is on someone’s fridge now.</p>
+  <div class="wall-grid"></div>
+  <button type="button" class="btn" data-passport>Back from a trip? Add yours</button>
+</section>
+
 <footer>
   <h2>Ready to <em>unbucket</em> one?</h2>
   <p>Tell us where you wanna go. We’ll plan where to go, what to taste and what to bring home.</p>
   <form id="notify"><input type="email" placeholder="you@email.com" required><button>Start unbucketing</button></form>
+  <p class="pp-foot"><a href="/passport" data-passport>Back from a trip with us? <b>Get your photo magnet</b> →</a></p>
   <nav class="legal" aria-label="About and policies"><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Booking terms</a><a href="/terms#cancellation">Cancellation &amp; refunds</a><a href="/delivery">Trip delivery</a><a href="/privacy">Privacy</a></nav>
   <small>© <span id="yr"></span> Unbucketlist.co</small>
 </footer>
@@ -115,17 +126,20 @@ if(/^#[a-z]+$/.test(location.hash))addEventListener('DOMContentLoaded',function(
   <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 </aside>
 
-<script src="facts.js?v=48"></script>
-<script src="media/photos.js?v=48"></script>
-<script src="offers.js?v=48"></script>
-<script src="pay-config.js?v=48"></script>
-<script src="inclusions.js?v=48"></script>
-<script src="pay.js?v=48"></script>
-<script src="places.js?v=48"></script>
-<script src="routes.js?v=48"></script>
-<script src="wildlife.js?v=48"></script>
-<script src="bucket.js?v=48"></script>
-<script src="app.js?v=48"></script>
-<script src="map.js?v=48"></script>
+<script src="facts.js?v=49"></script>
+<script src="media/photos.js?v=49"></script>
+<script src="offers.js?v=49"></script>
+<script src="pay-config.js?v=49"></script>
+<script src="inclusions.js?v=49"></script>
+<script src="pay.js?v=49"></script>
+<script src="places.js?v=49"></script>
+<script src="routes.js?v=49"></script>
+<script src="wildlife.js?v=49"></script>
+<script src="bucket.js?v=49"></script>
+<script src="app.js?v=49"></script>
+<script src="map.js?v=49"></script>
+<script src="firebase-config.js?v=49"></script>
+<script src="passport.js?v=49"></script>
+<script src="hint.js?v=49"></script>
 </body>
 </html>

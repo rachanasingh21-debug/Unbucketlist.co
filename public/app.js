@@ -526,13 +526,14 @@ function renderFinder(){
     <span><b>${t.name}</b><small>${t.place} · ${esc(t.when)} · ${t.days} days</small></span>${wish.has(t.id)?'<em>On your list</em>':''}</button></li>`).join('')
    :`<li class="none">${finderMine&&!q?'Your bucket list is empty. Tap + on any place to drop it in.':'We’re not unbucketing that one yet. Try another place, month or mood.'}</li>`;
 }
-function openFinder(mine){finderMine=mine;finderInput.value='';$('label',finder).textContent=mine?'My bucket list':'Where do you wanna go?';renderFinder();finder.hidden=false;if(!mine)finderInput.focus({preventScroll:true})}
+function openFinder(mine){finderMine=mine;finder.classList.toggle('mine',mine);finderInput.value='';$('label',finder).textContent=mine?'My bucket list':'Where do you wanna go?';renderFinder();finder.hidden=false;if(!mine)finderInput.focus({preventScroll:true})}
 function closeFinder(){finder.hidden=true}
 $('#pillBtn').addEventListener('click',()=>finder.hidden||finderMine?openFinder(false):closeFinder());
 $('#wishBtn').addEventListener('click',()=>finder.hidden||!finderMine?openFinder(true):closeFinder());
 finderInput.addEventListener('input',renderFinder);
 finder.addEventListener('click',e=>{
   if(e.target===finder)return closeFinder();
+  if(e.target.closest('[data-passport]'))return closeFinder();   // passport.js opens the passport
   const b=e.target.closest('[data-fly]');if(!b)return;closeFinder();closeTrip();
   scrollTo({top:0,behavior:'smooth'});if(window.mapFlyTo)setTimeout(()=>mapFlyTo(b.dataset.fly),scrollY>40?450:0);else openTrip(b.dataset.fly);
 });
